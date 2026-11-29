@@ -296,5 +296,89 @@
     "explanation": "Polityka dla całego dokumentu to <meta name=\"referrer\"> z wartością dyrektywy, czyli no-referrer z myślnikiem. Bez myślnika (noreferrer) pisze się tylko relację linku w rel na <a>, <area> i <link>. Nagłówek HTTP ma historyczną literówkę „Referer”, ale nazwa w meta to „referrer”.",
     "source_url": "https://github.com/mdn/content/blob/main/files/en-us/web/http/reference/headers/referrer-policy/index.md",
     "added_on": "2026-11-28"
+  },
+  {
+    "id": "html-mid-019",
+    "topic": "loading-and-components",
+    "kind": "single_choice",
+    "prompt": "Strona ma dwie import mapy, obie przed jakimkolwiek modułem. Obie mapują specyfikator \"lodash\". Skąd zostanie wczytany import \"lodash\"?",
+    "code": "<script type=\"importmap\">\n  { \"imports\": { \"lodash\": \"/vendor/lodash-4.js\" } }\n</script>\n<script type=\"importmap\">\n  { \"imports\": { \"lodash\": \"/vendor/lodash-5.js\" } }\n</script>",
+    "options": [
+      "/vendor/lodash-4.js — wpis z wcześniej zarejestrowanej mapy wygrywa",
+      "/vendor/lodash-5.js — późniejsza mapa nadpisuje wcześniejszą",
+      "Import się nie powiedzie z powodu konfliktu",
+      "Przeglądarka użyje tylko pierwszej mapy, a drugą zignoruje w całości"
+    ],
+    "correct": 0,
+    "explanation": "Przeglądarka scala kolejne import mapy w jedną globalną. Specyfikatory, które są już zmapowane w mapie globalnej, są przy scalaniu odrzucane — zostaje wcześniejsze mapowanie. Pozostałe, nowe wpisy drugiej mapy są normalnie dodawane.",
+    "source_url": "https://github.com/mdn/content/blob/main/files/en-us/web/html/reference/elements/script/type/importmap/index.md",
+    "added_on": "2026-11-29"
+  },
+  {
+    "id": "html-mid-020",
+    "topic": "loading-and-components",
+    "kind": "single_choice",
+    "prompt": "Moduł zaimportował już \"/app/helper.js\". Potem skrypt dodaje do strony nową import mapę. Co się stanie z jej wpisami?",
+    "code": "<script type=\"importmap\">\n  {\n    \"imports\": {\n      \"/app/helper.js\": \"./helper/index.mjs\",\n      \"lodash\": \"/node_modules/lodash-es/lodash.js\"\n    }\n  }\n</script>",
+    "options": [
+      "Wpis dla /app/helper.js zostanie pominięty, a wpis dla lodash dodany",
+      "Oba wpisy zostaną dodane, a /app/helper.js będzie odtąd ładowany z nowego adresu",
+      "Cała mapa zostanie zignorowana, bo moduły już się ładowały",
+      "Przeglądarka zgłosi błąd i przerwie ładowanie modułów"
+    ],
+    "correct": 0,
+    "explanation": "Specyfikatory, które zostały już rozwiązane przed rejestracją mapy, są z niej usuwane, żeby kolejne rozwiązania dawały ten sam wynik co wcześniej. Nowe specyfikatory, jak lodash, trafiają do globalnej mapy.",
+    "source_url": "https://github.com/mdn/content/blob/main/files/en-us/web/html/reference/elements/script/type/importmap/index.md",
+    "added_on": "2026-11-29"
+  },
+  {
+    "id": "html-mid-021",
+    "topic": "headings",
+    "kind": "single_choice",
+    "prompt": "headingoffset (Firefox 162). Jaki obliczony poziom nagłówka podadzą technologie asystujące?",
+    "code": "<article headingoffset=\"1\">\n  <section headingoffset=\"2\">\n    <h2>Tytuł</h2>\n  </section>\n</article>",
+    "options": [
+      "5",
+      "3",
+      "4",
+      "2"
+    ],
+    "correct": 0,
+    "explanation": "Przeglądarka idzie od nagłówka w górę przez przodków i sumuje wszystkie wartości headingoffset. h2 daje poziom 2, do tego 2 z section i 1 z article — razem 5.",
+    "source_url": "https://github.com/mdn/content/blob/main/files/en-us/web/html/reference/global_attributes/headingoffset/index.md",
+    "added_on": "2026-11-29"
+  },
+  {
+    "id": "html-mid-022",
+    "topic": "headings",
+    "kind": "single_choice",
+    "prompt": "Jaki obliczony poziom ma nagłówek w tym kodzie?",
+    "code": "<div headingoffset=\"3\">\n  <div headingreset headingoffset=\"1\">\n    <h1>Tytuł</h1>\n  </div>\n</div>",
+    "options": [
+      "2",
+      "1",
+      "5",
+      "4"
+    ],
+    "correct": 0,
+    "explanation": "headingreset zatrzymuje sumowanie przesunięć przodków, ale przesunięcie ustawione na tym samym elemencie nadal się liczy. Zostaje więc 1 (h1) + 1 = 2, a zewnętrzne 3 jest pomijane.",
+    "source_url": "https://github.com/mdn/content/blob/main/files/en-us/web/html/reference/global_attributes/headingreset/index.md",
+    "added_on": "2026-11-29"
+  },
+  {
+    "id": "html-mid-023",
+    "topic": "headings",
+    "kind": "single_choice",
+    "prompt": "Komponent karty zawsze używa <h1> na tytuł. Wstawiasz go do <section headingoffset=\"1\">. Co się zmieni?",
+    "options": [
+      "Tylko obliczony poziom nagłówka dla technologii asystujących (2); selektor h1 i domyślne style nadal działają",
+      "Przeglądarka potraktuje element jak <h2>, więc reguły CSS dla h1 przestaną do niego pasować",
+      "Zmieni się domyślny rozmiar czcionki na taki jak dla h2",
+      "Nic — headingoffset działa tylko na elemencie, na którym jest ustawiony"
+    ],
+    "correct": 0,
+    "explanation": "headingoffset zmienia wyłącznie obliczony poziom nagłówka. Nazwa elementu, a więc selektory i domyślne style, zostaje bez zmian, podobnie rola ARIA heading. Jawny aria-level na nagłówku ma pierwszeństwo przed obliczonym poziomem.",
+    "source_url": "https://github.com/mdn/content/blob/main/files/en-us/web/html/reference/global_attributes/headingoffset/index.md",
+    "added_on": "2026-11-29"
   }
 ]

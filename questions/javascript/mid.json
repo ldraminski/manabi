@@ -634,5 +634,73 @@
     "explanation": "Bez opcji min każdy odczyt zwraca jeden datagram. Gdy podany bufor jest mniejszy niż datagram, strumień zostaje zepsuty, a oczekujące read() odrzuca obietnicę z RangeError. MDN zaleca bufor co najmniej 64 KiB — tyle wynosi zalecany maksymalny rozmiar ramek QUIC z datagramami.",
     "source_url": "https://github.com/mdn/content/blob/main/files/en-us/web/api/webtransport/webtransport/index.md",
     "added_on": "2026-11-25"
+  },
+  {
+    "id": "javascript-mid-039",
+    "topic": "regex",
+    "kind": "single_choice",
+    "prompt": "Asercje granicy bufora (Firefox 162). Co wypisze ten kod?",
+    "code": "const s = \"a\\nb\";\nconsole.log(/^b/mu.test(s), /\\Ab/mu.test(s));",
+    "options": [
+      "true false",
+      "false false",
+      "true true",
+      "false true"
+    ],
+    "correct": 0,
+    "explanation": "Z flagą m znak ^ pasuje na początku każdej linii, więc /^b/mu znajduje b po znaku nowej linii. \\A ignoruje flagę m i pasuje tylko na samym początku całego napisu, a tam stoi a.",
+    "source_url": "https://github.com/mdn/content/blob/main/files/en-us/web/javascript/reference/regular_expressions/buffer_boundary_assertion/index.md",
+    "added_on": "2026-11-29"
+  },
+  {
+    "id": "javascript-mid-040",
+    "topic": "regex",
+    "kind": "single_choice",
+    "prompt": "Chcesz dopasować foo tylko na początku całego napisu, mimo flagi m. Wyrażenie /\\Afoo/m zwraca jednak false dla napisu \"foo\". Dlaczego?",
+    "code": "/\\Afoo/m.test(\"foo\"); // false",
+    "options": [
+      "\\A działa tylko w trybie Unicode (flaga u lub v); bez niej \\A nie jest asercją, tylko sekwencją dopasowującą literę A",
+      "\\A nie działa razem z flagą m",
+      "\\A pasuje do końca napisu, a nie do początku",
+      "Asercja \\A wymaga dodatkowo flagi s"
+    ],
+    "correct": 0,
+    "explanation": "MDN: asercje \\A, \\z i \\Z są obsługiwane tylko w trybie Unicode. Bez flagi u (lub v) \\A to stara sekwencja ucieczki oznaczająca zwykłą literę A, więc wzorzec szuka napisu „Afoo”. Poprawnie: /\\Afoo/mu.",
+    "source_url": "https://github.com/mdn/content/blob/main/files/en-us/web/javascript/reference/regular_expressions/buffer_boundary_assertion/index.md",
+    "added_on": "2026-11-29"
+  },
+  {
+    "id": "javascript-mid-041",
+    "topic": "regex",
+    "kind": "single_choice",
+    "prompt": "Sprawdzasz, czy plik kończy się znacznikiem %%EOF, dopuszczając jeden końcowy znak nowej linii. Które wywołanie zwróci false?",
+    "code": "const endOfPDF = /%%EOF\\Z/u;",
+    "options": [
+      "endOfPDF.test(\"%%EOF\")",
+      "endOfPDF.test(\"%%EOF\\n\")",
+      "endOfPDF.test(\"%%EOF\\r\\n\")",
+      "endOfPDF.test(\"%%EOF\\n\\n\")"
+    ],
+    "correct": 3,
+    "explanation": "\\Z działa jak \\z (koniec całego napisu), ale dopuszcza przed nim jeden terminator linii albo parę \\r\\n. Dwa znaki nowej linii to już za dużo, więc ostatnie wywołanie zwraca false.",
+    "source_url": "https://github.com/mdn/content/blob/main/files/en-us/web/javascript/reference/regular_expressions/buffer_boundary_assertion/index.md",
+    "added_on": "2026-11-29"
+  },
+  {
+    "id": "javascript-mid-042",
+    "topic": "web-apis",
+    "kind": "single_choice",
+    "prompt": "Firefox 162 domyślnie obsługuje strumieniowe ciało żądania. Wysyłasz fetch z ReadableStream jako body. Czego wymaga RequestInit?",
+    "code": "await fetch('/upload', {\n  method: 'POST',\n  body: stream, // ReadableStream\n});",
+    "options": [
+      "Opcji duplex: 'half'",
+      "Opcji duplex: 'full'",
+      "Ręcznie ustawionego nagłówka Content-Length",
+      "Niczego dodatkowego — wystarczy podać strumień"
+    ],
+    "correct": 0,
+    "explanation": "MDN (RequestInit): opcja duplex musi być podana, gdy body jest ReadableStream, a jej jedyna dozwolona wartość to 'half' — przeglądarka wysyła całe żądanie, zanim zacznie przetwarzać odpowiedź. Bez niej fetch odrzuci obietnicę z TypeError.",
+    "source_url": "https://github.com/mdn/content/blob/main/files/en-us/web/api/requestinit/index.md",
+    "added_on": "2026-11-29"
   }
 ]

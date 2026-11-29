@@ -782,5 +782,26 @@
     "title": "Polityka referera",
     "description": "Domyślna polityka, meta referrer, referrerpolicy i zasoby ładowane z CSS",
     "icon": "layout"
+  },
+  {
+    "technology": "javascript",
+    "slug": "regex",
+    "title": "Wyrażenia regularne",
+    "description": "Flagi, asercje granic i tryb Unicode",
+    "icon": "braces"
+  },
+  {
+    "technology": "html",
+    "slug": "headings",
+    "title": "Poziomy nagłówków",
+    "description": "headingoffset, headingreset i obliczony poziom nagłówka",
+    "icon": "layout"
+  },
+  {
+    "technology": "css",
+    "slug": "box-decoration",
+    "title": "Tła i marginesy od środka",
+    "description": "background-clip: border-area i margin-trim",
+    "icon": "layout"
   }
 ]

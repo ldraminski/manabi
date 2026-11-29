@@ -1736,6 +1736,22 @@
     "added_on": "2026-11-28"
   },
   {
+    "id": "css-mid-028",
+    "technology": "css",
+    "level": "mid",
+    "topic": "box-decoration",
+    "kind": "single_choice",
+    "added_on": "2026-11-29"
+  },
+  {
+    "id": "css-mid-029",
+    "technology": "css",
+    "level": "mid",
+    "topic": "box-decoration",
+    "kind": "single_choice",
+    "added_on": "2026-11-29"
+  },
+  {
     "id": "css-senior-001",
     "technology": "css",
     "level": "senior",
@@ -2672,6 +2688,46 @@
     "added_on": "2026-11-28"
   },
   {
+    "id": "html-mid-019",
+    "technology": "html",
+    "level": "mid",
+    "topic": "loading-and-components",
+    "kind": "single_choice",
+    "added_on": "2026-11-29"
+  },
+  {
+    "id": "html-mid-020",
+    "technology": "html",
+    "level": "mid",
+    "topic": "loading-and-components",
+    "kind": "single_choice",
+    "added_on": "2026-11-29"
+  },
+  {
+    "id": "html-mid-021",
+    "technology": "html",
+    "level": "mid",
+    "topic": "headings",
+    "kind": "single_choice",
+    "added_on": "2026-11-29"
+  },
+  {
+    "id": "html-mid-022",
+    "technology": "html",
+    "level": "mid",
+    "topic": "headings",
+    "kind": "single_choice",
+    "added_on": "2026-11-29"
+  },
+  {
+    "id": "html-mid-023",
+    "technology": "html",
+    "level": "mid",
+    "topic": "headings",
+    "kind": "single_choice",
+    "added_on": "2026-11-29"
+  },
+  {
     "id": "html-senior-001",
     "technology": "html",
     "level": "senior",
@@ -3294,6 +3350,38 @@
     "topic": "web-apis",
     "kind": "single_choice",
     "added_on": "2026-11-25"
+  },
+  {
+    "id": "javascript-mid-039",
+    "technology": "javascript",
+    "level": "mid",
+    "topic": "regex",
+    "kind": "single_choice",
+    "added_on": "2026-11-29"
+  },
+  {
+    "id": "javascript-mid-040",
+    "technology": "javascript",
+    "level": "mid",
+    "topic": "regex",
+    "kind": "single_choice",
+    "added_on": "2026-11-29"
+  },
+  {
+    "id": "javascript-mid-041",
+    "technology": "javascript",
+    "level": "mid",
+    "topic": "regex",
+    "kind": "single_choice",
+    "added_on": "2026-11-29"
+  },
+  {
+    "id": "javascript-mid-042",
+    "technology": "javascript",
+    "level": "mid",
+    "topic": "web-apis",
+    "kind": "single_choice",
+    "added_on": "2026-11-29"
   },
   {
     "id": "javascript-senior-001",

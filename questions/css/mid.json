@@ -450,5 +450,39 @@
     "explanation": "Ustawienie niezarejestrowanej właściwości niestandardowej na initial resetuje ją do wartości gwarantowanie nieprawidłowej (guaranteed-invalid value). To jeden z przypadków, w których var() używa fallbacku. Inaczej byłoby dla właściwości zarejestrowanej przez @property z initial-value.",
     "source_url": "https://github.com/mdn/content/blob/main/files/en-us/web/css/reference/values/var/index.md",
     "added_on": "2026-11-28"
+  },
+  {
+    "id": "css-mid-028",
+    "topic": "box-decoration",
+    "kind": "single_choice",
+    "prompt": "Chcesz obramowanie z gradientem. Gdzie będzie widoczny gradient?",
+    "code": ".card {\n  border: 4px solid transparent;\n  background: linear-gradient(90deg, red, blue);\n  background-clip: border-area;\n}",
+    "options": [
+      "Tylko w 4-pikselowym pasie obramowania",
+      "Na całym elemencie, razem z obramowaniem",
+      "Tylko pod treścią i paddingiem",
+      "Nigdzie — obramowanie jest przezroczyste, więc nie ma obszaru do przycięcia"
+    ],
+    "correct": 0,
+    "explanation": "border-area przycina tło do obszaru malowanego przez obramowanie. Liczą się border-width i border-style, ale przezroczystość z border-color jest ignorowana, więc transparent nadal wyznacza pas, w którym widać gradient.",
+    "source_url": "https://github.com/mdn/content/blob/main/files/en-us/web/css/reference/properties/background-clip/index.md",
+    "added_on": "2026-11-29"
+  },
+  {
+    "id": "css-mid-029",
+    "topic": "box-decoration",
+    "kind": "single_choice",
+    "prompt": "Każdy akapit ma margin: 1rem. Kontener ma margin-trim: block-start. Które marginesy zostaną usunięte?",
+    "code": "section { margin-trim: block-start; border: 2px solid tomato; }\np { margin: 1rem; }",
+    "options": [
+      "Tylko górny margines pierwszego akapitu",
+      "Górny margines pierwszego i dolny ostatniego akapitu",
+      "Wszystkie pionowe marginesy akapitów, także między nimi",
+      "Górny margines samego elementu section"
+    ],
+    "correct": 0,
+    "explanation": "block-start zeruje margines pierwszego dziecka przylegający do początkowej krawędzi kontenera. Marginesy między akapitami i dolny margines ostatniego zostają; usunęłoby go block-end albo block. Marginesy samego kontenera nie są zmieniane.",
+    "source_url": "https://github.com/mdn/content/blob/main/files/en-us/web/css/reference/properties/margin-trim/index.md",
+    "added_on": "2026-11-29"
   }
 ]
