@@ -239,5 +239,22 @@
     "explanation": ".prevent to skrót dla event.preventDefault(): domyślna akcja submitu (wysłanie i przeładowanie strony) nie nastąpi, a onSubmit dostanie zdarzenie jak zwykle. Zatrzymanie propagacji daje .stop, reagowanie tylko na zdarzenia z samego elementu — .self. Modyfikatory można łączyć, a ich kolejność ma znaczenie.",
     "source_url": "https://github.com/vuejs/docs/blob/main/src/guide/essentials/event-handling.md",
     "added_on": "2026-11-22"
+  },
+  {
+    "id": "vue-junior-016",
+    "topic": "reactivity-and-templates",
+    "kind": "single_choice",
+    "prompt": "Vue 3.4+. W <script setup> jest const id = ref('avatar'). Co wyrenderuje się w DOM dla tego elementu?",
+    "code": "<img :id>",
+    "options": [
+      "<img id=\"avatar\">",
+      "<img id=\"\">, bo atrybut nie ma wartości",
+      "<img id=\"true\">, jak przy atrybucie logicznym",
+      "Błąd kompilacji szablonu, bo :id wymaga wartości"
+    ],
+    "correct": 0,
+    "explanation": "Od Vue 3.4 działa skrót tej samej nazwy: gdy atrybut nazywa się tak samo jak zmienna, można pominąć wartość. <img :id> to to samo co <img :id=\"id\">, podobnie jak skrót { id } w obiekcie JavaScript. W starszych wersjach Vue ten zapis nie działa.",
+    "source_url": "https://github.com/vuejs/docs/blob/main/src/guide/essentials/template-syntax.md",
+    "added_on": "2026-11-30"
   }
 ]

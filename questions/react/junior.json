@@ -226,5 +226,38 @@
     "explanation": "Gdy do action lub formAction przekażesz funkcję, React przechwytuje wysłanie (bez przeładowania strony), a po jej udanym zakończeniu resetuje niekontrolowane pola formularza. Żeby zachować wartości, trzeba je przechować w stanie i przekazać jako defaultValue.",
     "source_url": "https://github.com/reactjs/react.dev/blob/main/src/content/reference/react-dom/components/form.md",
     "added_on": "2026-11-10"
+  },
+  {
+    "id": "react-junior-016",
+    "topic": "state-and-props",
+    "kind": "single_choice",
+    "prompt": "createInitialTodos() buduje dużą tablicę. Który zapis sprawi, że ta funkcja wykona się tylko przy pierwszym renderze, a nie przy każdym?",
+    "options": [
+      "useState(createInitialTodos())",
+      "useState(createInitialTodos)",
+      "useState([createInitialTodos])",
+      "useState(() => createInitialTodos)"
+    ],
+    "correct": 1,
+    "explanation": "Gdy przekażesz do useState samą funkcję, React potraktuje ją jako inicjalizator i wywoła ją tylko przy inicjalizacji komponentu. useState(createInitialTodos()) wywołuje funkcję przy każdym renderze, a wynik jest potem ignorowany. useState(() => createInitialTodos) zapisałby w stanie samą funkcję, a [createInitialTodos] — tablicę z funkcją.",
+    "source_url": "https://github.com/reactjs/react.dev/blob/main/src/content/reference/react/useState.md",
+    "added_on": "2026-11-30"
+  },
+  {
+    "id": "react-junior-017",
+    "topic": "state-and-props",
+    "kind": "single_choice",
+    "prompt": "Aplikacja działa w trybie deweloperskim w <StrictMode>. console.log wewnątrz funkcji inicjalizującej przekazanej do useState wypisuje się dwa razy. Co to oznacza?",
+    "code": "const [todos, setTodos] = useState(() => {\n  console.log('init');\n  return createInitialTodos();\n});",
+    "options": [
+      "Komponent jest montowany dwa razy także na produkcji, więc trzeba to naprawić",
+      "React celowo wywołuje inicjalizator dwa razy tylko w developmencie, żeby wykryć funkcje, które nie są czyste; używa wyniku jednego wywołania",
+      "Stan todos zostanie zainicjalizowany dwiema tablicami połączonymi w jedną",
+      "To błąd, bo inicjalizator może być wywołany tylko przez useEffect"
+    ],
+    "correct": 1,
+    "explanation": "W Strict Mode React wywołuje inicjalizatory i funkcje aktualizujące dwa razy, żeby pomóc znaleźć przypadkowe efekty uboczne. Wynik jednego z wywołań jest odrzucany. Dzieje się tak tylko w developmencie i nie wpływa na produkcję, o ile inicjalizator jest czysty.",
+    "source_url": "https://github.com/reactjs/react.dev/blob/main/src/content/reference/react/useState.md",
+    "added_on": "2026-11-30"
   }
 ]

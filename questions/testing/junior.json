@@ -239,5 +239,22 @@
     "explanation": "advanceTimersByTime przesuwa fałszywy czas o podaną liczbę milisekund i od razu wywołuje timery, które w tym czasie by się odpaliły: przy 50 ms i 150 ms to 3 wywołania. Test nie czeka na prawdziwy czas.",
     "source_url": "https://github.com/vitest-dev/vitest/blob/main/docs/api/vi.md",
     "added_on": "2026-11-21"
+  },
+  {
+    "id": "testing-junior-016",
+    "topic": "e2e-tests",
+    "kind": "single_choice",
+    "prompt": "Test Playwright sprawdza kilka pól na stronie podsumowania przez expect.soft. Pierwsza z tych asercji nie przechodzi. Co się stanie?",
+    "code": "await expect.soft(page.getByTestId('status')).toHaveText('Opłacone');\nawait expect.soft(page.getByTestId('eta')).toHaveText('1 dzień');\nawait page.getByRole('link', { name: 'Moje zamówienia' }).click();",
+    "options": [
+      "Test zatrzyma się na pierwszej asercji i zostanie oznaczony jako nieudany",
+      "Test wykona dalsze kroki, a na końcu zostanie oznaczony jako nieudany",
+      "Test wykona dalsze kroki i przejdzie, bo miękkie asercje są tylko ostrzeżeniami",
+      "Playwright ponowi cały test, zanim cokolwiek zgłosi"
+    ],
+    "correct": 1,
+    "explanation": "Nieudana miękka asercja nie przerywa testu, ale oznacza go jako nieudany. Dzięki temu w jednym przebiegu widać wszystkie błędne pola. Jeśli dalsze kroki nie mają sensu po błędzie, można sprawdzić test.info().errors i przerwać test.",
+    "source_url": "https://github.com/microsoft/playwright/blob/main/docs/src/test-assertions-js.md",
+    "added_on": "2026-11-30"
   }
 ]

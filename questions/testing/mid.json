@@ -391,5 +391,38 @@
     "explanation": "Release notes Playwright 1.65: dopasowanie ciasteczek działa zgodnie z RFC 6265. Z URL-em BrowserContext.cookies() i APIRequestContext.cookies() nie zwracają ciasteczek z Path=/api dla /apiv2 ani ciasteczek host-only dla subdomen, a ciasteczko z Path=/foo/ nie pasuje do /foo. Ścieżka pasuje tylko, gdy po prefiksie jest koniec ścieżki albo ukośnik.",
     "source_url": "https://github.com/microsoft/playwright/blob/main/docs/src/release-notes-js.md",
     "added_on": "2026-11-18"
+  },
+  {
+    "id": "testing-mid-025",
+    "topic": "e2e-in-depth",
+    "kind": "single_choice",
+    "prompt": "W playwright.config.ts ustawiono expect: { timeout: 10_000 }. Ten blok czeka, aż API zacznie zwracać 200, ale API nie wstaje. Jak długo będzie ponawiany?",
+    "code": "await expect(async () => {\n  const response = await page.request.get('/api/health');\n  expect(response.status()).toBe(200);\n}).toPass();",
+    "options": [
+      "10 s, bo toPass używa expect.timeout z konfiguracji",
+      "5 s, bo to domyślny limit asercji",
+      "Bez własnego limitu, aż do przekroczenia limitu czasu całego testu, bo domyślny timeout toPass to 0 i nie korzysta z expect.timeout",
+      "Tylko raz, bo toPass nie ponawia bloku bez opcji intervals"
+    ],
+    "correct": 2,
+    "explanation": "toPass ponawia blok z domyślnymi odstępami [100, 250, 500, 1000] ms. Jego domyślny timeout to 0, czyli brak limitu, i nie respektuje ustawionego expect.timeout. Test skończy się dopiero na swoim limicie czasu. Żeby dostać czytelny błąd wcześniej, podaj toPass({ timeout: 10_000 }).",
+    "source_url": "https://github.com/microsoft/playwright/blob/main/docs/src/test-assertions-js.md",
+    "added_on": "2026-11-30"
+  },
+  {
+    "id": "testing-mid-026",
+    "topic": "e2e-in-depth",
+    "kind": "single_choice",
+    "prompt": "Chcesz w teście Playwright poczekać, aż endpoint raportu zwróci status \"ready\", sprawdzając go co jakiś czas. Którego zapisu użyć?",
+    "options": [
+      "expect(await getStatus()).toBe('ready') w pętli z page.waitForTimeout(1000)",
+      "await expect.poll(() => getStatus(), { timeout: 30_000 }).toBe('ready')",
+      "await expect(getStatus()).toBe('ready'), bo każda asercja w Playwright ponawia się automatycznie",
+      "await expect(page).toHaveURL('ready')"
+    ],
+    "correct": 1,
+    "explanation": "expect.poll zamienia zwykłą asercję w odpytywanie: wywołuje funkcję, aż wynik spełni matcher albo minie timeout (domyślnie 5 s), z odstępami [100, 250, 500, 1000] ms, które można zmienić opcją intervals. Automatycznie ponawiają się tylko asercje z listy auto-retrying, np. na lokatorach i stronie; zwykłe toBe sprawdza wartość raz. Pętla z waitForTimeout działa, ale czeka na sztywno i daje gorsze komunikaty błędów.",
+    "source_url": "https://github.com/microsoft/playwright/blob/main/docs/src/test-assertions-js.md",
+    "added_on": "2026-11-30"
   }
 ]

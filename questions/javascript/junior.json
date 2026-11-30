@@ -358,5 +358,22 @@
     "explanation": "Miesiąc 2 to marzec (miesiące liczone od zera). Dzień 0 „pożycza” od poprzedniego miesiąca i oznacza ostatni dzień lutego. Rok 2028 jest przestępny, więc wynik to 29. To prosty sposób na liczbę dni w miesiącu: new Date(rok, miesiąc + 1, 0).getDate().",
     "source_url": "https://github.com/mdn/content/blob/main/files/en-us/web/javascript/reference/global_objects/date/index.md",
     "added_on": "2026-11-17"
+  },
+  {
+    "id": "javascript-junior-024",
+    "topic": "arrays",
+    "kind": "single_choice",
+    "prompt": "Co wypisze ten kod?",
+    "code": "const values = [1, 2, NaN];\nconsole.log(values.indexOf(NaN), values.includes(NaN));",
+    "options": [
+      "2 true",
+      "-1 true",
+      "-1 false",
+      "2 false"
+    ],
+    "correct": 1,
+    "explanation": "indexOf porównuje jak ===, a NaN === NaN daje false, więc NaN nigdy nie zostanie znalezione i wynik to -1. includes używa algorytmu SameValueZero, w którym NaN jest równe samemu sobie, więc zwraca true.",
+    "source_url": "https://github.com/mdn/content/blob/main/files/en-us/web/javascript/reference/global_objects/array/includes/index.md",
+    "added_on": "2026-11-30"
   }
 ]
