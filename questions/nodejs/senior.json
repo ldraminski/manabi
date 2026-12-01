@@ -1031,5 +1031,22 @@
     "explanation": "DEP0213 każe unikać renegocjacji: serwer, który potrzebuje certyfikatu klienta, powinien zażądać go w początkowej konfiguracji opcją requestCert, a klient, który chce zmienić konfigurację połączenia, powinien otworzyć nowe. Dotyczy to tylko TLS 1.2, bo TLS 1.3 usunął renegocjację ze standardu. Limit CLIENT_RENEG_LIMIT to ochrona przed DoS, a nie sposób na obejście deprecjacji, a disableRenegotiation() też jest przestarzałe. Dokumentacja zapowiada, że funkcja zostanie w dużej mierze usunięta.",
     "source_url": "https://nodejs.org/api/deprecations.html#dep0213-tls-renegotiation",
     "added_on": "2026-11-27"
+  },
+  {
+    "id": "nodejs-senior-065",
+    "topic": "diagnostics-and-resilience",
+    "kind": "single_choice",
+    "prompt": "Od Node.js 26.14 (i 24.23 LTS) process.finalization.register() zwraca funkcję. Obiekt conn nie został zebrany przez GC. Co się stanie przy wyjściu procesu?",
+    "code": "const { finalization } = require('node:process')\n\nconst unregisterA = finalization.register(conn, closeConn)\nfinalization.register(conn, logLeak)\n\nconn.close()\nunregisterA()\nunregisterA()",
+    "options": [
+      "Wywoła się tylko logLeak — unregisterA usuwa wyłącznie swoją rejestrację, a drugie wywołanie nic nie robi",
+      "Nie wywoła się nic — zwrócona funkcja usuwa wszystkie rejestracje dla conn",
+      "Drugie wywołanie unregisterA() rzuci ERR_INVALID_STATE",
+      "Wywołają się oba callbacki, bo zwrócona funkcja trzyma silną referencję do conn"
+    ],
+    "correct": 0,
+    "explanation": "Dokumentacja mówi, że zwrócona funkcja usuwa tylko tę jedną rejestrację, zostawiając inne rejestracje tego samego ref, że kolejne wywołania nie mają efektu i że funkcja nie trzyma silnej referencji do ref. Pozwala to wyrejestrować callback po ręcznym zwolnieniu zasobu, zamiast obsługiwać w nim stan „już zamknięte”.",
+    "source_url": "https://nodejs.org/docs/v26.14.0/api/process.html#processfinalizationregisterref-callback",
+    "added_on": "2026-12-01"
   }
 ]

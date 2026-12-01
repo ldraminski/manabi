@@ -4600,6 +4600,86 @@
     "added_on": "2026-11-27"
   },
   {
+    "id": "nodejs-mid-066",
+    "technology": "nodejs",
+    "level": "mid",
+    "topic": "builtin-modules",
+    "kind": "single_choice",
+    "added_on": "2026-12-01"
+  },
+  {
+    "id": "nodejs-mid-067",
+    "technology": "nodejs",
+    "level": "mid",
+    "topic": "builtin-modules",
+    "kind": "single_choice",
+    "added_on": "2026-12-01"
+  },
+  {
+    "id": "nodejs-mid-068",
+    "technology": "nodejs",
+    "level": "mid",
+    "topic": "builtin-modules",
+    "kind": "flashcard",
+    "added_on": "2026-12-01"
+  },
+  {
+    "id": "nodejs-mid-069",
+    "technology": "nodejs",
+    "level": "mid",
+    "topic": "streams-and-buffers",
+    "kind": "single_choice",
+    "added_on": "2026-12-01"
+  },
+  {
+    "id": "nodejs-mid-070",
+    "technology": "nodejs",
+    "level": "mid",
+    "topic": "streams-and-buffers",
+    "kind": "single_choice",
+    "added_on": "2026-12-01"
+  },
+  {
+    "id": "nodejs-mid-071",
+    "technology": "nodejs",
+    "level": "mid",
+    "topic": "streams-and-buffers",
+    "kind": "single_choice",
+    "added_on": "2026-12-01"
+  },
+  {
+    "id": "nodejs-mid-072",
+    "technology": "nodejs",
+    "level": "mid",
+    "topic": "modules-and-http",
+    "kind": "single_choice",
+    "added_on": "2026-12-01"
+  },
+  {
+    "id": "nodejs-mid-073",
+    "technology": "nodejs",
+    "level": "mid",
+    "topic": "modules-and-http",
+    "kind": "single_choice",
+    "added_on": "2026-12-01"
+  },
+  {
+    "id": "nodejs-mid-074",
+    "technology": "nodejs",
+    "level": "mid",
+    "topic": "modules-and-http",
+    "kind": "single_choice",
+    "added_on": "2026-12-01"
+  },
+  {
+    "id": "nodejs-mid-075",
+    "technology": "nodejs",
+    "level": "mid",
+    "topic": "data-and-testing",
+    "kind": "single_choice",
+    "added_on": "2026-12-01"
+  },
+  {
     "id": "nodejs-senior-001",
     "technology": "nodejs",
     "level": "senior",
@@ -5110,6 +5190,14 @@
     "topic": "upgrades-and-security",
     "kind": "single_choice",
     "added_on": "2026-11-27"
+  },
+  {
+    "id": "nodejs-senior-065",
+    "technology": "nodejs",
+    "level": "senior",
+    "topic": "diagnostics-and-resilience",
+    "kind": "single_choice",
+    "added_on": "2026-12-01"
   },
   {
     "id": "react-junior-001",

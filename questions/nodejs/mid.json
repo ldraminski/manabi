@@ -1062,5 +1062,163 @@
     "explanation": "Dokumentacja --process-timeout mówi, że opcja nie jest dozwolona w NODE_OPTIONS i nie można jej łączyć z opcjami włączającymi inspector (--inspect, --inspect-brk i inne), z node inspect, --run ani --build-snapshot. Trzeba ją więc podać w wierszu poleceń konkretnego procesu node. Po upływie czasu proces kończy się kodem 124.",
     "source_url": "https://nodejs.org/api/cli.html#--process-timeoutduration",
     "added_on": "2026-11-27"
+  },
+  {
+    "id": "nodejs-mid-066",
+    "topic": "builtin-modules",
+    "kind": "single_choice",
+    "prompt": "Node.js 26.14 dodał fs.mkstemp(). Gdzie powstanie plik po wywołaniu fs.mkstempSync('/tmp/app')?",
+    "options": [
+      "W katalogu /tmp, np. /tmp/appX1b9Qz — sześć losowych znaków jest doklejanych bezpośrednio do prefiksu",
+      "Wewnątrz katalogu /tmp/app, np. /tmp/app/X1b9Qz",
+      "W os.tmpdir(), bo prefiks oznacza tylko początek nazwy pliku, a nie ścieżkę",
+      "Wywołanie rzuci błąd, bo prefiks musi kończyć się na XXXXXX"
+    ],
+    "correct": 0,
+    "explanation": "Tak jak w fs.mkdtemp(), losowe znaki są doklejane wprost do prefiksu. Żeby plik powstał wewnątrz katalogu, prefiks musi kończyć się separatorem ścieżki (path.sep) albo zawierać początek nazwy pliku, np. join(tmpdir(), 'app-'). Dokumentacja radzi też unikać końcowych znaków X w prefiksie, bo niektóre platformy (BSD) je podmieniają.",
+    "source_url": "https://nodejs.org/docs/v26.14.0/api/fs.html#fsmkstempprefix-options-callback",
+    "added_on": "2026-12-01"
+  },
+  {
+    "id": "nodejs-mid-067",
+    "topic": "builtin-modules",
+    "kind": "single_choice",
+    "prompt": "Dlaczego do utworzenia pliku tymczasowego lepiej użyć fs.mkstemp() (Node.js 26.14) niż wylosować nazwę i wywołać fs.writeFile()?",
+    "options": [
+      "Plik jest tworzony i otwierany w jednej operacji, więc inny proces nie utworzy pliku o tej nazwie pomiędzy, a na POSIX tylko właściciel może go czytać i zapisywać",
+      "mkstemp() usuwa plik automatycznie po zamknięciu deskryptora",
+      "mkstemp() trzyma plik w pamięci, więc nic nie trafia na dysk",
+      "mkstemp() zawsze tworzy plik w os.tmpdir(), niezależnie od prefiksu"
+    ],
+    "correct": 0,
+    "explanation": "Dokumentacja podkreśla, że utworzenie i otwarcie pliku to jedna operacja, więc nie ma okna wyścigu między sprawdzeniem nazwy a utworzeniem pliku. Na systemach POSIX plik ma uprawnienia tylko dla właściciela. Pliku nie usuwa się automatycznie — to zadanie wywołującego.",
+    "source_url": "https://nodejs.org/docs/v26.14.0/api/fs.html#fsmkstempprefix-options-callback",
+    "added_on": "2026-12-01"
+  },
+  {
+    "id": "nodejs-mid-068",
+    "topic": "builtin-modules",
+    "kind": "flashcard",
+    "prompt": "Co zwraca fsPromises.mkstemp() z Node.js 26.14 i kto sprząta po utworzonym pliku?",
+    "answer": "Promise z obiektem { path, handle }: ścieżką pliku i FileHandle otwartym do odczytu i zapisu (wersja z callbackiem i mkstempSync dają { path, fd }). Plik nie jest usuwany automatycznie: trzeba zamknąć handle (np. w finally) i samemu usunąć plik, gdy nie jest już potrzebny.",
+    "explanation": "API jest eksperymentalne (Stability 1). Przykład w dokumentacji zapisuje dane przez handle.writeFile() i zamyka uchwyt w bloku finally. Opcja encoding wpływa tylko na typ zwracanej ścieżki (string albo Buffer).",
+    "source_url": "https://nodejs.org/docs/v26.14.0/api/fs.html#fspromisesmkstempprefix-options",
+    "added_on": "2026-12-01"
+  },
+  {
+    "id": "nodejs-mid-069",
+    "topic": "streams-and-buffers",
+    "kind": "single_choice",
+    "prompt": "Format pliku zapisuje sumę kontrolną CRC-32C (tak jak framing Snappy albo ext4). Kod liczy ją przez zlib.crc32(). Co jest nie tak?",
+    "options": [
+      "zlib.crc32() liczy CRC-32 z innym wielomianem niż CRC-32C, więc da inny wynik; od Node.js 26.14 służy do tego zlib.crc32c()",
+      "Nic — crc32 i crc32c to dwie nazwy tej samej funkcji",
+      "zlib.crc32() przyjmuje tylko Buffery, a nie stringi",
+      "zlib.crc32() zwraca BigInt, a format oczekuje 32-bitowej liczby"
+    ],
+    "correct": 0,
+    "explanation": "zlib.crc32c() używa wielomianu Castagnoli (RFC 3720) i według dokumentacji daje inne wyniki niż zlib.crc32() dla tych samych danych. Obie funkcje przyjmują stringi (kodowane jako UTF-8) i Buffery, zwracają 32-bitową liczbę bez znaku i pozwalają kontynuować sumę przez drugi argument. Żadna nie nadaje się do uwierzytelniania kryptograficznego.",
+    "source_url": "https://nodejs.org/docs/v26.14.0/api/zlib.html#zlibcrc32cdata-value",
+    "added_on": "2026-12-01"
+  },
+  {
+    "id": "nodejs-mid-070",
+    "topic": "streams-and-buffers",
+    "kind": "single_choice",
+    "prompt": "Node.js 26.11+. Co wypisze ten kod?",
+    "code": "const buf = Buffer.from('€ 100', 'utf8')\nconsole.log(buf.length, Buffer.stringLength(buf))",
+    "options": [
+      "7 5",
+      "5 5",
+      "7 7",
+      "5 7"
+    ],
+    "correct": 0,
+    "explanation": "Znak € zajmuje w UTF-8 trzy bajty, więc bufor ma 7 bajtów. Buffer.stringLength() zwraca długość (w jednostkach UTF-16) stringa, który dałoby buf.toString(encoding), bez dekodowania danych — tu 5. To odwrotność Buffer.byteLength(). Wynik można porównać z buffer.constants.MAX_STRING_LENGTH przed dekodowaniem dużego bufora.",
+    "source_url": "https://nodejs.org/docs/v26.14.0/api/buffer.html#static-method-bufferstringlengthinput-encoding",
+    "added_on": "2026-12-01"
+  },
+  {
+    "id": "nodejs-mid-071",
+    "topic": "streams-and-buffers",
+    "kind": "single_choice",
+    "prompt": "Node.js 26.11+. Co zwrócą te dwa wywołania buffer.isLatin1()?",
+    "code": "import { isLatin1 } from 'node:buffer'\n\nisLatin1('\\u0080')\nisLatin1('€')",
+    "options": [
+      "true, a potem false",
+      "false, a potem true — 'latin1' to alias windows-1252, w którym € to bajt 0x80",
+      "false i false — oba znaki są spoza ASCII",
+      "true i true — oba znaki da się zapisać jednym bajtem"
+    ],
+    "correct": 0,
+    "explanation": "isLatin1() sprawdza, czy każda jednostka UTF-16 stringa mieści się w zakresie U+0000–U+00FF, czyli definicję 'latin1' w Node.js. Nie używa definicji z WHATWG Encoding, gdzie etykieta latin1 oznacza windows-1252. \\u0080 jest więc latin1, a € (U+20AC) nie. W odróżnieniu od isAscii() i isUtf8() funkcja przyjmuje string, a nie bufor.",
+    "source_url": "https://nodejs.org/docs/v26.14.0/api/buffer.html#bufferislatin1input",
+    "added_on": "2026-12-01"
+  },
+  {
+    "id": "nodejs-mid-072",
+    "topic": "modules-and-http",
+    "kind": "single_choice",
+    "prompt": "Proxy w gorącej ścieżce odfiltrowuje nagłówki, których Node.js nie przyjmie. Czym http.isValidHeaderName() (Node.js 26.11) różni się od http.validateHeaderName()?",
+    "options": [
+      "Wykonuje to samo sprawdzenie, ale zwraca boolean zamiast rzucać błąd, więc nie tworzy wyjątków przy spodziewanych złych danych",
+      "Jest łagodniejsza i akceptuje spacje w nazwie, gdy przekażesz opcję httpValidation: 'relaxed'",
+      "Sprawdza dodatkowo, czy nagłówek jest zarejestrowany w IANA",
+      "Zwraca znormalizowaną nazwę zapisaną małymi literami albo null"
+    ],
+    "correct": 0,
+    "explanation": "Dokumentacja opisuje isValidHeaderName() jako to samo sprawdzenie co validateHeaderName() (niepusty string będący tokenem HTTP), tylko z wynikiem zamiast wyjątku — z myślą o gorących ścieżkach. Funkcja nie przyjmuje opcji; httpValidation ma tylko isValidHeaderValue(). Ponieważ metody HTTP też są tokenami, można nią walidować również metody.",
+    "source_url": "https://nodejs.org/docs/v26.14.0/api/http.html#httpisvalidheadernamename",
+    "added_on": "2026-12-01"
+  },
+  {
+    "id": "nodejs-mid-073",
+    "topic": "modules-and-http",
+    "kind": "single_choice",
+    "prompt": "Node.js 26.11+. Co zwrócą kolejne wywołania z domyślnymi opcjami?",
+    "code": "import { isValidHeaderValue } from 'node:http'\n\nisValidHeaderValue(123)\nisValidHeaderValue(undefined)\nisValidHeaderValue('a\\r\\nb')",
+    "options": [
+      "true, false, false",
+      "false, false, false — poprawne są tylko stringi",
+      "true, true, false — undefined zamienia się na string \"undefined\"",
+      "true, false, true — CRLF jest dozwolony w domyślnym trybie"
+    ],
+    "correct": 0,
+    "explanation": "Wartości niebędące stringami są zamieniane na string, tak jak w setHeader(), więc 123 jest poprawne. undefined i symbole nigdy nie są poprawnymi wartościami nagłówka. CR i LF w wartości są niedozwolone (to klasyczny wektor wstrzykiwania nagłówków). Domyślny tryb to httpValidation: 'strict'.",
+    "source_url": "https://nodejs.org/docs/v26.14.0/api/http.html#httpisvalidheadervaluevalue-options",
+    "added_on": "2026-12-01"
+  },
+  {
+    "id": "nodejs-mid-074",
+    "topic": "modules-and-http",
+    "kind": "single_choice",
+    "prompt": "Monorepo: pliki .ts pakietu workspace @acme/utils leżą w node_modules/@acme/utils, a aplikacja korzysta z natywnego usuwania typów. Co daje flaga --experimental-strip-private-modules z Node.js 26.14?",
+    "options": [
+      "Pozwala usuwać typy z plików w node_modules, ale tylko gdy package.json pakietu ma \"private\": true; dla pozostałych pakietów nadal leci ERR_UNSUPPORTED_NODE_MODULES_TYPE_STRIPPING",
+      "Pozwala usuwać typy we wszystkich pakietach w node_modules, także pobranych z rejestru npm",
+      "Wyłącza usuwanie typów w pakietach prywatnych, żeby przyspieszyć start aplikacji",
+      "Włącza obsługę aliasów z tsconfig \"paths\" w pakietach workspace"
+    ],
+    "correct": 0,
+    "explanation": "Domyślnie Node.js odmawia usuwania typów z plików TypeScript w node_modules, żeby zniechęcić do publikowania pakietów w TS. Nowa flaga luzuje to wyłącznie dla pakietów z \"private\": true, czyli niepublikowanych pakietów workspace. Dokumentacja zaznacza, że ograniczenie do pakietów prywatnych nie zostanie zniesione, a funkcja jest przeznaczona do lokalnego developmentu. Aliasy z \"paths\" nadal nie są obsługiwane.",
+    "source_url": "https://nodejs.org/docs/v26.14.0/api/cli.html#--experimental-strip-private-modules",
+    "added_on": "2026-12-01"
+  },
+  {
+    "id": "nodejs-mid-075",
+    "topic": "data-and-testing",
+    "kind": "single_choice",
+    "prompt": "Node.js 26.14 dodał do mocków test runnera mockResolvedValue(). Co będzie w a i b?",
+    "code": "test('retry', async (t) => {\n  const fetchUser = t.mock.fn()\n  fetchUser.mock.mockResolvedValue({ id: 1 })\n\n  const a = await fetchUser()\n  const b = await fetchUser()\n})",
+    "options": [
+      "W obu { id: 1 } — to skrót od mockImplementation(() => Promise.resolve(value)), który działa dla każdego kolejnego wywołania",
+      "W a { id: 1 }, w b undefined — wartość obowiązuje tylko przy pierwszym wywołaniu",
+      "W obu obiekt Promise, bo await nie rozpakowuje wartości zwracanych przez mock",
+      "Test rzuci błąd, bo mockResolvedValue() wymaga, żeby t.mock.fn() dostało implementację"
+    ],
+    "correct": 0,
+    "explanation": "mockResolvedValue(value) zmienia implementację mocka na funkcję zwracającą Promise.resolve(value) — na stałe, tak jak mockImplementation(). W tym samym wydaniu doszły też mockReturnValue(), mockRejectedValue() i mockThrownValue(). Do zmiany tylko jednego wywołania nadal służy mockImplementationOnce().",
+    "source_url": "https://nodejs.org/docs/v26.14.0/api/test.html#ctxmockresolvedvaluevalue",
+    "added_on": "2026-12-01"
   }
 ]
