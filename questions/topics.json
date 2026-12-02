@@ -803,5 +803,12 @@
     "title": "Tła i marginesy od środka",
     "description": "background-clip: border-area i margin-trim",
     "icon": "layout"
+  },
+  {
+    "technology": "css",
+    "slug": "view-transitions",
+    "title": "Przejścia widoków",
+    "description": "View Transitions między dokumentami: @view-transition, view-transition-name i render blocking",
+    "icon": "layout"
   }
 ]

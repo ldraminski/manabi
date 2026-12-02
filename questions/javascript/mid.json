@@ -702,5 +702,37 @@
     "explanation": "MDN (RequestInit): opcja duplex musi być podana, gdy body jest ReadableStream, a jej jedyna dozwolona wartość to 'half' — przeglądarka wysyła całe żądanie, zanim zacznie przetwarzać odpowiedź. Bez niej fetch odrzuci obietnicę z TypeError.",
     "source_url": "https://github.com/mdn/content/blob/main/files/en-us/web/api/requestinit/index.md",
     "added_on": "2026-11-29"
+  },
+  {
+    "id": "javascript-mid-043",
+    "topic": "browser",
+    "kind": "single_choice",
+    "prompt": "Implementujesz przeciąganie mapy środkowym przyciskiem (kółkiem). W obsłudze mousemove musisz sprawdzić, czy ten przycisk jest wciśnięty. Który warunek jest poprawny?",
+    "options": [
+      "event.button === 1",
+      "event.buttons & 4",
+      "event.buttons & 1",
+      "event.button === 4"
+    ],
+    "correct": 1,
+    "explanation": "event.button gwarantuje poprawną wartość tylko w zdarzeniach wywołanych wciśnięciem lub zwolnieniem przycisku, więc w mousemove jest niewiarygodne. event.buttons to maska bitowa wciśniętych przycisków przy każdym zdarzeniu myszy: 1 — główny, 2 — drugorzędny, 4 — pomocniczy (środkowy), 8 — Wstecz, 16 — Dalej. Uwaga: ten sam środkowy przycisk ma button 1, ale bit 4 w buttons.",
+    "source_url": "https://github.com/mdn/content/blob/main/files/en-us/web/api/mouseevent/buttons/index.md",
+    "added_on": "2026-12-02"
+  },
+  {
+    "id": "javascript-mid-044",
+    "topic": "browser",
+    "kind": "single_choice",
+    "prompt": "Użytkownik wciska boczny przycisk myszy „Wstecz” (czwarty przycisk). Jakie wartości mają event.button i event.buttons w zdarzeniu mousedown?",
+    "options": [
+      "button: 3, buttons: 8",
+      "button: 4, buttons: 4",
+      "button: 3, buttons: 3",
+      "button: 8, buttons: 8"
+    ],
+    "correct": 0,
+    "explanation": "W MouseEvent.button przyciski są numerowane kolejno: 3 to czwarty przycisk (zwykle Wstecz), 4 — piąty (Dalej). MouseEvent.buttons to maska bitowa, gdzie czwarty przycisk ma wartość 8, a piąty 16.",
+    "source_url": "https://github.com/mdn/content/blob/main/files/en-us/web/api/mouseevent/button/index.md",
+    "added_on": "2026-12-02"
   }
 ]

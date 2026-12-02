@@ -484,5 +484,136 @@
     "explanation": "block-start zeruje margines pierwszego dziecka przylegający do początkowej krawędzi kontenera. Marginesy między akapitami i dolny margines ostatniego zostają; usunęłoby go block-end albo block. Marginesy samego kontenera nie są zmieniane.",
     "source_url": "https://github.com/mdn/content/blob/main/files/en-us/web/css/reference/properties/margin-trim/index.md",
     "added_on": "2026-11-29"
+  },
+  {
+    "id": "css-mid-030",
+    "topic": "view-transitions",
+    "kind": "single_choice",
+    "prompt": "Strona wielostronicowa (MPA). Reguła @view-transition { navigation: auto; } jest tylko w CSS strony docelowej /b. Użytkownik klika link ze strony /a (bez tej reguły) do /b w tym samym originie. Co się stanie?",
+    "code": "/* tylko w style-b.css */\n@view-transition {\n  navigation: auto;\n}",
+    "options": [
+      "Przejście się uruchomi, bo wystarczy, że opt-in ma strona docelowa",
+      "Przejścia nie będzie — oba dokumenty, bieżący i docelowy, muszą mieć @view-transition z navigation: auto",
+      "Przejście się uruchomi, ale tylko przy powrocie przyciskiem Wstecz z /b do /a",
+      "Przeglądarka zgłosi błąd CSS w konsoli i zignoruje regułę"
+    ],
+    "correct": 1,
+    "explanation": "Przejście między dokumentami wymaga, żeby oba dokumenty nawigacji były w tym samym originie i oba miały opt-in przez @view-transition z navigation: auto. Sama strona docelowa nie wystarczy — zwykle regułę umieszcza się we wspólnym arkuszu stylów.",
+    "source_url": "https://github.com/mdn/content/blob/main/files/en-us/web/css/reference/at-rules/@view-transition/index.md",
+    "added_on": "2026-12-02"
+  },
+  {
+    "id": "css-mid-031",
+    "topic": "view-transitions",
+    "kind": "single_choice",
+    "prompt": "Obie strony serwisu mają @view-transition { navigation: auto; } i są w tym samym originie. Przy której nawigacji przejście NIE zostanie odegrane?",
+    "options": [
+      "Kliknięcie zwykłego linku <a> na stronie",
+      "Powrót przyciskiem Wstecz przeglądarki",
+      "Wpisanie adresu drugiej strony w pasku adresu"
+    ],
+    "correct": 2,
+    "explanation": "Przy navigation: auto nawigacje typu push i replace muszą być zainicjowane interakcją użytkownika z treścią strony, a nie elementem interfejsu przeglądarki — wpisanie adresu w pasku tego warunku nie spełnia. Nawigacja traverse (Wstecz/Dalej) jest dozwolona, a kliknięcie linku to push z treści strony.",
+    "source_url": "https://github.com/mdn/content/blob/main/files/en-us/web/css/reference/at-rules/@view-transition/index.md",
+    "added_on": "2026-12-02"
+  },
+  {
+    "id": "css-mid-032",
+    "topic": "view-transitions",
+    "kind": "single_choice",
+    "prompt": "Strona example.com i sklep shop.example.com mają w CSS @view-transition { navigation: auto; }. Użytkownik klika link z example.com do shop.example.com. Co się stanie?",
+    "options": [
+      "Przejście się uruchomi, bo obie strony należą do tej samej domeny rejestrowanej",
+      "Przejście się uruchomi, jeśli sklep wyśle nagłówek CORS",
+      "Przejścia nie będzie — przejścia między dokumentami działają tylko w obrębie tego samego originu, a subdomena to inny origin",
+      "Przejście się uruchomi, ale tylko dla elementu root"
+    ],
+    "correct": 2,
+    "explanation": "Przejścia między dokumentami (MPA) działają obecnie tylko między dokumentami z tego samego originu, bez przekierowań przez inne originy. Origin to schemat, host i port, więc example.com i shop.example.com to różne originy — „ta sama domena” nie wystarcza.",
+    "source_url": "https://github.com/mdn/content/blob/main/files/en-us/web/api/view_transition_api/using/index.md",
+    "added_on": "2026-12-02"
+  },
+  {
+    "id": "css-mid-033",
+    "topic": "view-transitions",
+    "kind": "single_choice",
+    "prompt": "Każda karta produktu na liście ma w CSS view-transition-name: product-card. Wywołujesz document.startViewTransition(). Co się stanie?",
+    "code": ".card {\n  view-transition-name: product-card;\n}",
+    "options": [
+      "Wszystkie karty zostaną zanimowane jako jedna grupa",
+      "Zostanie zanimowana tylko pierwsza karta w kolejności DOM",
+      "ViewTransition.ready zostanie odrzucone, a przejście pominięte, bo nazwa musi być unikalna wśród renderowanych elementów",
+      "Przeglądarka automatycznie doda do nazw kolejne numery"
+    ],
+    "correct": 2,
+    "explanation": "Wartość view-transition-name każdego renderowanego elementu musi być unikalna. Gdy dwa elementy mają tę samą nazwę w tym samym czasie, ViewTransition.ready jest odrzucane i przejście jest pomijane. Unikalne nazwy dla wielu elementów można nadać automatycznie wartością match-element.",
+    "source_url": "https://github.com/mdn/content/blob/main/files/en-us/web/api/view_transition_api/using/index.md",
+    "added_on": "2026-12-02"
+  },
+  {
+    "id": "css-mid-034",
+    "topic": "view-transitions",
+    "kind": "single_choice",
+    "prompt": "Przejście między dokumentami (MPA) z /lista do /produkt. Własna animacja jest zdefiniowana selektorami ::view-transition-old(root) i ::view-transition-new(root). W CSS której strony muszą się znaleźć te style, żeby zadziałały przy przejściu z /lista do /produkt?",
+    "options": [
+      "Tylko w CSS strony /lista",
+      "Tylko w CSS strony /produkt",
+      "W CSS obu stron — inaczej przeglądarka użyje animacji domyślnej",
+      "W żadnej — przy MPA pseudoelementy przejścia ustawia się tylko w JavaScripcie"
+    ],
+    "correct": 1,
+    "explanation": "Przy przejściach między dokumentami drzewo pseudoelementów ::view-transition istnieje tylko w dokumencie docelowym, więc to tam muszą być style animacji. Jeśli przejście ma działać w obie strony, style trzeba umieścić w obu dokumentach (np. we wspólnym arkuszu).",
+    "source_url": "https://github.com/mdn/content/blob/main/files/en-us/web/api/view_transition_api/using/index.md",
+    "added_on": "2026-12-02"
+  },
+  {
+    "id": "css-mid-035",
+    "topic": "view-transitions",
+    "kind": "single_choice",
+    "prompt": "Przejście między dokumentami czasem startuje, zanim przeglądarka sparsuje główną treść nowej strony. Do <head> strony docelowej dodajesz poniższy element. Co on robi?",
+    "code": "<link rel=\"expect\" href=\"#lead-content\" blocking=\"render\" />",
+    "options": [
+      "Pobiera z wyprzedzeniem element #lead-content z serwera",
+      "Wstrzymuje renderowanie dokumentu, dopóki element #lead-content nie zostanie sparsowany, więc przejście startuje na spójnym widoku",
+      "Pomija przejście, jeśli #lead-content nie istnieje w dokumencie",
+      "Przewija stronę do #lead-content po zakończeniu przejścia"
+    ],
+    "correct": 1,
+    "explanation": "<link rel=\"expect\" href=\"#id\" blocking=\"render\"> blokuje renderowanie, dopóki wskazany element nie zostanie sparsowany, więc przejście animuje już kompletny widok początkowy. Elementy link, script i style z blocking=\"render\" blokują renderowanie tylko wtedy, gdy są w <head>.",
+    "source_url": "https://github.com/mdn/content/blob/main/files/en-us/web/api/view_transition_api/using/index.md",
+    "added_on": "2026-12-02"
+  },
+  {
+    "id": "css-mid-036",
+    "topic": "view-transitions",
+    "kind": "single_choice",
+    "prompt": "W obsłudze zdarzenia pageswap ustawiasz style.viewTransitionName na klikniętym elemencie, żeby zanimować tylko go. Dlaczego dokumentacja każe usunąć tę nazwę, gdy snapshoty zostaną już zrobione?",
+    "options": [
+      "Bo pozostawiona nazwa blokuje zapis strony w bfcache",
+      "Bo nazwa zostałaby w stanie strony zapisanym w bfcache; po powrocie Wstecz pagereveal ustawiłby tę samą nazwę na innym elemencie, a duplikat nazwy pomija przejście",
+      "Bo pozostawiona nazwa wyłącza zdarzenie pagereveal na stronie docelowej",
+      "Bo przeglądarka nie pozwala zmieniać viewTransitionName dwa razy na tym samym elemencie"
+    ],
+    "correct": 1,
+    "explanation": "Strona opuszczana przez nawigację może trafić do bfcache razem z ustawionymi nazwami. Gdy użytkownik wróci przyciskiem Wstecz, obsługa pagereveal ustawi te same nazwy na innych elementach — a jeśli dwa elementy mają ten sam view-transition-name, przejście zostaje pominięte.",
+    "source_url": "https://github.com/mdn/content/blob/main/files/en-us/web/api/view_transition_api/using/index.md",
+    "added_on": "2026-12-02"
+  },
+  {
+    "id": "css-mid-037",
+    "topic": "css-functions",
+    "kind": "single_choice",
+    "prompt": "Kontener ma width: 200px, a element w środku width: 50%. Co zwrócą te dwa odczyty?",
+    "code": "getComputedStyle(item).width;\nitem.computedStyleMap().get(\"width\").toString();",
+    "options": [
+      "\"100px\" i \"100px\"",
+      "\"50%\" i \"50%\"",
+      "\"100px\" i \"50%\"",
+      "\"50%\" i \"100px\""
+    ],
+    "correct": 2,
+    "explanation": "getComputedStyle() zwraca wartości rozwiązane (resolved), a dla width po layoucie jest to wartość użyta w pikselach. computedStyleMap() zwraca wartości obliczone (computed) jako obiekty CSS Typed OM — dla procentowej szerokości to wciąż 50%.",
+    "source_url": "https://github.com/mdn/content/blob/main/files/en-us/web/api/element/computedstylemap/index.md",
+    "added_on": "2026-12-02"
   }
 ]

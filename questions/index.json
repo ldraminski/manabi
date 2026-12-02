@@ -1768,6 +1768,70 @@
     "added_on": "2026-11-29"
   },
   {
+    "id": "css-mid-030",
+    "technology": "css",
+    "level": "mid",
+    "topic": "view-transitions",
+    "kind": "single_choice",
+    "added_on": "2026-12-02"
+  },
+  {
+    "id": "css-mid-031",
+    "technology": "css",
+    "level": "mid",
+    "topic": "view-transitions",
+    "kind": "single_choice",
+    "added_on": "2026-12-02"
+  },
+  {
+    "id": "css-mid-032",
+    "technology": "css",
+    "level": "mid",
+    "topic": "view-transitions",
+    "kind": "single_choice",
+    "added_on": "2026-12-02"
+  },
+  {
+    "id": "css-mid-033",
+    "technology": "css",
+    "level": "mid",
+    "topic": "view-transitions",
+    "kind": "single_choice",
+    "added_on": "2026-12-02"
+  },
+  {
+    "id": "css-mid-034",
+    "technology": "css",
+    "level": "mid",
+    "topic": "view-transitions",
+    "kind": "single_choice",
+    "added_on": "2026-12-02"
+  },
+  {
+    "id": "css-mid-035",
+    "technology": "css",
+    "level": "mid",
+    "topic": "view-transitions",
+    "kind": "single_choice",
+    "added_on": "2026-12-02"
+  },
+  {
+    "id": "css-mid-036",
+    "technology": "css",
+    "level": "mid",
+    "topic": "view-transitions",
+    "kind": "single_choice",
+    "added_on": "2026-12-02"
+  },
+  {
+    "id": "css-mid-037",
+    "technology": "css",
+    "level": "mid",
+    "topic": "css-functions",
+    "kind": "single_choice",
+    "added_on": "2026-12-02"
+  },
+  {
     "id": "css-senior-001",
     "technology": "css",
     "level": "senior",
@@ -3072,6 +3136,14 @@
     "added_on": "2026-11-30"
   },
   {
+    "id": "javascript-junior-025",
+    "technology": "javascript",
+    "level": "junior",
+    "topic": "browser",
+    "kind": "single_choice",
+    "added_on": "2026-12-02"
+  },
+  {
     "id": "javascript-mid-001",
     "technology": "javascript",
     "level": "mid",
@@ -3406,6 +3478,22 @@
     "topic": "web-apis",
     "kind": "single_choice",
     "added_on": "2026-11-29"
+  },
+  {
+    "id": "javascript-mid-043",
+    "technology": "javascript",
+    "level": "mid",
+    "topic": "browser",
+    "kind": "single_choice",
+    "added_on": "2026-12-02"
+  },
+  {
+    "id": "javascript-mid-044",
+    "technology": "javascript",
+    "level": "mid",
+    "topic": "browser",
+    "kind": "single_choice",
+    "added_on": "2026-12-02"
   },
   {
     "id": "javascript-senior-001",
