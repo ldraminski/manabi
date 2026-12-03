@@ -310,5 +310,38 @@
     "explanation": "use sprawdza pola Promise: przy status 'fulfilled' czyta value synchronicznie, przy 'rejected' rzuca reason, a przy braku pola lub 'pending' zawiesza. React ustawia status sam na Promise bez tego pola, ale ustawienie go w cache oszczędza dodatkowy render, gdy dane są już dostępne.",
     "source_url": "https://github.com/reactjs/react.dev/blob/main/src/content/reference/react/use.md",
     "added_on": "2026-11-15"
+  },
+  {
+    "id": "react-senior-020",
+    "topic": "server-and-client",
+    "kind": "single_choice",
+    "prompt": "React 19.3. Część komponentów wywołuje use(browser(() => new Error(\"draft w localStorage\"))). Chcesz w logach serwera widzieć, które poddrzewa trafiają do renderowania w przeglądarce. Gdzie React to zgłosi?",
+    "options": [
+      "W onError renderera serwerowego, a po hydracji także w onRecoverableError z hydrateRoot",
+      "Nigdzie — use(browser()) jest dla Reacta zwykłym zawieszeniem, takim jak oczekiwanie na dane",
+      "W onBrowserBailout przekazanym do API react-dom/server: dostaje Error, którego cause to wartość zwrócona przez funkcję reason, oraz errorInfo z componentStack",
+      "W onShellError, bo komponent nie wyrenderował się w powłoce"
+    ],
+    "correct": 2,
+    "explanation": "Gdy React zostawia fallback Suspense dla przeglądarki, nie woła onError renderera ani onRecoverableError z hydrateRoot. Do raportowania służy opcja onBrowserBailout(error, errorInfo): error.cause to podany reason (funkcja reason jest wołana tylko na serwerze, a jej wynik nie trafia do HTML), a errorInfo.componentStack wskazuje miejsce. Wyjątek: bez granicy Suspense render się nie udaje i błąd idzie zwykłymi callbackami błędów, nie onBrowserBailout.",
+    "source_url": "https://github.com/reactjs/react.dev/blob/main/src/content/reference/react-dom/browser.md",
+    "added_on": "2026-12-03"
+  },
+  {
+    "id": "react-senior-021",
+    "topic": "server-and-client",
+    "kind": "single_choice",
+    "prompt": "React 19.3. Serwer streamuje HTML przez renderToPipeableStream. Po wysłaniu powłoki nie chcesz czekać na wolne dane dłużej niż 2 s. Co się stanie po tym abort?",
+    "code": "const { pipe, abort } = renderToPipeableStream(<App />, {\n  onShellReady() {\n    pipe(response);\n    setTimeout(() => {\n      abort(browser('Render na serwerze przekroczył limit czasu.'));\n    }, 2000);\n  },\n  onBrowserBailout(error, errorInfo) {\n    log(error, errorInfo);\n  },\n});",
+    "options": [
+      "Oczekujące granice Suspense zostaną w HTML jako fallback, a ich treść wyrenderuje przeglądarka; każda taka granica trafi do onBrowserBailout, a onError ani onRecoverableError nie zostaną wywołane",
+      "Strumień zostanie zamknięty z błędem, a klient dostanie niekompletny HTML bez skryptów hydracji",
+      "Tak samo jak abort() bez argumentu: każda oczekująca granica trafi do onError, a po hydracji do onRecoverableError",
+      "abort zignoruje wartość z browser() — powód przerwania musi być obiektem Error"
+    ],
+    "correct": 0,
+    "explanation": "Wartość zwróconą przez browser() można podać jako powód przerwania renderu serwerowego. React zostawia wtedy oczekujące granice Suspense w stanie fallback i dokańcza je w przeglądarce. Taki powód nie wywołuje onError ani onRecoverableError z hydrateRoot — zamiast tego każda odzyskana granica jest zgłaszana do onBrowserBailout. Dla API przyjmujących AbortSignal przekazuje się browser() jako powód do AbortController.abort().",
+    "source_url": "https://github.com/reactjs/react.dev/blob/main/src/content/reference/react-dom/browser.md",
+    "added_on": "2026-12-03"
   }
 ]

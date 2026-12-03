@@ -232,5 +232,39 @@
     "explanation": "W nowszych przeglądarkach target=\"_blank\" na <a> domyślnie działa jak rel=\"noopener\", więc otwarta strona nie dostaje window.opener. rel=\"noopener\" dopisuje się dziś głównie dla starszych przeglądarek.",
     "source_url": "https://github.com/mdn/content/blob/main/files/en-us/web/html/reference/elements/a/index.md",
     "added_on": "2026-11-21"
+  },
+  {
+    "id": "html-junior-016",
+    "topic": "semantics-and-forms",
+    "kind": "single_choice",
+    "prompt": "Sekcja adresu dostawy jest w <fieldset disabled>. Użytkownik wysyła formularz. Co trafi do serwera z pól w tej sekcji?",
+    "code": "<form>\n  <fieldset disabled>\n    <legend>Adres dostawy</legend>\n    <input name=\"street\" value=\"Długa 1\">\n    <input name=\"city\" value=\"Gdańsk\">\n  </fieldset>\n  <button>Zamów</button>\n</form>",
+    "options": [
+      "Obie wartości — disabled na fieldset zmienia tylko wygląd pól",
+      "Tylko pierwsze pole, bo disabled działa na najbliższy element",
+      "Nic — wszystkie kontrolki wewnątrz wyłączonego fieldset są wyłączone, więc nie da się ich edytować i nie są wysyłane z formularzem",
+      "Obie wartości, ale pola są tylko do odczytu, jak przy readonly"
+    ],
+    "correct": 2,
+    "explanation": "Atrybut disabled na <fieldset> wyłącza wszystkie kontrolki formularza wewnątrz: nie można ich edytować, nie dostają zdarzeń kliknięcia ani fokusa i nie są wysyłane z formularzem. Wyjątkiem są kontrolki umieszczone wewnątrz pierwszego <legend>.",
+    "source_url": "https://github.com/mdn/content/blob/main/files/en-us/web/html/reference/elements/fieldset/index.md",
+    "added_on": "2026-12-03"
+  },
+  {
+    "id": "html-junior-017",
+    "topic": "semantics-and-forms",
+    "kind": "single_choice",
+    "prompt": "Strona https://shop.example ma link do faktury na innej domenie. Serwer faktur nie wysyła nagłówka Content-Disposition. Co się stanie po kliknięciu?",
+    "code": "<a href=\"https://files.other.example/faktura-42.pdf\" download=\"faktura.pdf\">\n  Pobierz fakturę\n</a>",
+    "options": [
+      "Przeglądarka pobierze plik i zapisze go jako faktura.pdf",
+      "Przeglądarka pobierze plik pod oryginalną nazwą faktura-42.pdf",
+      "Link nie zadziała, bo download wymaga linku względnego",
+      "Atrybut download zostanie zignorowany i nastąpi zwykła nawigacja do pliku, bo download działa tylko dla adresów z tego samego originu oraz blob: i data:"
+    ],
+    "correct": 3,
+    "explanation": "download działa tylko dla adresów z tego samego originu, blob: z tego samego originu i data:. Dla innych adresów atrybut jest ignorowany i przeglądarka po prostu przechodzi pod link — chyba że serwer docelowy sam wymusi pobieranie nagłówkiem Content-Disposition.",
+    "source_url": "https://github.com/mdn/content/blob/main/files/en-us/web/html/reference/elements/a/index.md",
+    "added_on": "2026-12-03"
   }
 ]

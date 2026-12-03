@@ -233,5 +233,22 @@
     "explanation": "301 oznacza trwałe przeniesienie zasobu pod adres z nagłówka Location. Wyszukiwarki przenoszą wtedy pozycję starego adresu na nowy. 302 oznacza przekierowanie tymczasowe.",
     "source_url": "https://github.com/mdn/content/blob/main/files/en-us/web/http/reference/status/301/index.md",
     "added_on": "2026-11-21"
+  },
+  {
+    "id": "rest-api-junior-016",
+    "topic": "http-basics",
+    "kind": "single_choice",
+    "prompt": "Endpoint /reports umie zwrócić JSON i CSV. Klient wysyła poniższy nagłówek. Który format serwer powinien wybrać?",
+    "code": "Accept: text/csv;q=0.5, application/json",
+    "options": [
+      "application/json — bez q waga wynosi domyślnie 1, czyli więcej niż 0.5",
+      "text/csv — wygrywa typ podany jako pierwszy",
+      "text/csv — q=0.5 oznacza wyższy priorytet niż brak q",
+      "Żaden — przy dwóch typach serwer musi odpowiedzieć 406 Not Acceptable"
+    ],
+    "correct": 0,
+    "explanation": "Wagi q (od 0 do 1) określają kolejność preferencji, a wartość bez q ma domyślnie wagę 1. application/json ma więc wyższy priorytet niż text/csv;q=0.5, niezależnie od kolejności na liście.",
+    "source_url": "https://github.com/mdn/content/blob/main/files/en-us/glossary/quality_values/index.md",
+    "added_on": "2026-12-03"
   }
 ]

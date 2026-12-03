@@ -232,5 +232,21 @@
     "explanation": "git clone domyślnie nazywa źródłowe repozytorium origin i zapisuje jego gałęzie jako refs/remotes/origin/*. Inną nazwę można podać opcją --origin.",
     "source_url": "https://github.com/git/git/blob/master/Documentation/git-clone.adoc",
     "added_on": "2026-11-21"
+  },
+  {
+    "id": "git-junior-016",
+    "topic": "daily-workflow",
+    "kind": "single_choice",
+    "prompt": "Pracujesz na gałęzi feature/login, przełączasz się na main, żeby coś sprawdzić, i chcesz wrócić. Które polecenie przełączy cię z powrotem na feature/login?",
+    "options": [
+      "git switch ..",
+      "git switch -",
+      "git switch HEAD~1",
+      "git switch --back"
+    ],
+    "correct": 1,
+    "explanation": "git switch - to skrót od @{-1}, czyli gałęzi, na której byłeś przed ostatnim przełączeniem. Przydaje się do szybkiego skakania między dwiema gałęziami. HEAD~1 to commit-rodzic, a nie poprzednia gałąź — git switch odmówi przejścia na niego bez --detach.",
+    "source_url": "https://github.com/git/git/blob/master/Documentation/git-switch.adoc",
+    "added_on": "2026-12-03"
   }
 ]

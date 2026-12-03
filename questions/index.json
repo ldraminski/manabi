@@ -1408,6 +1408,22 @@
     "added_on": "2026-11-21"
   },
   {
+    "id": "aws-senior-015",
+    "technology": "aws",
+    "level": "senior",
+    "topic": "sqs",
+    "kind": "single_choice",
+    "added_on": "2026-12-03"
+  },
+  {
+    "id": "aws-senior-016",
+    "technology": "aws",
+    "level": "senior",
+    "topic": "sqs",
+    "kind": "single_choice",
+    "added_on": "2026-12-03"
+  },
+  {
     "id": "css-junior-001",
     "technology": "css",
     "level": "junior",
@@ -2072,6 +2088,14 @@
     "added_on": "2026-11-21"
   },
   {
+    "id": "git-junior-016",
+    "technology": "git",
+    "level": "junior",
+    "topic": "daily-workflow",
+    "kind": "single_choice",
+    "added_on": "2026-12-03"
+  },
+  {
     "id": "git-mid-001",
     "technology": "git",
     "level": "mid",
@@ -2622,6 +2646,22 @@
     "topic": "semantics-and-forms",
     "kind": "single_choice",
     "added_on": "2026-11-21"
+  },
+  {
+    "id": "html-junior-016",
+    "technology": "html",
+    "level": "junior",
+    "topic": "semantics-and-forms",
+    "kind": "single_choice",
+    "added_on": "2026-12-03"
+  },
+  {
+    "id": "html-junior-017",
+    "technology": "html",
+    "level": "junior",
+    "topic": "semantics-and-forms",
+    "kind": "single_choice",
+    "added_on": "2026-12-03"
   },
   {
     "id": "html-mid-001",
@@ -3606,6 +3646,14 @@
     "topic": "memory-and-concurrency",
     "kind": "single_choice",
     "added_on": "2026-11-23"
+  },
+  {
+    "id": "javascript-senior-015",
+    "technology": "javascript",
+    "level": "senior",
+    "topic": "memory-and-concurrency",
+    "kind": "single_choice",
+    "added_on": "2026-12-03"
   },
   {
     "id": "nextjs-junior-001",
@@ -5672,6 +5720,14 @@
     "added_on": "2026-11-24"
   },
   {
+    "id": "react-mid-032",
+    "technology": "react",
+    "level": "mid",
+    "topic": "server-and-client",
+    "kind": "single_choice",
+    "added_on": "2026-12-03"
+  },
+  {
     "id": "react-senior-001",
     "technology": "react",
     "level": "senior",
@@ -5824,6 +5880,22 @@
     "added_on": "2026-11-15"
   },
   {
+    "id": "react-senior-020",
+    "technology": "react",
+    "level": "senior",
+    "topic": "server-and-client",
+    "kind": "single_choice",
+    "added_on": "2026-12-03"
+  },
+  {
+    "id": "react-senior-021",
+    "technology": "react",
+    "level": "senior",
+    "topic": "server-and-client",
+    "kind": "single_choice",
+    "added_on": "2026-12-03"
+  },
+  {
     "id": "rest-api-junior-001",
     "technology": "rest-api",
     "level": "junior",
@@ -5942,6 +6014,14 @@
     "topic": "http-basics",
     "kind": "single_choice",
     "added_on": "2026-11-21"
+  },
+  {
+    "id": "rest-api-junior-016",
+    "technology": "rest-api",
+    "level": "junior",
+    "topic": "http-basics",
+    "kind": "single_choice",
+    "added_on": "2026-12-03"
   },
   {
     "id": "rest-api-mid-001",
@@ -7422,6 +7502,22 @@
     "topic": "components-in-depth",
     "kind": "single_choice",
     "added_on": "2026-11-22"
+  },
+  {
+    "id": "vue-mid-023",
+    "technology": "vue",
+    "level": "mid",
+    "topic": "components-in-depth",
+    "kind": "single_choice",
+    "added_on": "2026-12-03"
+  },
+  {
+    "id": "vue-mid-024",
+    "technology": "vue",
+    "level": "mid",
+    "topic": "components-in-depth",
+    "kind": "single_choice",
+    "added_on": "2026-12-03"
   },
   {
     "id": "vue-senior-001",

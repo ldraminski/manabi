@@ -222,5 +222,37 @@
     "explanation": "Permissions boundary tylko ogranicza maksymalne uprawnienia i sama niczego nie nadaje. Efektywne uprawnienia to część wspólna polityk tożsamościowych i boundary: DynamoDB odpada, bo nie pozwala na nie boundary, a pozostałe akcje S3 i CloudWatch — bo nie nadaje ich żadna polityka tożsamościowa.",
     "source_url": "https://github.com/awsdocs/iam-user-guide/blob/main/doc_source/access_policies_boundaries.md",
     "added_on": "2026-11-21"
+  },
+  {
+    "id": "aws-senior-015",
+    "topic": "sqs",
+    "kind": "single_choice",
+    "prompt": "Konsumenci przetwarzają z kolejki SQS zadania trwające od 30 s do 40 min, nie da się przewidzieć ile. Przy visibility timeout 5 min długie zadania są wykonywane podwójnie, a przy 45 min zadania po awarii konsumenta czekają długo na ponowienie. Co zaleca AWS?",
+    "options": [
+      "Heartbeat: krótki początkowy visibility timeout (np. 2 min) i przedłużanie go przez ChangeMessageVisibility co minutę, dopóki konsument pracuje",
+      "Ustawić visibility timeout na maksymalne 12 godzin, żeby nigdy nie wygasał w trakcie pracy",
+      "Usuwać wiadomość od razu po odebraniu, a stan zadania trzymać w pamięci konsumenta",
+      "Włączyć long polling, który wstrzymuje licznik visibility timeout podczas przetwarzania"
+    ],
+    "correct": 0,
+    "explanation": "Gdy czas przetwarzania jest nieznany, dokumentacja SQS zaleca heartbeat: początkowy visibility timeout np. 2 minuty i przedłużanie go o 2 minuty co minutę, dopóki konsument pracuje nad wiadomością. Jeśli konsument padnie, heartbeat ustaje i wiadomość szybko wraca do kolejki. Usunięcie przed przetworzeniem gubi zadania przy awarii, a long polling dotyczy tylko oczekiwania na wiadomości.",
+    "source_url": "https://github.com/awsdocs/amazon-sqs-developer-guide/blob/main/doc_source/sqs-visibility-timeout.md",
+    "added_on": "2026-12-03"
+  },
+  {
+    "id": "aws-senior-016",
+    "topic": "sqs",
+    "kind": "single_choice",
+    "prompt": "Konsument SQS przedłuża visibility timeout heartbeatem (ChangeMessageVisibility co kilka minut). Nowy typ zadania trwa ok. 14 godzin. Co się stanie?",
+    "options": [
+      "Nic złego — każde ChangeMessageVisibility liczy limit 12 godzin od nowa",
+      "Po 12 godzinach od ReceiveMessage nie da się już przedłużyć widoczności — przedłużanie nie resetuje tego limitu, więc wiadomość wróci do kolejki; do takiej pracy AWS proponuje Step Functions",
+      "SQS automatycznie przeniesie wiadomość do DLQ po 12 godzinach przetwarzania",
+      "Heartbeat zadziała, jeśli kolejka jest typu FIFO"
+    ],
+    "correct": 1,
+    "explanation": "Maksymalny visibility timeout to 12 godzin liczone od momentu, w którym SQS dostał żądanie ReceiveMessage, a przedłużanie nie resetuje tego maksimum. Po jego upływie wiadomość znów stanie się widoczna i inny konsument może ją odebrać. Jeśli przetwarzanie trwa dłużej niż 12 godzin, dokumentacja proponuje Step Functions.",
+    "source_url": "https://github.com/awsdocs/amazon-sqs-developer-guide/blob/main/doc_source/sqs-visibility-timeout.md",
+    "added_on": "2026-12-03"
   }
 ]

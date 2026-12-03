@@ -364,5 +364,39 @@
     "explanation": "Przy aktualizacji Vue sprawdza, czy prop się zmienił, i porównuje obiekty przez looseEqual. Ta funkcja wołała a.hasOwnProperty(key), a obiekt z Object.create(null) nie ma tej metody, więc leciał TypeError i cała aktualizacja komponentu była przerywana. W 3.5.46 looseEqual używa bezpiecznego helpera hasOwn i radzi sobie z obiektami bez prototypu.",
     "source_url": "https://github.com/vuejs/core/pull/16251",
     "added_on": "2026-11-22"
+  },
+  {
+    "id": "vue-mid-023",
+    "topic": "components-in-depth",
+    "kind": "single_choice",
+    "prompt": "Aplikacja z zakładkami trzyma widoki w <KeepAlive :max=\"3\">. Użytkownik otworzył po kolei zakładki A, B, C, wrócił do A, a potem otworzył D. Co się stanie z instancjami?",
+    "code": "<KeepAlive :max=\"3\">\n  <component :is=\"activeTab\" />\n</KeepAlive>",
+    "options": [
+      "Zniszczona zostanie instancja A, bo była utworzona jako pierwsza",
+      "Zniszczona zostanie instancja B — najdawniej używana; po powrocie do B komponent zamontuje się od nowa ze świeżym stanem",
+      "D nie zostanie zapisana w cache, bo limit jest już wykorzystany",
+      "Żadna instancja nie zostanie zniszczona — max tylko ogranicza liczbę jednocześnie aktywnych komponentów"
+    ],
+    "correct": 1,
+    "explanation": "Z propem max KeepAlive działa jak cache LRU: gdy liczba instancji ma przekroczyć limit, niszczona jest instancja najdawniej używana. Powrót do A odświeżył jej pozycję, więc najdawniej używana jest B. Zniszczona instancja traci stan i przy kolejnym wejściu tworzy się od nowa.",
+    "source_url": "https://github.com/vuejs/docs/blob/main/src/guide/built-ins/keep-alive.md",
+    "added_on": "2026-12-03"
+  },
+  {
+    "id": "vue-mid-024",
+    "topic": "components-in-depth",
+    "kind": "single_choice",
+    "prompt": "Komponent wewnątrz <KeepAlive> pobiera świeże dane w onActivated. Użytkownik pierwszy raz otwiera ten widok. Ile razy wykona się fetchLatest() przy tym pierwszym otwarciu?",
+    "code": "<script setup>\nimport { onMounted, onActivated } from 'vue'\n\nonMounted(() => fetchLatest())\nonActivated(() => fetchLatest())\n</script>",
+    "options": [
+      "Raz — onActivated woła się dopiero przy powrocie z cache",
+      "Ani razu — w KeepAlive onMounted się nie wykonuje",
+      "Dwa razy — onActivated wywołuje się także przy pierwszym zamontowaniu, więc wystarczy zostawić samo onActivated",
+      "Raz — Vue pomija onActivated, jeśli komponent ma onMounted"
+    ],
+    "correct": 2,
+    "explanation": "onActivated jest wywoływane przy pierwszym zamontowaniu i za każdym razem, gdy instancja wraca z cache. Analogicznie onDeactivated działa też przy odmontowaniu. Pobieranie danych w obu hookach oznacza podwójne żądanie przy pierwszym wejściu.",
+    "source_url": "https://github.com/vuejs/docs/blob/main/src/guide/built-ins/keep-alive.md",
+    "added_on": "2026-12-03"
   }
 ]

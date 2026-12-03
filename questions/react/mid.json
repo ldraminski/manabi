@@ -512,5 +512,22 @@
     "explanation": "observeUsing podpina IntersectionObserver lub ResizeObserver do dzieci DOM pierwszego poziomu, ale nie działa na węzłach tekstowych. Gdy Fragment zawiera tylko tekst, React w trybie deweloperskim loguje ostrzeżenie. Fragment nie dodaje żadnych elementów do DOM, więc tekst trzeba samemu owinąć w element, jeśli ma być obserwowany.",
     "source_url": "https://github.com/reactjs/react.dev/blob/main/src/content/reference/react/Fragment.md",
     "added_on": "2026-11-24"
+  },
+  {
+    "id": "react-mid-032",
+    "topic": "server-and-client",
+    "kind": "single_choice",
+    "prompt": "React 19.3. Komponent kliencki jest w <Suspense fallback={<Spinner />}>. Co trafi do HTML z serwera dla <TimeZoneLabel /> wyrenderowanego bez propsa defaultTimeZone?",
+    "code": "import { use } from 'react';\nimport { browser } from 'react-dom';\n\nfunction TimeZoneLabel({ defaultTimeZone }) {\n  if (defaultTimeZone !== undefined) {\n    return <span>{defaultTimeZone}</span>;\n  }\n  use(browser('Brak domyślnej strefy czasowej.'));\n  return <span>{Intl.DateTimeFormat().resolvedOptions().timeZone}</span>;\n}",
+    "options": [
+      "Błąd renderowania — use(browser()) nie może stać po wczesnym return ani w warunku, tak jak inne hooki",
+      "Fallback <Spinner /> — na serwerze use(browser()) przerywa renderowanie komponentu, a w przeglądarce zwraca undefined i komponent pokaże lokalną strefę urządzenia",
+      "Strefa czasowa serwera, którą przeglądarka nadpisze po hydracji",
+      "Pusty <span>, bo use(browser()) zwraca na serwerze undefined"
+    ],
+    "correct": 1,
+    "explanation": "use(browser()) zachowuje się jak inne wywołania use: wolno je umieścić w instrukcji warunkowej i po wczesnym return. Bez defaultTimeZone komponent na serwerze zawiesza się i w HTML zostaje fallback najbliższego <Suspense>. W przeglądarce use(browser()) zwraca undefined, więc komponent renderuje się normalnie. Z defaultTimeZone ta sama wartość trafia do HTML i do przeglądarki.",
+    "source_url": "https://github.com/reactjs/react.dev/blob/main/src/content/reference/react-dom/browser.md",
+    "added_on": "2026-12-03"
   }
 ]

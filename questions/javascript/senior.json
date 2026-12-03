@@ -230,5 +230,22 @@
     "explanation": "W modułach await jest dozwolony na najwyższym poziomie. Moduł, którego zależność używa top-level await, czeka z wykonaniem, aż ta zależność się wykona. Moduły rodzeństwa, które od niej nie zależą, nie są blokowane. MDN zaznacza, że to nie jest darmowe: część grafu modułów może być wtedy ewaluowana tylko asynchronicznie.",
     "source_url": "https://github.com/mdn/content/blob/main/files/en-us/web/javascript/reference/operators/await/index.md",
     "added_on": "2026-11-23"
+  },
+  {
+    "id": "javascript-senior-015",
+    "topic": "memory-and-concurrency",
+    "kind": "single_choice",
+    "prompt": "Biblioteka trzyma dodatkowe dane o węzłach DOM w WeakMap. Wartość zawiera referencję z powrotem do swojego klucza. Węzeł usunięto z dokumentu i poza tym nic się do niego nie odwołuje. Co z węzłem i wpisem?",
+    "code": "const meta = new WeakMap();\n\nfunction track(node) {\n  meta.set(node, { node, clicks: 0 });\n}",
+    "options": [
+      "Węzeł nigdy nie zostanie zebrany, bo wartość w WeakMap trzyma do niego silną referencję",
+      "Węzeł zostanie zebrany dopiero po ręcznym meta.delete(node)",
+      "Węzeł zostanie zebrany od razu po usunięciu z DOM, a meta.has(node) zwróci false jeszcze w tej samej funkcji",
+      "Węzeł i wartość mogą zostać zebrane — WeakMap nie trzyma klucza silnie, nawet gdy wartość wskazuje na klucz; wartość jest trzymana tylko tak długo, jak żyje klucz"
+    ],
+    "correct": 3,
+    "explanation": "WeakMap pozwala powiązać dane z obiektem bez blokowania jego zbierania, nawet jeśli wartości odwołują się do kluczy. Klucz trzyma swoją wartość silnie tylko dopóki sam nie zostanie zebrany. W zwykłej Map ten sam kod powodowałby wyciek. Moment zebrania zależy od garbage collectora i nie da się go zaobserwować przez WeakMap — dlatego nie ma ona metod do wyliczania kluczy.",
+    "source_url": "https://github.com/mdn/content/blob/main/files/en-us/web/javascript/reference/global_objects/weakmap/index.md",
+    "added_on": "2026-12-03"
   }
 ]
