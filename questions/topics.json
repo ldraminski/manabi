@@ -742,6 +742,13 @@
     "icon": "layout"
   },
   {
+    "technology": "nextjs",
+    "slug": "link-prefetching",
+    "title": "Prefetch linków",
+    "description": "prefetch na <Link>, router.prefetch z kind, koszt prefetch=\"navigation\"",
+    "icon": "globe"
+  },
+  {
     "technology": "angular",
     "slug": "router-and-http",
     "title": "Router i HttpClient",

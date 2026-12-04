@@ -228,5 +228,39 @@
     "explanation": "markRaw oznacza tylko ten jeden obiekt. Zagnieżdżony foo.nested pozostaje zwykłym obiektem, więc po włożeniu go do reactive() i odczytaniu dostajemy proxy, a nie oryginał. Dokumentacja nazywa to identity hazard: kod porównujący tożsamość obiektów miesza wersję surową i proxy. Dlatego markRaw i API shallow są oznaczone jako zaawansowane.",
     "source_url": "https://github.com/vuejs/docs/blob/main/src/api/reactivity-advanced.md",
     "added_on": "2026-11-23"
+  },
+  {
+    "id": "vue-senior-015",
+    "topic": "hydration",
+    "kind": "single_choice",
+    "prompt": "Vue 3, SSR. Modal jest renderowany przez <Teleport to=\"#modals\">. Gdzie trafi jego treść po wywołaniu renderToString?",
+    "code": "const ctx = {}\nconst html = await renderToString(app, ctx)",
+    "options": [
+      "Nie do zwróconego stringa — znaczniki teleportów są w ctx.teleports (np. ctx.teleports['#modals']) i trzeba je samodzielnie wstawić w odpowiednie miejsce HTML",
+      "Na koniec zwróconego stringa, a przeglądarka przeniesie je przy hydracji",
+      "Do elementu #modals, bo renderToString zna strukturę całej strony",
+      "Nigdzie — Teleport w ogóle nie jest obsługiwany w SSR i rzuca błąd"
+    ],
+    "correct": 0,
+    "explanation": "Treść teleportu nie jest częścią stringa z renderToString. Jeśli ma być hydratowana, Vue udostępnia ją we właściwości teleports obiektu kontekstu SSR, a serwer musi ją wstawić we właściwe miejsce strony, tak jak główny HTML aplikacji. Prostsza alternatywa to renderowanie teleportu dopiero po zamontowaniu. Dokumentacja odradza też to=\"body\" przy SSR i zaleca osobny kontener tylko na teleportowaną treść.",
+    "source_url": "https://github.com/vuejs/docs/blob/main/src/guide/scaling-up/ssr.md",
+    "added_on": "2026-12-04"
+  },
+  {
+    "id": "vue-senior-016",
+    "topic": "performance-and-ssr",
+    "kind": "single_choice",
+    "prompt": "Vue 3, SSR. Własna dyrektywa ustawia el.id w hooku mounted. W HTML z serwera elementu brakuje id. Jak to naprawić według dokumentacji?",
+    "code": "const vId = {\n  mounted(el, binding) {\n    el.id = binding.value\n  }\n}",
+    "options": [
+      "Dodać do dyrektywy hook getSSRProps(binding), który zwraca propsy do wyrenderowania, np. { id: binding.value }",
+      "Przenieść logikę z mounted do created — ten hook dyrektywy działa na serwerze",
+      "Dodać v-once do elementu",
+      "Nic — dyrektywy działają w SSR tak samo; brak id oznacza błąd hydracji"
+    ],
+    "correct": 0,
+    "explanation": "Większość dyrektyw operuje bezpośrednio na DOM, więc w SSR są ignorowane. Żeby dyrektywa dodawała atrybuty do HTML z serwera, ma hook getSSRProps. Dostaje tylko binding (bez elementu) i zwraca obiekt propsów, które Vue wyrenderuje na elemencie.",
+    "source_url": "https://github.com/vuejs/docs/blob/main/src/guide/scaling-up/ssr.md",
+    "added_on": "2026-12-04"
   }
 ]

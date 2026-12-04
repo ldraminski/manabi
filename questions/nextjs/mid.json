@@ -290,5 +290,87 @@
     "explanation": "Przy Cache Components Route Handlery nie obsługują eksportów dynamic, dynamicParams, revalidate, fetchCache ani runtime. GET handler działa jak strona: jest prerenderowany, jeśli nie sięga po niecache’owane dane ani dane z żądania. Dane, które mają być cache’owane, przenosi się do osobnej funkcji z 'use cache', a czas rewalidacji ustawia przez cacheLife.",
     "source_url": "https://github.com/vercel/next.js/blob/canary/docs/01-app/03-api-reference/03-file-conventions/route.mdx",
     "added_on": "2026-11-19"
+  },
+  {
+    "id": "nextjs-mid-019",
+    "topic": "link-prefetching",
+    "kind": "single_choice",
+    "prompt": "Next.js 16.5 dodał do propsa prefetch komponentu <Link> wartości \"shell\", \"prefetch\" i \"navigation\". Która z nich wprowadza nowe zachowanie?",
+    "options": [
+      "Tylko \"navigation\" — \"shell\" to alias domyślnego zachowania, a \"prefetch\" to alias prefetch={true}",
+      "Wszystkie trzy — każda pobiera inną część trasy niż dotychczasowe wartości",
+      "Tylko \"shell\" — jako jedyna pobiera sam App Shell bez danych",
+      "Żadna — to aliasy dla true, false i null"
+    ],
+    "correct": 0,
+    "explanation": "Dokumentacja <Link> mówi wprost: \"shell\" i \"prefetch\" to aliasy wartości domyślnej i true, nazwane tak jak etapy nawigacji, które ładują. Nowe zachowanie dodaje tylko \"navigation\": przy włączonym Partial Prefetching prefetch renderuje też treść odroczoną przez navigation().",
+    "source_url": "https://github.com/vercel/next.js/blob/v16.5.0/docs/01-app/03-api-reference/02-components/link.mdx",
+    "added_on": "2026-12-04"
+  },
+  {
+    "id": "nextjs-mid-020",
+    "topic": "link-prefetching",
+    "kind": "single_choice",
+    "prompt": "Next.js 16.5 z cacheComponents i partialPrefetching. Komponent Recommendations zaczyna się od await prefetch(). Kod wywołuje router.prefetch('/dashboard') po najechaniu na kafelek. Czy rekomendacje trafią do tego prefetchu?",
+    "code": "// app/dashboard/page.tsx\nasync function Recommendations() {\n  await prefetch()\n  const items = await getRecommendations()\n  return <List items={items} />\n}\n\n// komponent kliencki\nrouter.prefetch('/dashboard')",
+    "options": [
+      "Nie — router.prefetch(href) bez kind (oraz z 'auto' lub 'shell') pobiera tylko App Shell; treść poniżej await prefetch() pobierze router.prefetch(href, { kind: 'full' }) lub { kind: 'prefetch' }",
+      "Tak — router.prefetch() zawsze pobiera całą trasę, tak jak <Link prefetch={true}>",
+      "Tak, ale tylko jeśli Recommendations nie używa 'use cache'",
+      "Nie — treści poniżej await prefetch() nie da się pobrać przed kliknięciem w żaden sposób"
+    ],
+    "correct": 0,
+    "explanation": "Od 16.5 router.prefetch() przyjmuje opcję kind. Przy Partial Prefetching wywołanie bez kind, z 'auto' albo 'shell' odpowiada domyślnemu <Link> i pobiera tylko App Shell. 'full' i 'prefetch' (jak <Link prefetch={true}>) pobierają też etap per-link, w tym treść poniżej await prefetch(). 'navigation' dodaje jeszcze treść odroczoną przez navigation().",
+    "source_url": "https://github.com/vercel/next.js/blob/v16.5.0/docs/01-app/03-api-reference/04-functions/use-router.mdx",
+    "added_on": "2026-12-04"
+  },
+  {
+    "id": "nextjs-mid-021",
+    "topic": "link-prefetching",
+    "kind": "single_choice",
+    "prompt": "Next.js 16.5. Projekt ma cacheComponents: true, ale nie włącza Partial Prefetching. Jak zachowa się <Link href=\"/post/a\" prefetch=\"navigation\">?",
+    "options": [
+      "Tak samo jak prefetch={true} — pobierze całą trasę, razem z treścią poniżej await navigation()",
+      "Rzuci błąd w buildzie, bo \"navigation\" wymaga partialPrefetching",
+      "Tak samo jak prefetch={false}",
+      "Pobierze tylko App Shell, bo bez Partial Prefetching nie ma etapów per-link"
+    ],
+    "correct": 0,
+    "explanation": "Bez Partial Prefetching prefetch=\"navigation\" zachowuje się jak prefetch={true}. A bez Partial Prefetching <Link prefetch={true}> pobiera całą trasę, łącznie z treścią odroczoną przez navigation(), tak samo jak nawigacja. Wartość \"navigation\" zmienia coś dopiero przy włączonym Partial Prefetching.",
+    "source_url": "https://github.com/vercel/next.js/blob/v16.5.0/docs/01-app/03-api-reference/02-components/link.mdx",
+    "added_on": "2026-12-04"
+  },
+  {
+    "id": "nextjs-mid-022",
+    "topic": "partial-prefetching",
+    "kind": "single_choice",
+    "prompt": "Next.js 16.4+ z cacheComponents i partialPrefetching. Drogie rekomendacje (cache'owane przez 'use cache' na godziny) nie powinny trafiać do App Shella, który ładuje każdy <Link> do trasy, ale mogą być pobierane w prefetchu konkretnego linku. Co wstawić na początku komponentu?",
+    "options": [
+      "await prefetch() z next/cache — wyłącza kod poniżej z App Shella, nie czyniąc go zależnym od żądania, więc 'use cache' i jego czas życia nadal działają",
+      "await connection() — odracza kod do prawdziwego żądania i pozwala go cache'ować w prefetchu",
+      "await navigation() — dzięki temu treść trafi do prefetchu dla linku, ale nie do App Shella",
+      "Nic — treść z 'use cache' nigdy nie trafia do App Shella"
+    ],
+    "correct": 0,
+    "explanation": "await prefetch() trzyma kod poniżej poza App Shellem; renderuje się on w prefetchu dla konkretnego linku albo przy nawigacji. W przeciwieństwie do connection() nie oznacza poddrzewa jako zależnego od żądania, więc funkcja z 'use cache' zachowuje czas życia cache. connection() wyklucza kod z prerenderu i z prefetchu. navigation() wyklucza treść także z prefetchu per-link.",
+    "source_url": "https://github.com/vercel/next.js/blob/v16.5.0/docs/01-app/03-api-reference/04-functions/prefetch.mdx",
+    "added_on": "2026-12-04"
+  },
+  {
+    "id": "nextjs-mid-023",
+    "topic": "partial-prefetching",
+    "kind": "single_choice",
+    "prompt": "Next.js 16.4+. Co się stanie po wywołaniu tej funkcji?",
+    "code": "async function getRecommendations() {\n  'use cache'\n  await prefetch()\n  return db.recommendations.top()\n}",
+    "options": [
+      "Rzuci błąd — prefetch() nie wolno wywołać wewnątrz 'use cache', 'use cache: private', unstable_cache(), after(), generateStaticParams ani w Client Component",
+      "Zadziała: wynik zostanie zapisany w cache, ale dopiero przy prefetchu dla linku",
+      "prefetch() zostanie zignorowane, a funkcja trafi do App Shella",
+      "Zadziała tylko przy włączonym partialPrefetching"
+    ],
+    "correct": 0,
+    "explanation": "Wywołanie prefetch() wewnątrz zakresu cache'owanego rzuca błąd. Dokumentacja zaleca odwrotny układ: await prefetch() w komponencie, a dyrektywa 'use cache' w funkcji wywoływanej poniżej. Wtedy pobieranie danych jest odroczone, a wynik nadal jest cache'owany.",
+    "source_url": "https://github.com/vercel/next.js/blob/v16.5.0/docs/01-app/03-api-reference/04-functions/prefetch.mdx",
+    "added_on": "2026-12-04"
   }
 ]

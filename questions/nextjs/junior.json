@@ -239,5 +239,22 @@
     "explanation": "W App Routerze useRouter importuje się z next/navigation; next/router to hook z Pages Routera. Działa tylko w komponentach klienckich ('use client'). Do zwykłej nawigacji dokumentacja zaleca <Link>, a useRouter zostawia na nawigację z kodu, np. po zapisie formularza.",
     "source_url": "https://github.com/vercel/next.js/blob/canary/docs/01-app/03-api-reference/04-functions/use-router.mdx",
     "added_on": "2026-11-22"
+  },
+  {
+    "id": "nextjs-junior-016",
+    "topic": "link-prefetching",
+    "kind": "single_choice",
+    "prompt": "Next.js 16.5, App Router. Link do panelu admina ma prefetch={false}. Kiedy Next.js zrobi prefetch tej trasy?",
+    "code": "<Link href=\"/admin\" prefetch={false}>Panel</Link>",
+    "options": [
+      "Nigdy — ani po wejściu linku w viewport, ani po najechaniu kursorem",
+      "Dopiero po najechaniu kursorem na link",
+      "Po wejściu linku w viewport, ale tylko w trybie deweloperskim",
+      "Po wejściu w viewport, ale bez danych, tylko kod JavaScript trasy"
+    ],
+    "correct": 0,
+    "explanation": "W App Routerze prefetch={false} całkowicie wyłącza prefetch: nie dzieje się ani przy wejściu linku w viewport, ani przy najechaniu kursorem. Trasa i dane ładują się dopiero po kliknięciu. Prefetch w ogóle działa tylko w produkcji, więc w next dev nie zobaczysz go nawet przy domyślnych ustawieniach.",
+    "source_url": "https://github.com/vercel/next.js/blob/v16.5.0/docs/01-app/03-api-reference/02-components/link.mdx",
+    "added_on": "2026-12-04"
   }
 ]

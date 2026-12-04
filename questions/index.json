@@ -3776,6 +3776,14 @@
     "added_on": "2026-11-22"
   },
   {
+    "id": "nextjs-junior-016",
+    "technology": "nextjs",
+    "level": "junior",
+    "topic": "link-prefetching",
+    "kind": "single_choice",
+    "added_on": "2026-12-04"
+  },
+  {
     "id": "nextjs-mid-001",
     "technology": "nextjs",
     "level": "mid",
@@ -3920,6 +3928,46 @@
     "added_on": "2026-11-19"
   },
   {
+    "id": "nextjs-mid-019",
+    "technology": "nextjs",
+    "level": "mid",
+    "topic": "link-prefetching",
+    "kind": "single_choice",
+    "added_on": "2026-12-04"
+  },
+  {
+    "id": "nextjs-mid-020",
+    "technology": "nextjs",
+    "level": "mid",
+    "topic": "link-prefetching",
+    "kind": "single_choice",
+    "added_on": "2026-12-04"
+  },
+  {
+    "id": "nextjs-mid-021",
+    "technology": "nextjs",
+    "level": "mid",
+    "topic": "link-prefetching",
+    "kind": "single_choice",
+    "added_on": "2026-12-04"
+  },
+  {
+    "id": "nextjs-mid-022",
+    "technology": "nextjs",
+    "level": "mid",
+    "topic": "partial-prefetching",
+    "kind": "single_choice",
+    "added_on": "2026-12-04"
+  },
+  {
+    "id": "nextjs-mid-023",
+    "technology": "nextjs",
+    "level": "mid",
+    "topic": "partial-prefetching",
+    "kind": "single_choice",
+    "added_on": "2026-12-04"
+  },
+  {
     "id": "nextjs-senior-001",
     "technology": "nextjs",
     "level": "senior",
@@ -4054,6 +4102,22 @@
     "topic": "server-runtime",
     "kind": "single_choice",
     "added_on": "2026-11-19"
+  },
+  {
+    "id": "nextjs-senior-018",
+    "technology": "nextjs",
+    "level": "senior",
+    "topic": "link-prefetching",
+    "kind": "single_choice",
+    "added_on": "2026-12-04"
+  },
+  {
+    "id": "nextjs-senior-019",
+    "technology": "nextjs",
+    "level": "senior",
+    "topic": "partial-prefetching",
+    "kind": "single_choice",
+    "added_on": "2026-12-04"
   },
   {
     "id": "nodejs-junior-001",
@@ -7630,5 +7694,21 @@
     "topic": "performance-and-ssr",
     "kind": "single_choice",
     "added_on": "2026-11-23"
+  },
+  {
+    "id": "vue-senior-015",
+    "technology": "vue",
+    "level": "senior",
+    "topic": "hydration",
+    "kind": "single_choice",
+    "added_on": "2026-12-04"
+  },
+  {
+    "id": "vue-senior-016",
+    "technology": "vue",
+    "level": "senior",
+    "topic": "performance-and-ssr",
+    "kind": "single_choice",
+    "added_on": "2026-12-04"
   }
 ]

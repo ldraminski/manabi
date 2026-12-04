@@ -274,5 +274,37 @@
     "explanation": "Jeśli next build wczyta .env lub .env.production, standalone output zawiera ich kopię, a server.js używa jej jako wartości domyślnych. Zmienne ustawione przy starcie serwera mają pierwszeństwo. Ta kopia nie należy do file tracingu, więc outputFileTracingExcludes jej nie usuwa. Dokumentacja zaleca trzymać w tych plikach tylko niesekretne wartości domyślne, a sekrety podawać jako zmienne środowiskowe przy starcie. Plików .env.local i .env.production.local next build nie kopiuje.",
     "source_url": "https://github.com/vercel/next.js/blob/canary/docs/01-app/03-api-reference/05-config/01-next-config-js/output.mdx",
     "added_on": "2026-11-19"
+  },
+  {
+    "id": "nextjs-senior-018",
+    "topic": "link-prefetching",
+    "kind": "single_choice",
+    "prompt": "Next.js 16.5 z Partial Prefetching. Strona listy ma 50 linków do wpisów z prefetch=\"navigation\". Komponent komentarzy na stronie wpisu zaczyna się od await navigation(), a potem czyta cookies() (sortowanie wybrane przez użytkownika). Jaki jest koszt?",
+    "options": [
+      "Każdy taki prefetch to osobny render na serwerze dla jednego użytkownika i jednego linku — do 50 renderów na odwiedzającego, więc \"navigation\" warto dawać tylko linkom, w które użytkownik prawdopodobnie kliknie",
+      "Żaden — treść poniżej navigation() trafia do statycznego wyniku buildu, więc prefetch jest serwowany z CDN",
+      "Jeden render na użytkownika, bo Next.js łączy prefetch wszystkich linków w jedno żądanie",
+      "Komentarze nie trafią do prefetchu, bo czytanie cookies() poniżej navigation() jest ignorowane"
+    ],
+    "correct": 0,
+    "explanation": "prefetch=\"navigation\" sięga poza navigation(). Gdy odroczona treść czyta dane żądania, np. cookies albo parametr, którego nie wyrenderowano wcześniej, każdy taki prefetch jest renderem na serwerze dla jednego użytkownika i jednego linku. Dokumentacja każe to zestawić z tym, jak często użytkownicy w link klikają, i podaje przykład „następny wpis w serii”. Ignorowanie cookies() poniżej navigation() dotyczy App Shella i zwykłych prefetchów per-link, nie opcji \"navigation\".",
+    "source_url": "https://github.com/vercel/next.js/blob/v16.5.0/docs/01-app/03-api-reference/04-functions/navigation.mdx",
+    "added_on": "2026-12-04"
+  },
+  {
+    "id": "nextjs-senior-019",
+    "topic": "partial-prefetching",
+    "kind": "single_choice",
+    "prompt": "Next.js 16.5 z Partial Prefetching. Link „Następny wpis” ma prefetch=\"navigation\". Strona wpisu ma dwa komponenty w osobnych <Suspense>: Comments zaczyna od await navigation() i pobiera dane przez funkcję z 'use cache', a ViewCount czyta licznik bez cache przy każdym żądaniu. Co użytkownik zobaczy zaraz po kliknięciu, bez czekania na serwer?",
+    "options": [
+      "Komentarze (były w prefetchu), a w miejscu licznika fallback — niecache'owany licznik renderuje się dopiero przy nawigacji",
+      "Komentarze i licznik — prefetch=\"navigation\" pobiera całą trasę",
+      "Same fallbacki — treść poniżej navigation() nigdy nie trafia do prefetchu",
+      "Licznik, ale nie komentarze — navigation() odracza komentarze do kliknięcia"
+    ],
+    "correct": 0,
+    "explanation": "prefetch=\"navigation\" renderuje w prefetchu także treść odroczoną przez navigation(), więc komentarze pojawiają się od razu po nawigacji. Prefetch nie sięga jednak poza niecache'owane dane: ViewCount nadal renderuje się dopiero przy nawigacji, a do tego czasu widać jego fallback.",
+    "source_url": "https://github.com/vercel/next.js/blob/v16.5.0/docs/01-app/03-api-reference/04-functions/navigation.mdx",
+    "added_on": "2026-12-04"
   }
 ]
