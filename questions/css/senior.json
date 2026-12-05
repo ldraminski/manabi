@@ -250,5 +250,53 @@
     "explanation": "Fallback w var() działa, gdy właściwość ma wartość gwarantowanie nieprawidłową. Właściwość zarejestrowana przez @property z nieuniwersalnym syntax i initial-value dostaje tę wartość początkową, gdy nie ma innej deklaracji, więc var() podstawia 8px, a fallback 24px nie jest używany.",
     "source_url": "https://github.com/mdn/content/blob/main/files/en-us/web/css/reference/values/var/index.md",
     "added_on": "2026-11-28"
+  },
+  {
+    "id": "css-senior-016",
+    "topic": "css-at-scale",
+    "kind": "single_choice",
+    "prompt": "Żeby ograniczyć przeliczanie układu, zespół dodał contain: content do każdej karty na liście. Od tej chwili modal z position: fixed renderowany wewnątrz karty nie przykrywa ekranu, tylko jest ustawiony względem karty i przycięty do jej krawędzi. Dlaczego?",
+    "options": [
+      "contain: content zawiera size containment, więc karta ma zerowy rozmiar",
+      "contain: content to layout paint style: tworzy nowy blok zawierający dla elementów absolute i fixed, nowy kontekst nakładania, a paint containment przycina potomków do krawędzi karty",
+      "position: fixed nie działa w elementach z display: flex",
+      "contain: content wyłącza z-index wewnątrz karty, ale nie wpływa na pozycjonowanie"
+    ],
+    "correct": 1,
+    "explanation": "contain: content to skrót dla layout paint style (bez size). Wartości layout, paint, strict i content tworzą nowy blok zawierający dla potomków absolute i fixed, nowy kontekst nakładania i nowy blokowy kontekst formatowania. Paint containment przycina potomków do krawędzi elementu. Modal trzeba renderować poza kontenerem z containment (np. w <dialog> albo portalu na poziomie body).",
+    "source_url": "https://github.com/mdn/content/blob/main/files/en-us/web/css/reference/properties/contain/index.md",
+    "added_on": "2026-12-05"
+  },
+  {
+    "id": "css-senior-017",
+    "topic": "layout-in-depth",
+    "kind": "single_choice",
+    "prompt": "Zagnieżdżona siatka zajmuje w rodzicu 5 kolumn i 2 wiersze i ma grid-template-columns: subgrid oraz grid-template-rows: subgrid, czyli 10 komórek. Wstawiasz do niej 12 elementów z autoplacementem. Co się stanie?",
+    "options": [
+      "Siatka utworzy niejawny trzeci wiersz dla dwóch nadmiarowych elementów",
+      "Dwa nadmiarowe elementy nie zostaną wyrenderowane",
+      "W wymiarze objętym subgridem nie powstają niejawne ścieżki, więc nadmiarowe elementy trafią do ostatniej ścieżki siatki, nakładając się na inne",
+      "Subgrid przestanie działać i siatka utworzy własne ścieżki niezależne od rodzica"
+    ],
+    "correct": 2,
+    "explanation": "W wymiarze, w którym użyto subgrid, nie tworzy się niejawna siatka. Przy subgridzie w obu wymiarach nadmiarowe elementy nie mają gdzie się podziać i według specyfikacji lądują w ostatniej ścieżce. Jeśli liczba elementów jest nieznana, zostaw subgrid tylko dla kolumn — wtedy wiersze tworzą się niejawnie, choć nie będą wyrównane z wierszami rodzica.",
+    "source_url": "https://github.com/mdn/content/blob/main/files/en-us/web/css/guides/grid_layout/subgrid/index.md",
+    "added_on": "2026-12-05"
+  },
+  {
+    "id": "css-senior-018",
+    "topic": "layout-in-depth",
+    "kind": "single_choice",
+    "prompt": "Rodzic ma display: grid i gap: 20px. Dziecko rozciąga się na trzy kolumny i ma display: grid oraz grid-template-columns: subgrid, bez własnego gap. Jakie odstępy będą między kolumnami dziecka?",
+    "options": [
+      "0 — gap nie jest dziedziczony, a domyślna wartość to normal",
+      "20px — gap rodzica przechodzi do subgridu; można go nadpisać własnym gap na dziecku",
+      "20px, ale nie da się go zmienić, bo kolumny pochodzą z rodzica",
+      "40px — gapy rodzica i dziecka się sumują"
+    ],
+    "correct": 1,
+    "explanation": "Subgrid przejmuje ścieżki rodzica razem z odstępami: gap, column-gap i row-gap rodzica dają te same odstępy w subgridzie. To zachowanie domyślne — ustawienie gap (np. row-gap: 0) na kontenerze subgridu je nadpisuje.",
+    "source_url": "https://github.com/mdn/content/blob/main/files/en-us/web/css/guides/grid_layout/subgrid/index.md",
+    "added_on": "2026-12-05"
   }
 ]

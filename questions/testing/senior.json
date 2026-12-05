@@ -239,5 +239,21 @@
     "explanation": "Release notes Playwright 1.65: APIRequestContext rozpoznaje application/json bez względu na wielkość liter i z parametrami (np. charset=UTF-8). Przy takim typie string, który nie parsuje się jako JSON, jest teraz kodowany jako JSON (z cudzysłowami i escapowaniem), co może unieważnić podpis. Żeby wysłać dokładne bajty, trzeba przekazać Buffer. Usunięcie charset nic nie da — samo application/json też włącza to kodowanie.",
     "source_url": "https://github.com/microsoft/playwright/blob/main/docs/src/release-notes-js.md",
     "added_on": "2026-11-08"
+  },
+  {
+    "id": "testing-senior-016",
+    "topic": "test-runner-upgrades",
+    "kind": "single_choice",
+    "prompt": "Playwright 1.65. Na Node.js CI odpala npx playwright test --only-changed=main i po zmianie samego src/price.ts uruchamia cart.spec.ts, który importuje ten moduł. Po przejściu na bunx --bun playwright test --only-changed=main ten sam PR nie uruchamia żadnego testu. Dlaczego?",
+    "options": [
+      "Pod Bunem --only-changed jest ignorowane i uruchamiane są wszystkie testy",
+      "Pod Bunem --only-changed nie śledzi importów, więc uruchamia tylko pliki testów, które same się zmieniły",
+      "Bun nie obsługuje Gita, więc --only-changed zawsze zwraca pustą listę",
+      "Trzeba dodać --tsconfig, żeby Bun rozwiązał ścieżki importów"
+    ],
+    "correct": 1,
+    "explanation": "--only-changed uruchamia pliki testów zmienione względem podanej referencji Gita, a na Node.js także testy, które importują zmienione pliki. Release notes 1.65 wymieniają różnice pod Bunem: nie ma trybu watch, a --only-changed nie podąża za importami. Dodatkowo pod Bunem --tsconfig nie ma wpływu, bo Bun sam ładuje moduły. Jeśli CI ma wybierać testy po zależnościach, trzeba zostać przy Node.js albo uruchamiać pełną suite.",
+    "source_url": "https://github.com/microsoft/playwright/blob/main/docs/src/release-notes-js.md",
+    "added_on": "2026-12-05"
   }
 ]

@@ -226,5 +226,85 @@
     "explanation": "„Restore code” cofa zmiany w plikach do wybranego checkpointu i zostawia rozmowę. „Restore conversation” robi odwrotnie: cofa rozmowę, a obecny kod zostaje. /clear czyści kontekst rozmowy, a /compact go streszcza; żadne z nich nie zmienia plików na dysku.",
     "source_url": "https://code.claude.com/docs/en/checkpointing",
     "added_on": "2026-11-23"
+  },
+  {
+    "id": "ai-tools-junior-016",
+    "topic": "coding-agents",
+    "kind": "single_choice",
+    "prompt": "W Claude Code wpisujesz w polu promptu ! npm test. Co się stanie?",
+    "options": [
+      "Claude dostanie prośbę o uruchomienie testów i zapyta o zgodę na komendę",
+      "Komenda uruchomi się od razu, bez interpretacji i akceptacji przez Claude; jej wynik trafi do kontekstu rozmowy, a Claude domyślnie na niego odpowie",
+      "Komenda uruchomi się w osobnym terminalu, a jej wynik nie trafi do rozmowy",
+      "Znak ! wyłącza wszystkie reguły uprawnień do końca sesji"
+    ],
+    "correct": 1,
+    "explanation": "Prefiks ! włącza tryb shell: komenda jest wykonywana bezpośrednio, bez pośrednictwa Claude, a ona i jej wynik są dodawane do kontekstu. Claude automatycznie odpowiada na wynik, więc po ! npm test od razu dostaniesz omówienie błędów (kosztuje to tyle, co zwykły prompt). Wyłącza to ustawienie respondToBashCommands: false.",
+    "source_url": "https://code.claude.com/docs/en/interactive-mode",
+    "added_on": "2026-12-05"
+  },
+  {
+    "id": "ai-tools-junior-017",
+    "topic": "coding-agents",
+    "kind": "single_choice",
+    "prompt": "Claude w trakcie tury zaczął zmieniać pliki w złym kierunku. Naciskasz Esc. Co się dzieje?",
+    "options": [
+      "Claude Code kończy sesję i cofa wszystkie zmiany w plikach",
+      "Bieżąca odpowiedź lub wywołanie narzędzia zostaje zatrzymane; to, co Claude już zrobił, zostaje, i możesz od razu dać nowe wskazówki",
+      "Claude dokończy turę, a Esc zadziała dopiero przy następnej",
+      "Rozmowa zostaje wyczyszczona jak po /clear"
+    ],
+    "correct": 1,
+    "explanation": "Esc przerywa bieżącą odpowiedź albo wywołanie narzędzia w środku tury, żeby można było skorygować kierunek. Praca wykonana do tej pory zostaje — zmian w plikach nie cofa. Do cofnięcia kodu służy menu rewind (podwójne Esc przy pustym polu promptu). Ctrl+C, gdy nic nie działa, czyści pole, a drugie naciśnięcie zamyka Claude Code.",
+    "source_url": "https://code.claude.com/docs/en/interactive-mode",
+    "added_on": "2026-12-05"
+  },
+  {
+    "id": "ai-tools-junior-018",
+    "topic": "coding-agents",
+    "kind": "single_choice",
+    "prompt": "Claude pracuje nad zadaniem, a Ty w tym czasie wpisujesz dodatkową uwagę i naciskasz Enter. Co się stanie z wiadomością?",
+    "options": [
+      "Przerwie bieżącą turę i Claude zacznie od nowa",
+      "Zostanie odrzucona — trzeba poczekać na koniec tury",
+      "Trafi do kolejki i zostanie wysłana, gdy obecna tura się skończy; bieżąca praca nie jest przerywana",
+      "Zostanie zapisana do CLAUDE.md jako nowa reguła"
+    ],
+    "correct": 2,
+    "explanation": "Wiadomość wysłana w trakcie pracy Claude trafia do kolejki zamiast przerywać turę i jest widoczna w rozmowie do momentu wysłania. Jeśli chcesz przerwać pracę od razu, naciśnij Esc — Claude Code wtedy natychmiast wyśle zakolejkowane wiadomości.",
+    "source_url": "https://code.claude.com/docs/en/interactive-mode",
+    "added_on": "2026-12-05"
+  },
+  {
+    "id": "ai-tools-junior-019",
+    "topic": "coding-agents",
+    "kind": "single_choice",
+    "prompt": "Długa sesja w Claude Code zaczyna działać gorzej i podejrzewasz, że kontekst jest prawie pełny. Które polecenie pokaże, co go zajmuje?",
+    "options": [
+      "/context",
+      "/init",
+      "/memory",
+      "/clear"
+    ],
+    "correct": 0,
+    "explanation": "/context pokazuje wykorzystanie kontekstu jako kolorową siatkę, z podpowiedziami, co zajmuje dużo miejsca (narzędzia, pamięć) i ostrzeżeniami o zbliżaniu się do limitu. /init tworzy startowy CLAUDE.md, /memory służy do edycji plików CLAUDE.md, a /clear czyści rozmowę, niczego nie pokazując.",
+    "source_url": "https://code.claude.com/docs/en/commands",
+    "added_on": "2026-12-05"
+  },
+  {
+    "id": "ai-tools-junior-020",
+    "topic": "coding-agents",
+    "kind": "single_choice",
+    "prompt": "Pierwszy raz uruchamiasz Claude Code w repozytorium, które nie ma pliku CLAUDE.md. Co zalecają dokumenty Claude Code na start?",
+    "options": [
+      "Ręcznie skopiować CLAUDE.md z innego projektu",
+      "Uruchomić /init, żeby wygenerować startowy CLAUDE.md, a potem dopracować go przez /memory",
+      "Nic — CLAUDE.md tworzy się sam po pierwszej rozmowie",
+      "Uruchomić /context, który zapisze opis projektu do CLAUDE.md"
+    ],
+    "correct": 1,
+    "explanation": "Dokumentacja poleceń w części o pierwszej sesji w repozytorium zaleca /init, które tworzy startowy CLAUDE.md z opisem projektu, a następnie /memory, żeby go poprawić.",
+    "source_url": "https://code.claude.com/docs/en/commands",
+    "added_on": "2026-12-05"
   }
 ]

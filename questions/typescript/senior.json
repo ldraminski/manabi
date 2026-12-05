@@ -236,5 +236,55 @@
     "explanation": "declarationMap generuje mapy źródeł dla plików .d.ts, wskazujące oryginalne pliki .ts. Dzięki nim edytor przy „Go to Definition” otwiera źródło zamiast deklaracji. sourceMap mapuje wygenerowany JavaScript na TypeScript, co pomaga przy debugowaniu, ale nie w nawigacji po typach. Dokumentacja zaleca też declarationMap przy referencjach projektów.",
     "source_url": "https://github.com/microsoft/TypeScript-Website/blob/v2/packages/tsconfig-reference/copy/en/options/declarationMap.md",
     "added_on": "2026-11-23"
+  },
+  {
+    "id": "typescript-senior-016",
+    "topic": "advanced-types",
+    "kind": "single_choice",
+    "prompt": "Jaki typ zostanie wywnioskowany dla T w tym wywołaniu?",
+    "code": "declare function routes<const T extends string[]>(paths: T): T;\n\nroutes(['/home', '/about']);",
+    "options": [
+      "readonly ['/home', '/about']",
+      "['/home', '/about']",
+      "string[]",
+      "Błąd kompilacji: tablica readonly nie pasuje do ograniczenia"
+    ],
+    "correct": 2,
+    "explanation": "Modyfikator const sprawia, że kandydatem dla T jest readonly ['/home', '/about'], ale tablica readonly nie jest przypisywalna do mutowalnego string[]. Wnioskowanie wraca wtedy do ograniczenia, T to string[], a wywołanie przechodzi bez błędu. Żeby dostać dokładny typ krotki, ograniczenie powinno brzmieć T extends readonly string[].",
+    "source_url": "https://github.com/microsoft/TypeScript-Website/blob/v2/packages/documentation/copy/en/release-notes/TypeScript%205.0.md",
+    "added_on": "2026-12-05"
+  },
+  {
+    "id": "typescript-senior-017",
+    "topic": "advanced-types",
+    "kind": "single_choice",
+    "prompt": "Funkcja ma sygnaturę function pick<const T extends readonly string[]>(keys: T): T. Wywołujesz ją z tablicą zapisaną wcześniej w zmiennej: const keys = ['id', 'name']; pick(keys). Jaki typ ma T?",
+    "options": [
+      "readonly ['id', 'name'] — const działa tak samo jak as const dopisane do zmiennej",
+      "['id', 'name']",
+      "string[] — modyfikator const wpływa tylko na literały zapisane bezpośrednio w wywołaniu, a zmienna keys ma już typ string[]",
+      "never"
+    ],
+    "correct": 2,
+    "explanation": "Modyfikator const na parametrze typu zmienia tylko wnioskowanie dla wyrażeń obiektowych, tablicowych i prymitywnych zapisanych w samym wywołaniu. Zmienna keys została zadeklarowana wcześniej i ma typ string[], więc T jest string[]. Żeby zachować krotkę, trzeba przekazać literał bezpośrednio albo dopisać as const przy deklaracji zmiennej.",
+    "source_url": "https://github.com/microsoft/TypeScript-Website/blob/v2/packages/documentation/copy/en/release-notes/TypeScript%205.0.md",
+    "added_on": "2026-12-05"
+  },
+  {
+    "id": "typescript-senior-018",
+    "topic": "advanced-types",
+    "kind": "single_choice",
+    "prompt": "Ktoś dopisał do Box adnotację in out, żeby wymusić niezmienniczość T. Czy ten kod zgłosi błąd?",
+    "code": "interface Box<in out T> {\n  get(): T;\n}\n\nconst b: Box<string | number> = {\n  get(): number {\n    return 42;\n  },\n};",
+    "options": [
+      "Tak — in out wymusza niezmienniczość, więc number nie pasuje do string | number",
+      "Nie — adnotacje wariancji działają tylko przy porównaniu instancji tego samego typu generycznego, a literał obiektu jest sprawdzany strukturalnie; dokumentacja zabrania pisać adnotacji niezgodnych ze strukturalną wariancją",
+      "Tak, ale tylko przy włączonym strictFunctionTypes",
+      "Nie, bo adnotacje in/out są ignorowane w interfejsach i działają tylko w aliasach type"
+    ],
+    "correct": 1,
+    "explanation": "TypeScript sam wnioskuje wariancję. Adnotacje in/out służą do rzadkich przypadków (np. cyklicznych typów), w których pomiar jest niedokładny, i są brane pod uwagę tylko przy porównaniu opartym na instancjach. Tu literał obiektu to typ anonimowy, więc porównanie jest strukturalne i adnotacja nie działa. To, który rodzaj porównania zostanie użyty, nie jest wyspecyfikowane i może się zmienić, dlatego adnotacja musi zgadzać się ze strukturalnym zachowaniem typu.",
+    "source_url": "https://github.com/microsoft/TypeScript-Website/blob/v2/packages/documentation/copy/en/handbook-v2/Type%20Manipulation/Generics.md",
+    "added_on": "2026-12-05"
   }
 ]

@@ -120,6 +120,46 @@
     "added_on": "2026-11-23"
   },
   {
+    "id": "ai-tools-junior-016",
+    "technology": "ai-tools",
+    "level": "junior",
+    "topic": "coding-agents",
+    "kind": "single_choice",
+    "added_on": "2026-12-05"
+  },
+  {
+    "id": "ai-tools-junior-017",
+    "technology": "ai-tools",
+    "level": "junior",
+    "topic": "coding-agents",
+    "kind": "single_choice",
+    "added_on": "2026-12-05"
+  },
+  {
+    "id": "ai-tools-junior-018",
+    "technology": "ai-tools",
+    "level": "junior",
+    "topic": "coding-agents",
+    "kind": "single_choice",
+    "added_on": "2026-12-05"
+  },
+  {
+    "id": "ai-tools-junior-019",
+    "technology": "ai-tools",
+    "level": "junior",
+    "topic": "coding-agents",
+    "kind": "single_choice",
+    "added_on": "2026-12-05"
+  },
+  {
+    "id": "ai-tools-junior-020",
+    "technology": "ai-tools",
+    "level": "junior",
+    "topic": "coding-agents",
+    "kind": "single_choice",
+    "added_on": "2026-12-05"
+  },
+  {
     "id": "ai-tools-mid-001",
     "technology": "ai-tools",
     "level": "mid",
@@ -1968,6 +2008,30 @@
     "added_on": "2026-11-28"
   },
   {
+    "id": "css-senior-016",
+    "technology": "css",
+    "level": "senior",
+    "topic": "css-at-scale",
+    "kind": "single_choice",
+    "added_on": "2026-12-05"
+  },
+  {
+    "id": "css-senior-017",
+    "technology": "css",
+    "level": "senior",
+    "topic": "layout-in-depth",
+    "kind": "single_choice",
+    "added_on": "2026-12-05"
+  },
+  {
+    "id": "css-senior-018",
+    "technology": "css",
+    "level": "senior",
+    "topic": "layout-in-depth",
+    "kind": "single_choice",
+    "added_on": "2026-12-05"
+  },
+  {
     "id": "git-junior-001",
     "technology": "git",
     "level": "junior",
@@ -3654,6 +3718,22 @@
     "topic": "memory-and-concurrency",
     "kind": "single_choice",
     "added_on": "2026-12-03"
+  },
+  {
+    "id": "javascript-senior-016",
+    "technology": "javascript",
+    "level": "senior",
+    "topic": "memory-and-concurrency",
+    "kind": "single_choice",
+    "added_on": "2026-12-05"
+  },
+  {
+    "id": "javascript-senior-017",
+    "technology": "javascript",
+    "level": "senior",
+    "topic": "memory-and-concurrency",
+    "kind": "single_choice",
+    "added_on": "2026-12-05"
   },
   {
     "id": "nextjs-junior-001",
@@ -6816,6 +6896,14 @@
     "added_on": "2026-11-08"
   },
   {
+    "id": "testing-senior-016",
+    "technology": "testing",
+    "level": "senior",
+    "topic": "test-runner-upgrades",
+    "kind": "single_choice",
+    "added_on": "2026-12-05"
+  },
+  {
     "id": "typescript-junior-001",
     "technology": "typescript",
     "level": "junior",
@@ -7262,6 +7350,30 @@
     "topic": "build-at-scale",
     "kind": "single_choice",
     "added_on": "2026-11-23"
+  },
+  {
+    "id": "typescript-senior-016",
+    "technology": "typescript",
+    "level": "senior",
+    "topic": "advanced-types",
+    "kind": "single_choice",
+    "added_on": "2026-12-05"
+  },
+  {
+    "id": "typescript-senior-017",
+    "technology": "typescript",
+    "level": "senior",
+    "topic": "advanced-types",
+    "kind": "single_choice",
+    "added_on": "2026-12-05"
+  },
+  {
+    "id": "typescript-senior-018",
+    "technology": "typescript",
+    "level": "senior",
+    "topic": "advanced-types",
+    "kind": "single_choice",
+    "added_on": "2026-12-05"
   },
   {
     "id": "vue-junior-001",

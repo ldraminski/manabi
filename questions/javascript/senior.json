@@ -247,5 +247,38 @@
     "explanation": "WeakMap pozwala powiązać dane z obiektem bez blokowania jego zbierania, nawet jeśli wartości odwołują się do kluczy. Klucz trzyma swoją wartość silnie tylko dopóki sam nie zostanie zebrany. W zwykłej Map ten sam kod powodowałby wyciek. Moment zebrania zależy od garbage collectora i nie da się go zaobserwować przez WeakMap — dlatego nie ma ona metod do wyliczania kluczy.",
     "source_url": "https://github.com/mdn/content/blob/main/files/en-us/web/javascript/reference/global_objects/weakmap/index.md",
     "added_on": "2026-12-03"
+  },
+  {
+    "id": "javascript-senior-016",
+    "topic": "memory-and-concurrency",
+    "kind": "single_choice",
+    "prompt": "Funkcja init() otwiera kilka zasobów przez DisposableStack i ma je oddać wywołującemu, ale zwolnić, jeśli w trakcie inicjalizacji poleci wyjątek. Która wersja robi to poprawnie?",
+    "code": "function init() {\n  using stack = new DisposableStack();\n  const db = stack.use(openDb());\n  const cache = stack.use(openCache(db));\n  // ...\n  return /* ? */;\n}\n\nusing resources = init();",
+    "options": [
+      "return stack; — using i tak nie zwolni stosu, który jest zwracany z funkcji",
+      "return stack.move(); — move() przenosi disposery do nowego DisposableStack i oznacza stary stos jako zwolniony bez ich wywołania, więc using w init() niczego nie zamknie",
+      "return stack.dispose(); — dispose() oddaje zasoby wywołującemu",
+      "Trzeba zrezygnować z using w init() i zwalniać zasoby ręcznie w catch"
+    ],
+    "correct": 1,
+    "explanation": "move() zwraca nowy DisposableStack z zasobami, a oryginalny stos zostaje oznaczony jako zwolniony bez wywoływania disposerów — dzięki temu using w init() nic nie zamyka, a odpowiedzialność przejmuje wywołujący. Jeśli wyjątek poleci przed move(), using zwolni db i cache. MDN zaleca, by move() było ostatnim krokiem przed return: kod wstawiony między move() a return mógłby rzucić, gdy zasobów nikt nie posiada. Zwrócenie samego stack nie działa — using zwolni go przy wyjściu z funkcji, także przez return.",
+    "source_url": "https://github.com/mdn/content/blob/main/files/en-us/web/javascript/reference/global_objects/disposablestack/move/index.md",
+    "added_on": "2026-12-05"
+  },
+  {
+    "id": "javascript-senior-017",
+    "topic": "memory-and-concurrency",
+    "kind": "single_choice",
+    "prompt": "Serwis w przeglądarce wywołuje tysiące krótkich zapytań, każde z AbortSignal.timeout(10 * 60_000) i własnym listenerem zdarzenia abort na sygnale. Zapytania kończą się po ok. 100 ms, a zużycie pamięci rośnie. Co mówi o tym MDN?",
+    "options": [
+      "Zakończenie operacji automatycznie anuluje timeout i zwalnia sygnał",
+      "Wystarczy usunąć referencję do sygnału — wtedy timeout zostanie anulowany",
+      "Timeoutu nie da się anulować; sygnał z listenerami abort żyje do jego upływu. Trzeba usuwać listenery po zakończeniu operacji albo użyć AbortController z setTimeout i clearTimeout",
+      "AbortSignal.timeout liczy czas tylko w trakcie trwania fetch, więc po zakończeniu zapytania nic nie trzyma pamięci"
+    ],
+    "correct": 2,
+    "explanation": "AbortSignal.timeout() nie ma sposobu na anulowanie odliczania — ani wcześniejsze zakończenie operacji, ani przerwanie innego sygnału połączonego przez AbortSignal.any() go nie zatrzymuje. Dopóki timeout trwa, sygnał z listenerami abort jest utrzymywany przy życiu, a jego nieosiągalność nie gwarantuje anulowania. Przy długich timeoutach trzeba zdejmować listenery albo przejść na AbortController + setTimeout/clearTimeout.",
+    "source_url": "https://github.com/mdn/content/blob/main/files/en-us/web/api/abortsignal/timeout_static/index.md",
+    "added_on": "2026-12-05"
   }
 ]
