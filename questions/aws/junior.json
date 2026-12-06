@@ -248,5 +248,37 @@
     "explanation": "Nazwa bucketu może mieć 3–63 znaki i składać się tylko z małych liter, cyfr, kropek i myślników. Musi zaczynać się i kończyć literą lub cyfrą i nie może zawierać dwóch kropek obok siebie. Wielkie litery i podkreślenia są niedozwolone.",
     "source_url": "https://github.com/awsdocs/amazon-s3-userguide/blob/main/doc_source/bucketnamingrules.md",
     "added_on": "2026-11-30"
+  },
+  {
+    "id": "aws-junior-017",
+    "topic": "s3",
+    "kind": "single_choice",
+    "prompt": "Proces nadpisuje istniejący obiekt w S3 (PUT kończy się sukcesem) i zaraz potem robi GET tego samego klucza. Co dostanie?",
+    "options": [
+      "Nową wersję — S3 zapewnia silną spójność odczytu po zapisie",
+      "Może dostać starą wersję przez kilka sekund, bo S3 jest ostatecznie spójne",
+      "Błąd 409, bo obiekt jest jeszcze replikowany",
+      "Starą wersję, dopóki nie włączy wersjonowania"
+    ],
+    "correct": 0,
+    "explanation": "S3 we wszystkich regionach ma silną spójność read-after-write dla PUT i DELETE obiektów, także przy nadpisywaniu. Każdy GET lub LIST rozpoczęty po otrzymaniu odpowiedzi na udany PUT zwraca zapisane dane. Ostatecznie spójne są tylko konfiguracje bucketu.",
+    "source_url": "https://github.com/awsdocs/amazon-s3-userguide/blob/main/doc_source/Welcome.md",
+    "added_on": "2026-12-06"
+  },
+  {
+    "id": "aws-junior-018",
+    "topic": "dynamodb",
+    "kind": "single_choice",
+    "prompt": "Aplikacja zapisuje element w DynamoDB przez PutItem i od razu czyta go przez GetItem bez dodatkowych parametrów. Co jest prawdą?",
+    "options": [
+      "Odczyt jest domyślnie silnie spójny, więc zawsze zwróci nowy element",
+      "Odczyt jest domyślnie ostatecznie spójny, więc może zwrócić stare dane; ConsistentRead: true wymusza silnie spójny odczyt",
+      "GetItem zawsze czeka na replikację do wszystkich regionów",
+      "Element nie będzie widoczny, dopóki aplikacja nie wywoła commit"
+    ],
+    "correct": 1,
+    "explanation": "DynamoDB domyślnie używa odczytów ostatecznie spójnych: odpowiedź może nie uwzględniać właśnie zakończonego zapisu. GetItem, Query i Scan mają parametr ConsistentRead; ustawiony na true daje odczyt silnie spójny. Sam zapis po odpowiedzi 200 jest trwały.",
+    "source_url": "https://github.com/awsdocs/amazon-dynamodb-developer-guide/blob/main/doc_source/HowItWorks.ReadConsistency.md",
+    "added_on": "2026-12-06"
   }
 ]

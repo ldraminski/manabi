@@ -424,5 +424,38 @@
     "explanation": "expect.poll zamienia zwykłą asercję w odpytywanie: wywołuje funkcję, aż wynik spełni matcher albo minie timeout (domyślnie 5 s), z odstępami [100, 250, 500, 1000] ms, które można zmienić opcją intervals. Automatycznie ponawiają się tylko asercje z listy auto-retrying, np. na lokatorach i stronie; zwykłe toBe sprawdza wartość raz. Pętla z waitForTimeout działa, ale czeka na sztywno i daje gorsze komunikaty błędów.",
     "source_url": "https://github.com/microsoft/playwright/blob/main/docs/src/test-assertions-js.md",
     "added_on": "2026-11-30"
+  },
+  {
+    "id": "testing-mid-027",
+    "topic": "e2e-in-depth",
+    "kind": "single_choice",
+    "prompt": "Playwright 1.65. Jaki adres trafi do serwera?",
+    "code": "await request.get('https://api.example.com/items?page=2', {\n  params: 'sort=name',\n});",
+    "options": [
+      "https://api.example.com/items?sort=name",
+      "https://api.example.com/items?page=2&sort=name",
+      "https://api.example.com/items?page=2",
+      "Wywołanie rzuci błąd, bo adres ma już query string"
+    ],
+    "correct": 1,
+    "explanation": "Od Playwright 1.65 wartości params podane jako string albo URLSearchParams są dopisywane do query, które adres już ma. Wcześniej je zastępowały, więc page=2 znikało. To zmiana łamiąca zgodność dla testów, które polegały na starym zachowaniu.",
+    "source_url": "https://github.com/microsoft/playwright/blob/main/docs/src/release-notes-js.md",
+    "added_on": "2026-12-06"
+  },
+  {
+    "id": "testing-mid-028",
+    "topic": "test-infrastructure",
+    "kind": "single_choice",
+    "prompt": "Playwright 1.65. Na jednej maszynie CI kolejno uruchamiane są --shard=1/2 i --shard=2/2 z reporterem blob i tym samym katalogiem wyjściowym. Na końcu jest w nim tylko raport drugiego sharda. Dlaczego?",
+    "options": [
+      "Reporter blob przed zapisem znowu czyści zawartość swojego katalogu wyjściowego, więc drugi przebieg usunął raport pierwszego",
+      "Shardy zawsze zapisują raport pod tą samą nazwą pliku",
+      "Reporter blob zapisuje raport tylko dla ostatniego sharda",
+      "merge-reports scala raporty już w trakcie biegu"
+    ],
+    "correct": 0,
+    "explanation": "Notatki do 1.65: reporter blob znowu usuwa zawartość katalogu wyjściowego, zanim zapisze raport; 1.64 zostawiał raporty o innych nazwach. Przy kilku przebiegach na jednej maszynie każdy shard potrzebuje osobnego katalogu albo trzeba przenieść raport przed kolejnym biegiem.",
+    "source_url": "https://github.com/microsoft/playwright/blob/main/docs/src/release-notes-js.md",
+    "added_on": "2026-12-06"
   }
 ]

@@ -398,5 +398,22 @@
     "explanation": "onActivated jest wywoływane przy pierwszym zamontowaniu i za każdym razem, gdy instancja wraca z cache. Analogicznie onDeactivated działa też przy odmontowaniu. Pobieranie danych w obu hookach oznacza podwójne żądanie przy pierwszym wejściu.",
     "source_url": "https://github.com/vuejs/docs/blob/main/src/guide/built-ins/keep-alive.md",
     "added_on": "2026-12-03"
+  },
+  {
+    "id": "vue-mid-025",
+    "topic": "reactivity-in-depth",
+    "kind": "single_choice",
+    "prompt": "Vue 3.5.47. Które z dwóch zmian na dole uruchomią callback watchera?",
+    "code": "const filters = ref({ status: 'open', tags: [] })\nconst page = ref(1)\n\nwatch([filters, page], onChange, { deep: 1 })\n\nfilters.value.status = 'closed' // (A)\nfilters.value.tags.push('vue')  // (B)",
+    "options": [
+      "Tylko A — deep: 1 dotyczy każdego źródła z osobna, więc śledzone są właściwości filters.value, ale nie zawartość tablicy tags",
+      "A i B — liczba w deep jest ignorowana przy kilku źródłach",
+      "Żadna — deep: 1 obejmuje tylko tablicę źródeł, więc zmiany wewnątrz filters.value nie są śledzone",
+      "Tylko B — push zmienia długość tablicy, a zmiana stringa nie jest śledzona"
+    ],
+    "correct": 0,
+    "explanation": "Od Vue 3.5 deep może być liczbą — maksymalną głębokością przechodzenia. Vue 3.5.47 poprawił watch z kilkoma źródłami: głębokość stosuje się do każdego źródła, a nie do tablicy, która je opakowuje. deep: 1 śledzi więc właściwości pierwszego poziomu filters.value (status, tags), ale nie elementy tablicy tags. W starszych wersjach 3.5 ta sama konfiguracja nie reagowała nawet na zmianę status.",
+    "source_url": "https://github.com/vuejs/core/blob/main/CHANGELOG.md",
+    "added_on": "2026-12-06"
   }
 ]

@@ -259,5 +259,38 @@
     "explanation": "W nagłówku Referrer-Policy można podać kilka wartości jako zapasowe; obowiązuje ostatnia, którą przeglądarka rozumie. W tym przykładzie no-referrer zadziała tylko tam, gdzie strict-origin-when-cross-origin nie jest obsługiwane. Kilka wartości działa wyłącznie w nagłówku, nie w atrybucie referrerpolicy.",
     "source_url": "https://github.com/mdn/content/blob/main/files/en-us/web/http/reference/headers/referrer-policy/index.md",
     "added_on": "2026-11-28"
+  },
+  {
+    "id": "rest-api-mid-017",
+    "topic": "http-in-depth",
+    "kind": "single_choice",
+    "prompt": "Klient wysłał POST https://api.example.com/v1/orders i dostał odpowiedź poniżej. Pod jaki adres powinien wysłać GET, żeby pobrać nowe zamówienie?",
+    "code": "HTTP/1.1 201 Created\nLocation: /orders/42",
+    "options": [
+      "https://api.example.com/v1/orders/42",
+      "https://api.example.com/orders/42",
+      "https://api.example.com/v1/orders/orders/42",
+      "Nigdzie — Location w odpowiedzi 201 musi być pełnym adresem, więc ta odpowiedź jest błędna"
+    ],
+    "correct": 1,
+    "explanation": "Location może być adresem względnym; rozwiązuje się go względem adresu żądania jak zwykły link. Ścieżka zaczynająca się od / zastępuje całą ścieżkę, więc prefiks /v1 znika. Jeśli serwer chciał wskazać /v1/orders/42, powinien to wpisać w Location — to częsty błąd za reverse proxy dodającym prefiks.",
+    "source_url": "https://github.com/mdn/content/blob/main/files/en-us/web/http/reference/headers/location/index.md",
+    "added_on": "2026-12-06"
+  },
+  {
+    "id": "rest-api-mid-018",
+    "topic": "http-in-depth",
+    "kind": "single_choice",
+    "prompt": "Artykuł usunięto i serwer zaczął zwracać dla niego 410 Gone bez nagłówka Cache-Control. Dzień później artykuł przywrócono, ale część użytkowników za proxy dalej widzi 410. Dlaczego?",
+    "options": [
+      "410 jest domyślnie cache'owalny, więc proxy mogło zapisać odpowiedź na podstawie heurystyki i serwować ją dalej",
+      "Proxy nigdy nie cache'ują odpowiedzi z błędem 4xx, więc problem musi być po stronie serwera",
+      "Przeglądarki traktują 410 jak 301 i na stałe zapamiętują przekierowanie",
+      "410 wymusza Cache-Control: immutable"
+    ],
+    "correct": 0,
+    "explanation": "MDN podaje wprost: odpowiedź 410 jest cache'owalna domyślnie. Bez jawnego Cache-Control cache może sam wyliczyć czas świeżości i serwować 410 po przywróceniu zasobu. Jeśli usunięcie może być odwracalne, użyj 404 albo ustaw krótki czas życia w Cache-Control.",
+    "source_url": "https://github.com/mdn/content/blob/main/files/en-us/web/http/reference/status/410/index.md",
+    "added_on": "2026-12-06"
   }
 ]

@@ -254,5 +254,63 @@
     "explanation": "Polityka zaufania z kontem B jako Principal tylko potencjalnie pozwala każdemu użytkownikowi tego konta przejąć rolę. Administrator konta B musi jeszcze dać konkretnym użytkownikom lub grupom uprawnienie sts:AssumeRole, najlepiej z pełnym ARN roli zamiast Resource \"*\". Potrzebne są obie strony: zaufanie w koncie A i zgoda w koncie B.",
     "source_url": "https://github.com/awsdocs/iam-user-guide/blob/main/doc_source/id_roles_use_permissions-to-switch.md",
     "added_on": "2026-11-23"
+  },
+  {
+    "id": "aws-mid-017",
+    "topic": "s3",
+    "kind": "single_choice",
+    "prompt": "Skrypt włącza wersjonowanie na istniejącym buckecie S3 i od razu zaczyna nadpisywać obiekty. Co zaleca dokumentacja S3?",
+    "options": [
+      "Nic — włączenie wersjonowania działa natychmiast, bo S3 jest silnie spójne",
+      "Odczekać około 15 minut przed zapisami, bo konfiguracja bucketu jest ostatecznie spójna i zmiana może się jeszcze propagować",
+      "Wyłączyć i ponownie włączyć wersjonowanie, żeby wymusić propagację",
+      "Najpierw skopiować wszystkie obiekty, bo wersjonowanie działa tylko dla nowych kluczy"
+    ],
+    "correct": 1,
+    "explanation": "Silna spójność S3 dotyczy obiektów. Konfiguracje bucketu są ostatecznie spójne: po pierwszym włączeniu wersjonowania zmiana może chwilę się propagować, a dokumentacja zaleca odczekać 15 minut przed PUT i DELETE na obiektach.",
+    "source_url": "https://github.com/awsdocs/amazon-s3-userguide/blob/main/doc_source/Welcome.md",
+    "added_on": "2026-12-06"
+  },
+  {
+    "id": "aws-mid-018",
+    "topic": "dynamodb",
+    "kind": "single_choice",
+    "prompt": "Zapytanie Query do globalnego indeksu pomocniczego (GSI) dostaje ConsistentRead: true. Co się stanie?",
+    "options": [
+      "Zapytanie zwróci dane silnie spójne, ale zużyje dwa razy więcej jednostek odczytu",
+      "Zapytanie się nie powiedzie — GSI nie obsługuje odczytów silnie spójnych",
+      "DynamoDB po cichu wykona odczyt ostatecznie spójny",
+      "DynamoDB przekieruje zapytanie do tabeli bazowej"
+    ],
+    "correct": 1,
+    "explanation": "Dokumentacja DynamoDB wymienia wprost: odczyty silnie spójne nie są obsługiwane na globalnych indeksach pomocniczych. Jeśli potrzebujesz najświeższych danych zaraz po zapisie, czytaj z tabeli bazowej albo z lokalnego indeksu (LSI) lub zaakceptuj krótkie opóźnienie GSI.",
+    "source_url": "https://github.com/awsdocs/amazon-dynamodb-developer-guide/blob/main/doc_source/HowItWorks.ReadConsistency.md",
+    "added_on": "2026-12-06"
+  },
+  {
+    "id": "aws-mid-019",
+    "topic": "dynamodb",
+    "kind": "single_choice",
+    "prompt": "Tabela w trybie provisioned. Elementy mają po 8 KB, aplikacja robi 10 odczytów ostatecznie spójnych na sekundę. Ile jednostek odczytu (RCU) potrzeba?",
+    "options": [
+      "5",
+      "10",
+      "20",
+      "40"
+    ],
+    "correct": 1,
+    "explanation": "Jedno RCU to jeden silnie spójny odczyt na sekundę albo dwa ostatecznie spójne, dla elementu do 4 KB. Element 8 KB wymaga 2 RCU na silnie spójny odczyt i 1 RCU na ostatecznie spójny, więc 10 takich odczytów to 10 RCU. Silnie spójnie byłoby 20, a transakcyjnie 40.",
+    "source_url": "https://github.com/awsdocs/amazon-dynamodb-developer-guide/blob/main/doc_source/HowItWorks.ReadWriteCapacityMode.md",
+    "added_on": "2026-12-06"
+  },
+  {
+    "id": "aws-mid-020",
+    "topic": "dynamodb",
+    "kind": "flashcard",
+    "prompt": "Jakie są wady odczytów silnie spójnych w DynamoDB w porównaniu z ostatecznie spójnymi?",
+    "answer": "Mogą być niedostępne przy opóźnieniach lub awarii sieci (DynamoDB może zwrócić błąd 500), mają wyższe opóźnienie, nie działają na globalnych indeksach pomocniczych i zużywają więcej przepustowości — dwa razy więcej jednostek odczytu.",
+    "explanation": "Dlatego domyślnie DynamoDB czyta ostatecznie spójnie, a ConsistentRead: true warto włączać tylko tam, gdzie odczyt zaraz po zapisie musi widzieć nowe dane.",
+    "source_url": "https://github.com/awsdocs/amazon-dynamodb-developer-guide/blob/main/doc_source/HowItWorks.ReadConsistency.md",
+    "added_on": "2026-12-06"
   }
 ]

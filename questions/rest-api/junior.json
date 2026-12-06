@@ -250,5 +250,48 @@
     "explanation": "Wagi q (od 0 do 1) określają kolejność preferencji, a wartość bez q ma domyślnie wagę 1. application/json ma więc wyższy priorytet niż text/csv;q=0.5, niezależnie od kolejności na liście.",
     "source_url": "https://github.com/mdn/content/blob/main/files/en-us/glossary/quality_values/index.md",
     "added_on": "2026-12-03"
+  },
+  {
+    "id": "rest-api-junior-017",
+    "topic": "http-basics",
+    "kind": "single_choice",
+    "prompt": "Sklep na stałe wycofał produkt i nigdy nie przywróci jego strony. Jaki status powinien zwracać jej adres, jeśli nie ma odpowiednika, na który można przekierować?",
+    "options": [
+      "404 Not Found",
+      "410 Gone",
+      "403 Forbidden",
+      "204 No Content"
+    ],
+    "correct": 1,
+    "explanation": "410 Gone mówi, że zasobu już nie ma na serwerze i najpewniej jest to stan trwały. Gdy serwer nie wie, czy brak jest trwały czy chwilowy, powinien zwrócić 404. 403 oznacza brak uprawnień, a 204 sukces bez treści.",
+    "source_url": "https://github.com/mdn/content/blob/main/files/en-us/web/http/reference/status/410/index.md",
+    "added_on": "2026-12-06"
+  },
+  {
+    "id": "rest-api-junior-018",
+    "topic": "http-basics",
+    "kind": "flashcard",
+    "prompt": "Jaki nagłówek serwer wysyła razem z odpowiedzią 401 Unauthorized i co w nim jest?",
+    "answer": "WWW-Authenticate. Podaje schemat uwierzytelniania, którego serwer oczekuje, np. WWW-Authenticate: Bearer dla tokenu dostępu. Klient ponawia potem żądanie z nagłówkiem Authorization.",
+    "explanation": "Odpowiedź 401 informuje, że żądanie wymaga uwierzytelnienia, a WWW-Authenticate mówi klientowi, jak ma się uwierzytelnić. Przykład z MDN: GET /admin bez Authorization dostaje 401 z WWW-Authenticate: Bearer.",
+    "source_url": "https://github.com/mdn/content/blob/main/files/en-us/web/http/reference/status/401/index.md",
+    "added_on": "2026-12-06"
+  },
+  {
+    "id": "rest-api-junior-019",
+    "topic": "http-basics",
+    "kind": "single_choice",
+    "prompt": "API odpowiada statusem 503 z poniższym nagłówkiem. Co klient powinien z niego odczytać?",
+    "code": "Retry-After: 120",
+    "options": [
+      "Że może ponowić żądanie najwcześniej po 120 sekundach",
+      "Że może ponowić żądanie najwyżej 120 razy",
+      "Że ma czekać 120 milisekund",
+      "Że serwer wróci o godzinie 1:20"
+    ],
+    "correct": 0,
+    "explanation": "Retry-After przyjmuje albo liczbę sekund (nieujemną liczbę całkowitą), albo datę w formacie HTTP, np. Retry-After: Wed, 21 Oct 2015 07:28:00 GMT. Przy 503 mówi, jak długo usługa ma być niedostępna, a przy 429 — ile czekać przed kolejnym żądaniem.",
+    "source_url": "https://github.com/mdn/content/blob/main/files/en-us/web/http/reference/headers/retry-after/index.md",
+    "added_on": "2026-12-06"
   }
 ]

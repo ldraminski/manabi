@@ -707,6 +707,13 @@
     "icon": "clock"
   },
   {
+    "technology": "aws",
+    "slug": "dynamodb",
+    "title": "Amazon DynamoDB",
+    "description": "Spójność odczytów, jednostki odczytu, indeksy GSI",
+    "icon": "list"
+  },
+  {
     "technology": "testing",
     "slug": "test-runner-upgrades",
     "title": "Aktualizacje Vitest i Playwright",
