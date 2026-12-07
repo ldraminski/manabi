@@ -293,5 +293,22 @@
     "explanation": "Retry-After przyjmuje albo liczbę sekund (nieujemną liczbę całkowitą), albo datę w formacie HTTP, np. Retry-After: Wed, 21 Oct 2015 07:28:00 GMT. Przy 503 mówi, jak długo usługa ma być niedostępna, a przy 429 — ile czekać przed kolejnym żądaniem.",
     "source_url": "https://github.com/mdn/content/blob/main/files/en-us/web/http/reference/headers/retry-after/index.md",
     "added_on": "2026-12-06"
+  },
+  {
+    "id": "rest-api-junior-020",
+    "topic": "browser-requests",
+    "kind": "single_choice",
+    "prompt": "Fetch do API w innej domenie kończy się błędem CORS. Ktoś dodaje mode: \"no-cors\" i błąd znika. Co dostanie kod?",
+    "code": "const res = await fetch(\"https://api.other.example/users\", { mode: \"no-cors\" });\nconst data = await res.json();",
+    "options": [
+      "Normalną odpowiedź — no-cors wyłącza sprawdzanie CORS w przeglądarce",
+      "Odpowiedź nieprzezroczystą (opaque): JavaScript nie ma dostępu do jej treści ani nagłówków, więc nie odczyta danych",
+      "Odpowiedź z danymi, ale bez nagłówków",
+      "Żądanie w ogóle nie zostanie wysłane"
+    ],
+    "correct": 1,
+    "explanation": "Tryb no-cors nie omija CORS — tylko pozwala wysłać żądanie bez niego, a odpowiedź jest nieprzezroczysta (opaque): jej nagłówki i treść są niedostępne dla JavaScriptu. Parsowanie takiego pustego ciała przez res.json() się nie uda. Żeby odczytać dane z innej domeny, serwer musi zwrócić odpowiednie nagłówki CORS (np. Access-Control-Allow-Origin).",
+    "source_url": "https://github.com/mdn/content/blob/main/files/en-us/web/api/request/mode/index.md",
+    "added_on": "2026-12-07"
   }
 ]

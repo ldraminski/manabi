@@ -372,5 +372,21 @@
     "explanation": "Wywołanie prefetch() wewnątrz zakresu cache'owanego rzuca błąd. Dokumentacja zaleca odwrotny układ: await prefetch() w komponencie, a dyrektywa 'use cache' w funkcji wywoływanej poniżej. Wtedy pobieranie danych jest odroczone, a wynik nadal jest cache'owany.",
     "source_url": "https://github.com/vercel/next.js/blob/v16.5.0/docs/01-app/03-api-reference/04-functions/prefetch.mdx",
     "added_on": "2026-12-04"
+  },
+  {
+    "id": "nextjs-mid-024",
+    "topic": "loading-and-errors",
+    "kind": "single_choice",
+    "prompt": "Główny layout (app/layout.tsx) rzuca błąd. Dodajesz app/global-error.tsx, który zwraca tylko <div><h2>Coś poszło nie tak</h2></div>. Co jest nie tak?",
+    "options": [
+      "Nic — global-error renderuje się wewnątrz głównego layoutu, więc <html> i <body> już są",
+      "global-error zastępuje główny layout, więc musi sam zwrócić <html> i <body> (i załadować potrzebne style)",
+      "global-error musi być Server Componentem, więc nie może mieć 'use client'",
+      "Błędów w głównym layoucie łapie app/error.tsx, więc global-error nigdy się nie wyświetli"
+    ],
+    "correct": 1,
+    "explanation": "app/error.tsx nie łapie błędów layoutu z tego samego segmentu, więc dla głównego layoutu służy global-error.tsx. Gdy jest aktywny, zastępuje główny layout, dlatego musi sam zdefiniować <html> i <body> oraz zaimportować style i fonty, których potrzebuje. Jak każda granica błędu jest Client Componentem.",
+    "source_url": "https://github.com/vercel/next.js/blob/canary/docs/01-app/03-api-reference/03-file-conventions/error.mdx",
+    "added_on": "2026-12-07"
   }
 ]

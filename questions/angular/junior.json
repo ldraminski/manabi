@@ -261,5 +261,38 @@
     "explanation": "Właściwości długości, takie jak width, padding czy margin, wymagają jednostki. Wiązanie liczby ustawia napis \"500\", który przeglądarka traktuje jako nieprawidłowy i po cichu pomija. Jednostkę podaje się w nazwie wiązania, np. [style.width.px]=\"500\", albo wiąże się pełny napis, np. [style.width]=\"'500px'\". Od Angulara 22.3 przy strictTemplates taki błąd zgłasza rozszerzona diagnostyka NG8119.",
     "source_url": "https://github.com/angular/angular/blob/main/adev/src/content/reference/extended-diagnostics/NG8119.md",
     "added_on": "2026-11-24"
+  },
+  {
+    "id": "angular-junior-017",
+    "topic": "components",
+    "kind": "single_choice",
+    "prompt": "Szablon komponentu app-card ma tylko jedno miejsce na treść: <ng-content select=\"[card-title]\" />. Rodzic używa go jak poniżej. Co stanie się z akapitem?",
+    "code": "<app-card>\n  <h2 card-title>Zamówienie #42</h2>\n  <p>Opis zamówienia</p>\n</app-card>",
+    "options": [
+      "Wyrenderuje się pod tytułem",
+      "Wyrenderuje się na końcu hosta app-card, poza szablonem",
+      "Nie pojawi się w DOM — nie pasuje do żadnego <ng-content>, a nie ma <ng-content> bez select",
+      "Angular zgłosi błąd kompilacji"
+    ],
+    "correct": 2,
+    "explanation": "<ng-content select> projektuje tylko elementy pasujące do selektora. Elementy, które nie pasują do żadnego miejsca, trafiają do <ng-content> bez select — a gdy takiego nie ma, w ogóle się nie renderują. Żeby akapit się pokazał, dodaj w szablonie drugie, ogólne <ng-content />.",
+    "source_url": "https://github.com/angular/angular/blob/main/adev/src/content/guide/components/content-projection.md",
+    "added_on": "2026-12-07"
+  },
+  {
+    "id": "angular-junior-018",
+    "topic": "components",
+    "kind": "single_choice",
+    "prompt": "Szablon komponentu app-card zawiera <ng-content select=\"[card-body]\">Brak opisu</ng-content>. Rodzic wstawia tylko tytuł, bez elementu z atrybutem card-body. Co się wyświetli w miejscu treści?",
+    "options": [
+      "Nic — tekst wewnątrz <ng-content> jest zawsze ignorowany",
+      "Tekst „Brak opisu” — to treść zastępcza, gdy nic nie pasuje do selektora",
+      "Tytuł zostanie przeniesiony w to miejsce",
+      "Błąd — <ng-content> nie może mieć dzieci"
+    ],
+    "correct": 1,
+    "explanation": "Treść wpisana wewnątrz <ng-content> to treść zastępcza (fallback). Angular pokazuje ją, gdy komponent nie dostał żadnej pasującej treści do tego miejsca. Gdy rodzic poda element z atrybutem card-body, zastąpi on „Brak opisu”.",
+    "source_url": "https://github.com/angular/angular/blob/main/adev/src/content/guide/components/content-projection.md",
+    "added_on": "2026-12-07"
   }
 ]

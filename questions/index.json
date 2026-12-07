@@ -640,6 +640,22 @@
     "added_on": "2026-11-24"
   },
   {
+    "id": "angular-junior-017",
+    "technology": "angular",
+    "level": "junior",
+    "topic": "components",
+    "kind": "single_choice",
+    "added_on": "2026-12-07"
+  },
+  {
+    "id": "angular-junior-018",
+    "technology": "angular",
+    "level": "junior",
+    "topic": "components",
+    "kind": "single_choice",
+    "added_on": "2026-12-07"
+  },
+  {
     "id": "angular-mid-001",
     "technology": "angular",
     "level": "mid",
@@ -1224,6 +1240,22 @@
     "added_on": "2026-12-06"
   },
   {
+    "id": "aws-junior-019",
+    "technology": "aws",
+    "level": "junior",
+    "topic": "dynamodb",
+    "kind": "single_choice",
+    "added_on": "2026-12-07"
+  },
+  {
+    "id": "aws-junior-020",
+    "technology": "aws",
+    "level": "junior",
+    "topic": "dynamodb",
+    "kind": "single_choice",
+    "added_on": "2026-12-07"
+  },
+  {
     "id": "aws-mid-001",
     "technology": "aws",
     "level": "mid",
@@ -1382,6 +1414,14 @@
     "topic": "dynamodb",
     "kind": "flashcard",
     "added_on": "2026-12-06"
+  },
+  {
+    "id": "aws-mid-021",
+    "technology": "aws",
+    "level": "mid",
+    "topic": "dynamodb",
+    "kind": "single_choice",
+    "added_on": "2026-12-07"
   },
   {
     "id": "aws-senior-001",
@@ -1638,6 +1678,22 @@
     "topic": "responsive",
     "kind": "single_choice",
     "added_on": "2026-11-30"
+  },
+  {
+    "id": "css-junior-017",
+    "technology": "css",
+    "level": "junior",
+    "topic": "cascade",
+    "kind": "single_choice",
+    "added_on": "2026-12-07"
+  },
+  {
+    "id": "css-junior-018",
+    "technology": "css",
+    "level": "junior",
+    "topic": "responsive",
+    "kind": "single_choice",
+    "added_on": "2026-12-07"
   },
   {
     "id": "css-mid-001",
@@ -3648,6 +3704,14 @@
     "added_on": "2026-12-02"
   },
   {
+    "id": "javascript-mid-045",
+    "technology": "javascript",
+    "level": "mid",
+    "topic": "dates",
+    "kind": "single_choice",
+    "added_on": "2026-12-07"
+  },
+  {
     "id": "javascript-senior-001",
     "technology": "javascript",
     "level": "senior",
@@ -3912,6 +3976,22 @@
     "added_on": "2026-12-04"
   },
   {
+    "id": "nextjs-junior-017",
+    "technology": "nextjs",
+    "level": "junior",
+    "topic": "loading-and-errors",
+    "kind": "single_choice",
+    "added_on": "2026-12-07"
+  },
+  {
+    "id": "nextjs-junior-018",
+    "technology": "nextjs",
+    "level": "junior",
+    "topic": "loading-and-errors",
+    "kind": "single_choice",
+    "added_on": "2026-12-07"
+  },
+  {
     "id": "nextjs-mid-001",
     "technology": "nextjs",
     "level": "mid",
@@ -4094,6 +4174,14 @@
     "topic": "partial-prefetching",
     "kind": "single_choice",
     "added_on": "2026-12-04"
+  },
+  {
+    "id": "nextjs-mid-024",
+    "technology": "nextjs",
+    "level": "mid",
+    "topic": "loading-and-errors",
+    "kind": "single_choice",
+    "added_on": "2026-12-07"
   },
   {
     "id": "nextjs-senior-001",
@@ -5920,6 +6008,14 @@
     "added_on": "2026-12-03"
   },
   {
+    "id": "react-mid-033",
+    "technology": "react",
+    "level": "mid",
+    "topic": "server-and-client",
+    "kind": "single_choice",
+    "added_on": "2026-12-07"
+  },
+  {
     "id": "react-senior-001",
     "technology": "react",
     "level": "senior",
@@ -6238,6 +6334,14 @@
     "topic": "http-basics",
     "kind": "single_choice",
     "added_on": "2026-12-06"
+  },
+  {
+    "id": "rest-api-junior-020",
+    "technology": "rest-api",
+    "level": "junior",
+    "topic": "browser-requests",
+    "kind": "single_choice",
+    "added_on": "2026-12-07"
   },
   {
     "id": "rest-api-mid-001",

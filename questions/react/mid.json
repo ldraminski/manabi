@@ -529,5 +529,22 @@
     "explanation": "use(browser()) zachowuje się jak inne wywołania use: wolno je umieścić w instrukcji warunkowej i po wczesnym return. Bez defaultTimeZone komponent na serwerze zawiesza się i w HTML zostaje fallback najbliższego <Suspense>. W przeglądarce use(browser()) zwraca undefined, więc komponent renderuje się normalnie. Z defaultTimeZone ta sama wartość trafia do HTML i do przeglądarki.",
     "source_url": "https://github.com/reactjs/react.dev/blob/main/src/content/reference/react-dom/browser.md",
     "added_on": "2026-12-03"
+  },
+  {
+    "id": "react-mid-033",
+    "topic": "server-and-client",
+    "kind": "single_choice",
+    "prompt": "Modal.js ma dyrektywę 'use client'. Chcesz, żeby wewnątrz modala wyświetlał się Cart — Server Component, który czyta dane z bazy. Jak to zrobić?",
+    "code": "// Page.js (Server Component)\nimport Modal from './Modal';\nimport Cart from './Cart';\n\nexport default function Page() {\n  return (\n    <Modal>\n      <Cart />\n    </Modal>\n  );\n}",
+    "options": [
+      "Tak jak w kodzie: serwerowy rodzic przekazuje <Cart /> jako children, a Modal tylko renderuje {children}",
+      "Zaimportować Cart bezpośrednio w Modal.js — import z modułu klienckiego zachowa Cart jako Server Component",
+      "To niemożliwe — Client Component nigdy nie może mieć Server Component w swoim poddrzewie",
+      "Dodać 'use server' na początku Cart.js"
+    ],
+    "correct": 0,
+    "explanation": "Client Component może renderować Server Component, jeśli dostaje go jako JSX w propsach, np. children. Wtedy moduł kliencki w ogóle nie importuje Cart — robi to serwerowy Page, a Cart wykonuje się na serwerze, zanim Modal zacznie się renderować. Import w Modal.js zrobiłby z Cart część kodu klienckiego. 'use server' oznacza Server Functions, a nie Server Components.",
+    "source_url": "https://github.com/reactjs/react.dev/blob/main/src/content/reference/rsc/use-client.md",
+    "added_on": "2026-12-07"
   }
 ]

@@ -280,5 +280,37 @@
     "explanation": "DynamoDB domyślnie używa odczytów ostatecznie spójnych: odpowiedź może nie uwzględniać właśnie zakończonego zapisu. GetItem, Query i Scan mają parametr ConsistentRead; ustawiony na true daje odczyt silnie spójny. Sam zapis po odpowiedzi 200 jest trwały.",
     "source_url": "https://github.com/awsdocs/amazon-dynamodb-developer-guide/blob/main/doc_source/HowItWorks.ReadConsistency.md",
     "added_on": "2026-12-06"
+  },
+  {
+    "id": "aws-junior-019",
+    "topic": "dynamodb",
+    "kind": "single_choice",
+    "prompt": "Tabela Orders w DynamoDB ma klucz złożony: klucz partycji CustomerId i klucz sortowania OrderDate. Co musi być unikalne dla każdego elementu?",
+    "options": [
+      "Sama wartość CustomerId",
+      "Sama wartość OrderDate",
+      "Para CustomerId + OrderDate — wiele elementów może mieć ten sam CustomerId, jeśli różnią się OrderDate",
+      "Każdy atrybut elementu, także te spoza klucza"
+    ],
+    "correct": 2,
+    "explanation": "Przy kluczu złożonym (partition key + sort key) wiele elementów może mieć tę samą wartość klucza partycji, ale muszą się wtedy różnić kluczem sortowania. Elementy z tym samym kluczem partycji są przechowywane razem i posortowane po kluczu sortowania, dlatego łatwo pobrać wszystkie zamówienia jednego klienta.",
+    "source_url": "https://github.com/awsdocs/amazon-dynamodb-developer-guide/blob/master/doc_source/HowItWorks.CoreComponents.md",
+    "added_on": "2026-12-07"
+  },
+  {
+    "id": "aws-junior-020",
+    "topic": "dynamodb",
+    "kind": "single_choice",
+    "prompt": "Tabela ma klucz partycji CustomerId. Chcesz pobrać wszystkie zamówienia klienta c-42. Którą operację wybrać i dlaczego?",
+    "options": [
+      "Query z warunkiem CustomerId = \"c-42\" — czyta tylko elementy z tym kluczem partycji",
+      "Scan z filtrem CustomerId = \"c-42\" — filtr sprawia, że DynamoDB czyta tylko pasujące elementy",
+      "Query bez warunku na kluczu, a potem filtr po CustomerId",
+      "Obie operacje są równoważne, Scan jest tylko prostszy w użyciu"
+    ],
+    "correct": 0,
+    "explanation": "Query wymaga podania wartości klucza partycji jako warunku równości i zwraca elementy z tą wartością. Scan zawsze przechodzi całą tabelę (albo indeks) i dopiero potem odfiltrowuje wyniki, więc na dużej tabeli jest wolny i zużywa dużo przepustowości. Dokumentacja zaleca projektować tabele i indeksy tak, żeby dało się użyć Query zamiast Scan.",
+    "source_url": "https://github.com/awsdocs/amazon-dynamodb-developer-guide/blob/master/doc_source/bp-query-scan.md",
+    "added_on": "2026-12-07"
   }
 ]

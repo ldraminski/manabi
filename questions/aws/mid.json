@@ -312,5 +312,21 @@
     "explanation": "Dlatego domyślnie DynamoDB czyta ostatecznie spójnie, a ConsistentRead: true warto włączać tylko tam, gdzie odczyt zaraz po zapisie musi widzieć nowe dane.",
     "source_url": "https://github.com/awsdocs/amazon-dynamodb-developer-guide/blob/main/doc_source/HowItWorks.ReadConsistency.md",
     "added_on": "2026-12-06"
+  },
+  {
+    "id": "aws-mid-021",
+    "topic": "dynamodb",
+    "kind": "single_choice",
+    "prompt": "Tabela ma milion elementów. Raport robi Scan z FilterExpression po wszystkich stronach wyników, a filtr przepuszcza tylko 10 elementów. Za co zapłacisz w jednostkach odczytu?",
+    "options": [
+      "Tylko za 10 zwróconych elementów — filtr działa przed odczytem",
+      "Za dane przeczytane podczas skanowania całej tabeli, mimo że zwrócono tylko 10 elementów",
+      "Za nic — Scan z filtrem jest darmowy, płaci się tylko za Query",
+      "Za połowę tabeli, bo filtr przerywa skan po znalezieniu wyników"
+    ],
+    "correct": 1,
+    "explanation": "Scan zawsze czyta całą tabelę albo indeks, a filtr usuwa niepasujące elementy dopiero z przeczytanych wyników. Przepustowość zużywa więc samo czytanie, nie liczba zwróconych elementów. Jeśli takie zapytanie jest częste, lepiej zaprojektować klucz albo indeks pomocniczy, który pozwoli użyć Query.",
+    "source_url": "https://github.com/awsdocs/amazon-dynamodb-developer-guide/blob/master/doc_source/bp-query-scan.md",
+    "added_on": "2026-12-07"
   }
 ]

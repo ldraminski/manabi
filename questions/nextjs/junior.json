@@ -256,5 +256,37 @@
     "explanation": "W App Routerze prefetch={false} całkowicie wyłącza prefetch: nie dzieje się ani przy wejściu linku w viewport, ani przy najechaniu kursorem. Trasa i dane ładują się dopiero po kliknięciu. Prefetch w ogóle działa tylko w produkcji, więc w next dev nie zobaczysz go nawet przy domyślnych ustawieniach.",
     "source_url": "https://github.com/vercel/next.js/blob/v16.5.0/docs/01-app/03-api-reference/02-components/link.mdx",
     "added_on": "2026-12-04"
+  },
+  {
+    "id": "nextjs-junior-017",
+    "topic": "loading-and-errors",
+    "kind": "single_choice",
+    "prompt": "Next.js 16.5. W app/dashboard/error.tsx dodajesz przycisk „Spróbuj ponownie”. Błąd był chwilowy (np. timeout API). Którą funkcję z propsów wywołać?",
+    "options": [
+      "retry() — ponownie pobiera dane i renderuje zawartość granicy błędu",
+      "reset() — jedyna funkcja do ponawiania, retry nie istnieje",
+      "window.location.reload() — error.tsx nie dostaje żadnej funkcji do ponawiania",
+      "router.refresh() — to jedyny sposób, bo error.tsx to Server Component"
+    ],
+    "correct": 0,
+    "explanation": "Komponent error.tsx dostaje w propsach retry() (stabilne od Next.js 16.3). Ta funkcja ponownie pobiera dane i renderuje dzieci granicy błędu; jeśli się uda, UI błędu zostaje zastąpione wynikiem. reset() też istnieje, ale tylko czyści stan błędu bez ponownego pobierania — dokumentacja zaleca w większości przypadków retry().",
+    "source_url": "https://github.com/vercel/next.js/blob/canary/docs/01-app/03-api-reference/03-file-conventions/error.mdx",
+    "added_on": "2026-12-07"
+  },
+  {
+    "id": "nextjs-junior-018",
+    "topic": "loading-and-errors",
+    "kind": "single_choice",
+    "prompt": "Server Component rzuca new Error(\"Brak dostępu do bazy db-prod-3\"). W produkcji error.tsx wyświetla error.message. Co zobaczy użytkownik?",
+    "options": [
+      "Dokładnie „Brak dostępu do bazy db-prod-3”",
+      "Ogólny komunikat bez szczegółów; do powiązania z logami serwera służy error.digest",
+      "Pusty napis, a error.digest jest zawsze undefined",
+      "Nic — w produkcji error.tsx nie jest renderowany dla błędów z serwera"
+    ],
+    "correct": 1,
+    "explanation": "W produkcji błędy z Server Components trafiają do klienta z ogólnym komunikatem, żeby nie wyciekły wrażliwe szczegóły (jak nazwa bazy). error.digest to automatycznie generowany hash błędu, po którym znajdziesz pełny wpis w logach serwera. W trybie deweloperskim widać oryginalny message — dlatego ta różnica często zaskakuje dopiero po wdrożeniu.",
+    "source_url": "https://github.com/vercel/next.js/blob/canary/docs/01-app/03-api-reference/03-file-conventions/error.mdx",
+    "added_on": "2026-12-07"
   }
 ]
