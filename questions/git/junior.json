@@ -248,5 +248,70 @@
     "explanation": "git switch - to skrót od @{-1}, czyli gałęzi, na której byłeś przed ostatnim przełączeniem. Przydaje się do szybkiego skakania między dwiema gałęziami. HEAD~1 to commit-rodzic, a nie poprzednia gałąź — git switch odmówi przejścia na niego bez --detach.",
     "source_url": "https://github.com/git/git/blob/master/Documentation/git-switch.adoc",
     "added_on": "2026-12-03"
+  },
+  {
+    "id": "git-junior-017",
+    "topic": "daily-workflow",
+    "kind": "single_choice",
+    "prompt": "W jednym pliku masz poprawkę błędu i niezwiązaną zmianę. Chcesz dodać do commita tylko poprawkę. Które polecenie na to pozwala?",
+    "options": [
+      "git add -p plik.js",
+      "git add -A",
+      "git commit -a",
+      "git stash plik.js"
+    ],
+    "correct": 0,
+    "explanation": "git add -p (--patch) pokazuje zmiany w kawałkach (hunks) i pozwala wybrać, które z nich trafią do indeksu. git add -A i git commit -a dodają cały plik.",
+    "source_url": "https://github.com/git/git/blob/master/Documentation/git-add.adoc",
+    "added_on": "2026-12-08"
+  },
+  {
+    "id": "git-junior-018",
+    "topic": "daily-workflow",
+    "kind": "single_choice",
+    "prompt": "Robisz git merge feature na gałęzi main i dostajesz konflikt. Który fragment pochodzi z main?",
+    "code": "<<<<<<< HEAD\n    \"cherry\",\n=======\n    \"banana\",\n>>>>>>> feature",
+    "options": [
+      "\"cherry\" — część między <<<<<<< HEAD a ======= to bieżąca gałąź (ours)",
+      "\"banana\" — część pod ======= to zawsze gałąź docelowa",
+      "Oba — Git wstawia wersję z main dwa razy",
+      "Żaden — tu jest tylko wspólny przodek obu gałęzi"
+    ],
+    "correct": 0,
+    "explanation": "Przy merge pierwsza część konfliktu (od <<<<<<< do =======) to strona „ours”, czyli bieżący HEAD — tu main. Druga część (od ======= do >>>>>>>) to „theirs”, czyli scalana gałąź feature. Po edycji pliku trzeba go dodać przez git add i dokończyć scalanie.",
+    "source_url": "https://github.com/git/git/blob/master/Documentation/gitmergeconflicts.adoc",
+    "added_on": "2026-12-08"
+  },
+  {
+    "id": "git-junior-019",
+    "topic": "undoing",
+    "kind": "single_choice",
+    "prompt": "Zrobiłeś git checkout a1b2c3d, żeby obejrzeć stary commit, i dodałeś tam dwa commity. Jak je zachować, zanim wrócisz na main?",
+    "options": [
+      "git switch -c nowa-galaz — tworzy gałąź wskazującą na bieżący commit",
+      "Nic nie trzeba robić — commity same trafią na main",
+      "git push — commity bez gałęzi wypychają się automatycznie",
+      "git stash — przenosi commity na main"
+    ],
+    "correct": 0,
+    "explanation": "Po checkout konkretnego commita HEAD jest odłączony (detached HEAD) i nowe commity nie należą do żadnej gałęzi. Po przejściu na main nic na nie nie wskazuje i w końcu usunie je garbage collector. git switch -c (albo git checkout -b) tworzy gałąź i kończy stan detached HEAD.",
+    "source_url": "https://github.com/git/git/blob/master/Documentation/git-checkout.adoc",
+    "added_on": "2026-12-08"
+  },
+  {
+    "id": "git-junior-020",
+    "topic": "daily-workflow",
+    "kind": "single_choice",
+    "prompt": "Plik .gitignore w katalogu głównym zawiera wzorzec build/. Co zostanie zignorowane?",
+    "options": [
+      "Każdy katalog o nazwie build, także zagnieżdżony, np. app/build — ale nie plik o nazwie build",
+      "Tylko katalog build w katalogu głównym repozytorium",
+      "Zarówno pliki, jak i katalogi o nazwie build, na każdym poziomie",
+      "Tylko pliki z rozszerzeniem .build"
+    ],
+    "correct": 0,
+    "explanation": "Ukośnik na końcu wzorca oznacza, że pasuje on tylko do katalogów. Ukośnik na początku lub w środku przywiązałby wzorzec do katalogu pliku .gitignore; tutaj go nie ma, więc build/ pasuje na każdym poziomie. Żeby ignorować tylko katalog build w katalogu głównym, trzeba napisać /build/.",
+    "source_url": "https://github.com/git/git/blob/master/Documentation/gitignore.adoc",
+    "added_on": "2026-12-08"
   }
 ]

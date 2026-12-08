@@ -266,5 +266,55 @@
     "explanation": "download działa tylko dla adresów z tego samego originu, blob: z tego samego originu i data:. Dla innych adresów atrybut jest ignorowany i przeglądarka po prostu przechodzi pod link — chyba że serwer docelowy sam wymusi pobieranie nagłówkiem Content-Disposition.",
     "source_url": "https://github.com/mdn/content/blob/main/files/en-us/web/html/reference/elements/a/index.md",
     "added_on": "2026-12-03"
+  },
+  {
+    "id": "html-junior-018",
+    "topic": "semantics-and-forms",
+    "kind": "single_choice",
+    "prompt": "W tekście regulaminu chcesz wyróżnić ostrzeżenie, które jest naprawdę ważne. Którego elementu użyć?",
+    "options": [
+      "<strong> — oznacza treść o dużej wadze, powadze lub pilności",
+      "<b> — bo pogrubienie zawsze oznacza ważność",
+      "<em> — oznacza ważność, a <strong> tylko pogrubia",
+      "<span style=\"font-weight: bold\"> — bo semantyka nie ma tu znaczenia"
+    ],
+    "correct": 0,
+    "explanation": "<strong> oznacza treść szczególnie ważną, poważną lub pilną. <b> zwraca uwagę na tekst bez nadawania mu większej wagi, a <em> oznacza akcent zmieniający sens zdania. To, że <strong> i <b> domyślnie są pogrubione, jest przypadkiem — o wyborze decyduje znaczenie, a do samego pogrubienia służy CSS font-weight.",
+    "source_url": "https://github.com/mdn/content/blob/main/files/en-us/web/html/reference/elements/strong/index.md",
+    "added_on": "2026-12-08"
+  },
+  {
+    "id": "html-junior-019",
+    "topic": "semantics-and-forms",
+    "kind": "single_choice",
+    "prompt": "Formularz ma atrybut novalidate, a pole e-mail — required. Użytkownik zostawia pole puste i klika „Wyślij”. Co się stanie?",
+    "code": "<form novalidate>\n  <input type=\"email\" name=\"email\" required>\n  <button>Wyślij</button>\n</form>",
+    "options": [
+      "Formularz zostanie wysłany — novalidate wyłącza walidację przy wysyłce",
+      "Przeglądarka pokaże komunikat o wymaganym polu",
+      "Formularz się nie wyśle, ale bez komunikatu",
+      "Atrybut required usunie atrybut novalidate"
+    ],
+    "correct": 0,
+    "explanation": "novalidate na <form> oznacza, że formularz nie jest walidowany przy wysyłce, więc required i type=\"email\" nie zablokują wysłania. Odwrotny przypadek: bez novalidate można pominąć walidację dla jednego przycisku atrybutem formnovalidate.",
+    "source_url": "https://github.com/mdn/content/blob/main/files/en-us/web/html/reference/elements/form/index.md",
+    "added_on": "2026-12-08"
+  },
+  {
+    "id": "html-junior-020",
+    "topic": "semantics-and-forms",
+    "kind": "single_choice",
+    "prompt": "Czy treść tego elementu będzie widoczna po załadowaniu strony?",
+    "code": "<details open=\"false\">\n  <summary>Szczegóły zamówienia</summary>\n  <p>3 produkty, dostawa kurierem.</p>\n</details>",
+    "options": [
+      "Tak — open to atrybut logiczny, liczy się sama jego obecność, a nie wartość",
+      "Nie — open=\"false\" zwija element",
+      "Nie — <details> zawsze startuje zwinięty, open działa tylko z JavaScriptu",
+      "Tak, ale bez elementu <summary>"
+    ],
+    "correct": 0,
+    "explanation": "open jest atrybutem logicznym (Boolean): treść jest widoczna, gdy atrybut istnieje, niezależnie od wartości. Żeby <details> startował zwinięty, trzeba usunąć atrybut open całkowicie.",
+    "source_url": "https://github.com/mdn/content/blob/main/files/en-us/web/html/reference/elements/details/index.md",
+    "added_on": "2026-12-08"
   }
 ]

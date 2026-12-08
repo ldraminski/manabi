@@ -259,5 +259,54 @@
     "explanation": "W Strict Mode React wywołuje inicjalizatory i funkcje aktualizujące dwa razy, żeby pomóc znaleźć przypadkowe efekty uboczne. Wynik jednego z wywołań jest odrzucany. Dzieje się tak tylko w developmencie i nie wpływa na produkcję, o ile inicjalizator jest czysty.",
     "source_url": "https://github.com/reactjs/react.dev/blob/main/src/content/reference/react/useState.md",
     "added_on": "2026-11-30"
+  },
+  {
+    "id": "react-junior-018",
+    "topic": "rendering",
+    "kind": "single_choice",
+    "prompt": "Alert pojawia się od razu po wyrenderowaniu komponentu, a nie po kliknięciu. Dlaczego?",
+    "code": "function handleClick() {\n  alert('Kliknięto!');\n}\n\n<button onClick={handleClick()}>Kliknij</button>",
+    "options": [
+      "handleClick() wywołuje funkcję podczas renderu; trzeba przekazać samą funkcję: onClick={handleClick}",
+      "onClick działa tylko z funkcjami strzałkowymi zapisanymi inline",
+      "alert() nie działa w komponentach React",
+      "Trzeba napisać onclick małymi literami"
+    ],
+    "correct": 0,
+    "explanation": "Kod w klamrach JSX wykonuje się od razu podczas renderu. onClick={handleClick} przekazuje funkcję, którą React wywoła przy kliknięciu; onClick={handleClick()} wywołuje ją natychmiast i przekazuje jej wynik. Ten sam błąd to onClick={alert('...')} zamiast onClick={() => alert('...')}.",
+    "source_url": "https://github.com/reactjs/react.dev/blob/main/src/content/learn/responding-to-events.md",
+    "added_on": "2026-12-08"
+  },
+  {
+    "id": "react-junior-019",
+    "topic": "rendering",
+    "kind": "single_choice",
+    "prompt": "Jak w JSX zapisać odpowiednik HTML <ul style=\"background-color: black\">?",
+    "options": [
+      "<ul style={{ backgroundColor: 'black' }}>",
+      "<ul style=\"background-color: black\">",
+      "<ul style={{ 'background-color': 'black' }}>",
+      "<ul style={['backgroundColor', 'black']}>"
+    ],
+    "correct": 0,
+    "explanation": "W JSX atrybut style przyjmuje obiekt JavaScript (stąd podwójne klamry: zewnętrzne dla wyrażenia, wewnętrzne dla obiektu), a nazwy właściwości pisze się w camelCase: backgroundColor zamiast background-color.",
+    "source_url": "https://github.com/reactjs/react.dev/blob/main/src/content/learn/javascript-in-jsx-with-curly-braces.md",
+    "added_on": "2026-12-08"
+  },
+  {
+    "id": "react-junior-020",
+    "topic": "rendering",
+    "kind": "single_choice",
+    "prompt": "Komponent zadeklarowano jako function profile() i użyto jako <profile />. Zdjęcie się nie pokazuje. Co jest nie tak?",
+    "options": [
+      "Nazwa komponentu musi zaczynać się wielką literą — <profile /> React traktuje jak znacznik HTML",
+      "Komponenty trzeba deklarować jako klasy",
+      "Komponent bez props trzeba zapisać jako <profile></profile>",
+      "Funkcja komponentu musi mieć słowo kluczowe async"
+    ],
+    "correct": 0,
+    "explanation": "React odróżnia komponenty od znaczników HTML po pierwszej literze: <section> to element HTML, <Profile /> to komponent. Trzeba zmienić nazwę na Profile i używać <Profile />.",
+    "source_url": "https://github.com/reactjs/react.dev/blob/main/src/content/learn/your-first-component.md",
+    "added_on": "2026-12-08"
   }
 ]

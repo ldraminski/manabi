@@ -256,5 +256,72 @@
     "explanation": "Od Vue 3.4 działa skrót tej samej nazwy: gdy atrybut nazywa się tak samo jak zmienna, można pominąć wartość. <img :id> to to samo co <img :id=\"id\">, podobnie jak skrót { id } w obiekcie JavaScript. W starszych wersjach Vue ten zapis nie działa.",
     "source_url": "https://github.com/vuejs/docs/blob/main/src/guide/essentials/template-syntax.md",
     "added_on": "2026-11-30"
+  },
+  {
+    "id": "vue-junior-017",
+    "topic": "reactivity-and-templates",
+    "kind": "single_choice",
+    "prompt": "Po kliknięciu przycisku count w szablonie się nie zmienia. Dlaczego?",
+    "code": "const state = reactive({ count: 0 })\nlet { count } = state\n\nfunction increment() {\n  count++\n}",
+    "options": [
+      "Destrukturyzacja skopiowała liczbę do zwykłej zmiennej, która nie jest połączona z state.count",
+      "reactive() nie obsługuje liczb, trzeba użyć reactive({ count: '0' })",
+      "Zmiana jest widoczna dopiero po wywołaniu nextTick()",
+      "Zmienne zadeklarowane przez let nie mogą być zmieniane w funkcjach"
+    ],
+    "correct": 0,
+    "explanation": "Reaktywność reactive() działa przez dostęp do właściwości obiektu. Po destrukturyzacji count jest zwykłą liczbą — count++ zmienia tylko lokalną zmienną, a state.count zostaje 0. Trzeba pisać state.count++ albo trzymać stan w ref(). To jedno z ograniczeń, przez które dokumentacja zaleca ref() jako główne API.",
+    "source_url": "https://github.com/vuejs/docs/blob/main/src/guide/essentials/reactivity-fundamentals.md",
+    "added_on": "2026-12-08"
+  },
+  {
+    "id": "vue-junior-018",
+    "topic": "reactivity-and-templates",
+    "kind": "single_choice",
+    "prompt": "Czym różni się v-model.lazy od zwykłego v-model na polu tekstowym?",
+    "code": "<input v-model.lazy=\"msg\" />",
+    "options": [
+      "Wartość jest synchronizowana po zdarzeniu change (np. po opuszczeniu pola), a nie po każdym znaku",
+      "Pole renderuje się dopiero, gdy pojawi się na ekranie",
+      "Wartość jest zamieniana na liczbę",
+      "Z wartości są usuwane spacje z początku i końca"
+    ],
+    "correct": 0,
+    "explanation": "Domyślnie v-model aktualizuje dane po każdym zdarzeniu input. Modyfikator .lazy przełącza synchronizację na zdarzenie change. Zamianę na liczbę robi .number, a obcinanie spacji — .trim.",
+    "source_url": "https://github.com/vuejs/docs/blob/main/src/guide/essentials/forms.md",
+    "added_on": "2026-12-08"
+  },
+  {
+    "id": "vue-junior-019",
+    "topic": "reactivity-and-templates",
+    "kind": "single_choice",
+    "prompt": "isActive ma wartość true, a hasError — false. Jaki atrybut class będzie miał ten element w DOM?",
+    "code": "<div\n  class=\"static\"\n  :class=\"{ active: isActive, 'text-danger': hasError }\"\n></div>",
+    "options": [
+      "class=\"static active\"",
+      "class=\"active\" — :class zastępuje zwykły atrybut class",
+      "class=\"static\"",
+      "class=\"static active text-danger\""
+    ],
+    "correct": 0,
+    "explanation": ":class może współistnieć ze zwykłym atrybutem class i Vue łączy oba. W składni obiektowej klasa trafia do elementu, gdy jej wartość jest truthy, więc active jest dodane, a text-danger nie.",
+    "source_url": "https://github.com/vuejs/docs/blob/main/src/guide/essentials/class-and-style.md",
+    "added_on": "2026-12-08"
+  },
+  {
+    "id": "vue-junior-020",
+    "topic": "reactivity-and-templates",
+    "kind": "single_choice",
+    "prompt": "Komentarze użytkowników zawierają HTML i chcesz je wyświetlić przez <div v-html=\"comment.body\"></div>. Na co uważać?",
+    "options": [
+      "Na nic — Vue automatycznie usuwa niebezpieczne znaczniki z v-html",
+      "v-html wstawia surowy HTML, więc treść od użytkowników grozi atakiem XSS",
+      "v-html nie działa z danymi reaktywnymi",
+      "v-html wyświetla znaczniki jako zwykły tekst, tak jak {{ }}"
+    ],
+    "correct": 1,
+    "explanation": "Podwójne klamry wstawiają tekst, a v-html — prawdziwy HTML. Dokumentacja Vue ostrzega, że renderowanie dowolnego HTML łatwo prowadzi do XSS: v-html używaj tylko z zaufaną treścią, nigdy z treścią od użytkowników.",
+    "source_url": "https://github.com/vuejs/docs/blob/main/src/guide/essentials/template-syntax.md",
+    "added_on": "2026-12-08"
   }
 ]

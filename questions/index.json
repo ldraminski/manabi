@@ -2264,6 +2264,38 @@
     "added_on": "2026-12-03"
   },
   {
+    "id": "git-junior-017",
+    "technology": "git",
+    "level": "junior",
+    "topic": "daily-workflow",
+    "kind": "single_choice",
+    "added_on": "2026-12-08"
+  },
+  {
+    "id": "git-junior-018",
+    "technology": "git",
+    "level": "junior",
+    "topic": "daily-workflow",
+    "kind": "single_choice",
+    "added_on": "2026-12-08"
+  },
+  {
+    "id": "git-junior-019",
+    "technology": "git",
+    "level": "junior",
+    "topic": "undoing",
+    "kind": "single_choice",
+    "added_on": "2026-12-08"
+  },
+  {
+    "id": "git-junior-020",
+    "technology": "git",
+    "level": "junior",
+    "topic": "daily-workflow",
+    "kind": "single_choice",
+    "added_on": "2026-12-08"
+  },
+  {
     "id": "git-mid-001",
     "technology": "git",
     "level": "mid",
@@ -2830,6 +2862,30 @@
     "topic": "semantics-and-forms",
     "kind": "single_choice",
     "added_on": "2026-12-03"
+  },
+  {
+    "id": "html-junior-018",
+    "technology": "html",
+    "level": "junior",
+    "topic": "semantics-and-forms",
+    "kind": "single_choice",
+    "added_on": "2026-12-08"
+  },
+  {
+    "id": "html-junior-019",
+    "technology": "html",
+    "level": "junior",
+    "topic": "semantics-and-forms",
+    "kind": "single_choice",
+    "added_on": "2026-12-08"
+  },
+  {
+    "id": "html-junior-020",
+    "technology": "html",
+    "level": "junior",
+    "topic": "semantics-and-forms",
+    "kind": "single_choice",
+    "added_on": "2026-12-08"
   },
   {
     "id": "html-mid-001",
@@ -5752,6 +5808,30 @@
     "added_on": "2026-11-30"
   },
   {
+    "id": "react-junior-018",
+    "technology": "react",
+    "level": "junior",
+    "topic": "rendering",
+    "kind": "single_choice",
+    "added_on": "2026-12-08"
+  },
+  {
+    "id": "react-junior-019",
+    "technology": "react",
+    "level": "junior",
+    "topic": "rendering",
+    "kind": "single_choice",
+    "added_on": "2026-12-08"
+  },
+  {
+    "id": "react-junior-020",
+    "technology": "react",
+    "level": "junior",
+    "topic": "rendering",
+    "kind": "single_choice",
+    "added_on": "2026-12-08"
+  },
+  {
     "id": "react-mid-001",
     "technology": "react",
     "level": "mid",
@@ -7264,6 +7344,30 @@
     "added_on": "2026-11-04"
   },
   {
+    "id": "typescript-junior-018",
+    "technology": "typescript",
+    "level": "junior",
+    "topic": "types",
+    "kind": "single_choice",
+    "added_on": "2026-12-08"
+  },
+  {
+    "id": "typescript-junior-019",
+    "technology": "typescript",
+    "level": "junior",
+    "topic": "types",
+    "kind": "single_choice",
+    "added_on": "2026-12-08"
+  },
+  {
+    "id": "typescript-junior-020",
+    "technology": "typescript",
+    "level": "junior",
+    "topic": "types",
+    "kind": "single_choice",
+    "added_on": "2026-12-08"
+  },
+  {
     "id": "typescript-mid-001",
     "technology": "typescript",
     "level": "mid",
@@ -7726,6 +7830,38 @@
     "topic": "reactivity-and-templates",
     "kind": "single_choice",
     "added_on": "2026-11-30"
+  },
+  {
+    "id": "vue-junior-017",
+    "technology": "vue",
+    "level": "junior",
+    "topic": "reactivity-and-templates",
+    "kind": "single_choice",
+    "added_on": "2026-12-08"
+  },
+  {
+    "id": "vue-junior-018",
+    "technology": "vue",
+    "level": "junior",
+    "topic": "reactivity-and-templates",
+    "kind": "single_choice",
+    "added_on": "2026-12-08"
+  },
+  {
+    "id": "vue-junior-019",
+    "technology": "vue",
+    "level": "junior",
+    "topic": "reactivity-and-templates",
+    "kind": "single_choice",
+    "added_on": "2026-12-08"
+  },
+  {
+    "id": "vue-junior-020",
+    "technology": "vue",
+    "level": "junior",
+    "topic": "reactivity-and-templates",
+    "kind": "single_choice",
+    "added_on": "2026-12-08"
   },
   {
     "id": "vue-mid-001",

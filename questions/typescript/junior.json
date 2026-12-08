@@ -266,5 +266,56 @@
     "explanation": "Wcześniej iterowanie kolekcji DOM (NodeList, HTMLCollection) wymagało dodania \"dom.iterable\". W TypeScript 6.0 zawartość dom.iterable i dom.asynciterable trafiła do lib.dom.d.ts, a te dwie nazwy w lib to teraz puste pliki. --downlevelIteration jest w 6.0 przestarzałe.",
     "source_url": "https://github.com/microsoft/TypeScript-Website/blob/v2/packages/documentation/copy/en/release-notes/TypeScript%206.0.md",
     "added_on": "2026-11-04"
+  },
+  {
+    "id": "typescript-junior-018",
+    "topic": "types",
+    "kind": "single_choice",
+    "prompt": "Jaki typ TypeScript przypisze zmiennym a i b?",
+    "code": "let a = 'Hello';\nconst b = 'Hello';",
+    "options": [
+      "a: string, b: 'Hello'",
+      "a: string, b: string",
+      "a: 'Hello', b: 'Hello'",
+      "a: any, b: string"
+    ],
+    "correct": 0,
+    "explanation": "Zmiennej let można później przypisać dowolny inny napis, więc dostaje ogólny typ string. Stała const nigdy się nie zmieni, więc dostaje typ literalny 'Hello'.",
+    "source_url": "https://github.com/microsoft/TypeScript-Website/blob/v2/packages/documentation/copy/en/handbook-v2/Everyday%20Types.md",
+    "added_on": "2026-12-08"
+  },
+  {
+    "id": "typescript-junior-019",
+    "topic": "types",
+    "kind": "single_choice",
+    "prompt": "Co zgłosi kompilator dla tego kodu?",
+    "code": "function show(pair: [string, number]) {\n  const c = pair[2];\n}",
+    "options": [
+      "Błąd — krotka [string, number] ma tylko indeksy 0 i 1",
+      "Nic — c ma typ string | number",
+      "Nic — c ma typ undefined",
+      "Błąd dopiero w czasie działania programu"
+    ],
+    "correct": 0,
+    "explanation": "Krotka (tuple) zna dokładną liczbę elementów i ich typy na kolejnych pozycjach. Odwołanie do indeksu poza jej długością to błąd kompilacji. W działającym programie to zwykła tablica — krotki istnieją tylko w systemie typów.",
+    "source_url": "https://github.com/microsoft/TypeScript-Website/blob/v2/packages/documentation/copy/en/handbook-v2/Object%20Types.md",
+    "added_on": "2026-12-08"
+  },
+  {
+    "id": "typescript-junior-020",
+    "topic": "types",
+    "kind": "single_choice",
+    "prompt": "Co się stanie z tym kodem?",
+    "code": "interface Config {\n  readonly apiUrl: string;\n}\n\nfunction setup(config: Config) {\n  config.apiUrl = 'https://example.com';\n}",
+    "options": [
+      "Błąd kompilacji — właściwości readonly nie można przypisać nowej wartości",
+      "Kod się skompiluje, ale w runtime rzuci TypeError",
+      "Kod się skompiluje, bo readonly dotyczy tylko klas",
+      "TypeScript zamrozi obiekt przez Object.freeze"
+    ],
+    "correct": 0,
+    "explanation": "readonly działa tylko przy sprawdzaniu typów: przypisanie do takiej właściwości to błąd kompilacji. W czasie działania nic się nie zmienia — TypeScript nie zamraża obiektu.",
+    "source_url": "https://github.com/microsoft/TypeScript-Website/blob/v2/packages/documentation/copy/en/handbook-v2/Object%20Types.md",
+    "added_on": "2026-12-08"
   }
 ]
