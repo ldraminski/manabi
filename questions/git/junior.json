@@ -313,5 +313,21 @@
     "explanation": "Ukośnik na końcu wzorca oznacza, że pasuje on tylko do katalogów. Ukośnik na początku lub w środku przywiązałby wzorzec do katalogu pliku .gitignore; tutaj go nie ma, więc build/ pasuje na każdym poziomie. Żeby ignorować tylko katalog build w katalogu głównym, trzeba napisać /build/.",
     "source_url": "https://github.com/git/git/blob/master/Documentation/gitignore.adoc",
     "added_on": "2026-12-08"
+  },
+  {
+    "id": "git-junior-021",
+    "topic": "daily-workflow",
+    "kind": "single_choice",
+    "prompt": "Utworzyłeś tag poleceniem git tag -a v1.0 -m \"Wydanie 1.0\" i zrobiłeś git push. Tagu nie ma w zdalnym repozytorium. Dlaczego?",
+    "options": [
+      "git push domyślnie nie wysyła tagów — trzeba je wypchnąć osobno, np. git push origin v1.0",
+      "Tagi z opisem (-a) zostają tylko lokalnie i nie da się ich wypchnąć",
+      "git push wysyła tagi dopiero przy następnym commicie",
+      "Zdalne repozytorium odrzuca tagi bez podpisu GPG"
+    ],
+    "correct": 0,
+    "explanation": "Według Pro Git git push domyślnie nie przesyła tagów na serwer. Tag wypychasz jawnie: git push origin v1.0, a wszystkie naraz przez git push origin --tags.",
+    "source_url": "https://github.com/progit/progit2/blob/main/book/02-git-basics/sections/tagging.asc",
+    "added_on": "2026-12-09"
   }
 ]

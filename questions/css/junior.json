@@ -283,5 +283,21 @@
     "explanation": "Cecha mediów prefers-color-scheme wykrywa, czy użytkownik wybrał w systemie lub przeglądarce jasny albo ciemny motyw. Typowy wzorzec: jasne kolory jako domyślne i nadpisanie ich w @media (prefers-color-scheme: dark). Wartość light oznacza też brak wyrażonej preferencji.",
     "source_url": "https://github.com/mdn/content/blob/main/files/en-us/web/css/reference/at-rules/@media/prefers-color-scheme/index.md",
     "added_on": "2026-12-07"
+  },
+  {
+    "id": "css-junior-019",
+    "topic": "box-and-layout",
+    "kind": "single_choice",
+    "prompt": "Element ma z-index: 10, ale position: static i jego rodzic nie jest kontenerem flex ani grid. Co zrobi z-index?",
+    "options": [
+      "Nic — z-index działa na elementy pozycjonowane oraz elementy flex i grid",
+      "Przeniesie element nad wszystkie elementy z mniejszym z-index",
+      "Automatycznie zmieni position na relative",
+      "Przeniesie element nad rodzica, ale nie nad rodzeństwo"
+    ],
+    "correct": 0,
+    "explanation": "z-index ustala kolejność nakładania elementów pozycjonowanych (position inne niż static) oraz elementów flex i grid. Zwykły element blokowy z position: static go ignoruje — dodaj np. position: relative.",
+    "source_url": "https://github.com/mdn/content/blob/main/files/en-us/web/css/reference/properties/z-index/index.md",
+    "added_on": "2026-12-09"
   }
 ]

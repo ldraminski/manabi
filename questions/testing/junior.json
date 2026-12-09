@@ -288,5 +288,39 @@
     "explanation": "test.slow() oznacza test jako wolny i daje mu trzy razy dłuższy domyślny timeout. Nie da się go użyć w beforeAll ani afterAll — tam służy test.setTimeout(). Spowalnianie akcji to opcja slowMo przy uruchamianiu przeglądarki.",
     "source_url": "https://github.com/microsoft/playwright/blob/main/docs/src/test-api/class-test.md",
     "added_on": "2026-12-06"
+  },
+  {
+    "id": "testing-junior-019",
+    "topic": "unit-tests",
+    "kind": "single_choice",
+    "prompt": "parseAge(\"\") rzuca błąd. Który test w Vitest przejdzie?",
+    "code": "// A\nexpect(parseAge('')).toThrow();\n\n// B\nexpect(() => parseAge('')).toThrow();",
+    "options": [
+      "Tylko A",
+      "Tylko B",
+      "Oba",
+      "Żaden — toThrow działa tylko z funkcjami async"
+    ],
+    "correct": 1,
+    "explanation": "toThrow sprawdza, czy funkcja rzuca błąd przy wywołaniu, więc kod trzeba owinąć w funkcję. W wariancie A parseAge wykonuje się jeszcze przed expect, błąd nie zostaje złapany i test kończy się niepowodzeniem.",
+    "source_url": "https://github.com/vitest-dev/vitest/blob/main/docs/api/expect.md",
+    "added_on": "2026-12-09"
+  },
+  {
+    "id": "testing-junior-020",
+    "topic": "unit-tests",
+    "kind": "single_choice",
+    "prompt": "getUsers() zwraca nową tablicę obiektów. Która asercja w Jest przejdzie?",
+    "code": "// getUsers() zwraca [{ id: 1, name: 'Ala' }]\nexpect(getUsers()).toContain({ id: 1, name: 'Ala' });      // A\nexpect(getUsers()).toContainEqual({ id: 1, name: 'Ala' }); // B",
+    "options": [
+      "Tylko A",
+      "Tylko B",
+      "Obie",
+      "Żadna — do tablic obiektów trzeba użyć toEqual"
+    ],
+    "correct": 1,
+    "explanation": "toContain porównuje elementy tablicy przez ===, więc nowy obiekt o tych samych polach nie jest „tym samym” elementem. toContainEqual porównuje rekurencyjnie wszystkie pola, a nie tożsamość obiektu.",
+    "source_url": "https://github.com/jestjs/jest/blob/main/docs/ExpectAPI.md",
+    "added_on": "2026-12-09"
   }
 ]

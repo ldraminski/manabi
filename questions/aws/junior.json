@@ -312,5 +312,21 @@
     "explanation": "Query wymaga podania wartości klucza partycji jako warunku równości i zwraca elementy z tą wartością. Scan zawsze przechodzi całą tabelę (albo indeks) i dopiero potem odfiltrowuje wyniki, więc na dużej tabeli jest wolny i zużywa dużo przepustowości. Dokumentacja zaleca projektować tabele i indeksy tak, żeby dało się użyć Query zamiast Scan.",
     "source_url": "https://github.com/awsdocs/amazon-dynamodb-developer-guide/blob/master/doc_source/bp-query-scan.md",
     "added_on": "2026-12-07"
+  },
+  {
+    "id": "aws-junior-021",
+    "topic": "s3",
+    "kind": "single_choice",
+    "prompt": "Chcesz wgrać do S3 plik o rozmiarze 20 GB. Jak to zrobić?",
+    "options": [
+      "Jednym żądaniem PUT — limit pojedynczego PUT to 5 TB",
+      "Przez multipart upload — pojedynczy PUT przyjmuje obiekt do 5 GB",
+      "Nie da się — maksymalny rozmiar obiektu w S3 to 5 GB",
+      "Trzeba najpierw włączyć wersjonowanie bucketu"
+    ],
+    "correct": 1,
+    "explanation": "Jednym PUT wgrasz obiekt do 5 GB. Większe obiekty, do 5 TB, wgrywa się przez multipart upload: plik dzieli się na części, które można wysyłać niezależnie i równolegle.",
+    "source_url": "https://github.com/awsdocs/amazon-s3-userguide/blob/main/doc_source/upload-objects.md",
+    "added_on": "2026-12-09"
   }
 ]

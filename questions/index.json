@@ -1256,6 +1256,14 @@
     "added_on": "2026-12-07"
   },
   {
+    "id": "aws-junior-021",
+    "technology": "aws",
+    "level": "junior",
+    "topic": "s3",
+    "kind": "single_choice",
+    "added_on": "2026-12-09"
+  },
+  {
     "id": "aws-mid-001",
     "technology": "aws",
     "level": "mid",
@@ -1694,6 +1702,14 @@
     "topic": "responsive",
     "kind": "single_choice",
     "added_on": "2026-12-07"
+  },
+  {
+    "id": "css-junior-019",
+    "technology": "css",
+    "level": "junior",
+    "topic": "box-and-layout",
+    "kind": "single_choice",
+    "added_on": "2026-12-09"
   },
   {
     "id": "css-mid-001",
@@ -2296,6 +2312,14 @@
     "added_on": "2026-12-08"
   },
   {
+    "id": "git-junior-021",
+    "technology": "git",
+    "level": "junior",
+    "topic": "daily-workflow",
+    "kind": "single_choice",
+    "added_on": "2026-12-09"
+  },
+  {
     "id": "git-mid-001",
     "technology": "git",
     "level": "mid",
@@ -2888,6 +2912,14 @@
     "added_on": "2026-12-08"
   },
   {
+    "id": "html-junior-021",
+    "technology": "html",
+    "level": "junior",
+    "topic": "semantics-and-forms",
+    "kind": "single_choice",
+    "added_on": "2026-12-09"
+  },
+  {
     "id": "html-mid-001",
     "technology": "html",
     "level": "mid",
@@ -3406,6 +3438,22 @@
     "topic": "browser",
     "kind": "single_choice",
     "added_on": "2026-12-02"
+  },
+  {
+    "id": "javascript-junior-026",
+    "technology": "javascript",
+    "level": "junior",
+    "topic": "arrays",
+    "kind": "single_choice",
+    "added_on": "2026-12-09"
+  },
+  {
+    "id": "javascript-junior-027",
+    "technology": "javascript",
+    "level": "junior",
+    "topic": "scope-and-functions",
+    "kind": "single_choice",
+    "added_on": "2026-12-09"
   },
   {
     "id": "javascript-mid-001",
@@ -4046,6 +4094,14 @@
     "topic": "loading-and-errors",
     "kind": "single_choice",
     "added_on": "2026-12-07"
+  },
+  {
+    "id": "nextjs-junior-019",
+    "technology": "nextjs",
+    "level": "junior",
+    "topic": "app-router",
+    "kind": "single_choice",
+    "added_on": "2026-12-09"
   },
   {
     "id": "nextjs-mid-001",
@@ -6424,6 +6480,14 @@
     "added_on": "2026-12-07"
   },
   {
+    "id": "rest-api-junior-021",
+    "technology": "rest-api",
+    "level": "junior",
+    "topic": "http-basics",
+    "kind": "single_choice",
+    "added_on": "2026-12-09"
+  },
+  {
     "id": "rest-api-mid-001",
     "technology": "rest-api",
     "level": "mid",
@@ -6854,6 +6918,22 @@
     "topic": "e2e-tests",
     "kind": "single_choice",
     "added_on": "2026-12-06"
+  },
+  {
+    "id": "testing-junior-019",
+    "technology": "testing",
+    "level": "junior",
+    "topic": "unit-tests",
+    "kind": "single_choice",
+    "added_on": "2026-12-09"
+  },
+  {
+    "id": "testing-junior-020",
+    "technology": "testing",
+    "level": "junior",
+    "topic": "unit-tests",
+    "kind": "single_choice",
+    "added_on": "2026-12-09"
   },
   {
     "id": "testing-mid-001",
@@ -7366,6 +7446,14 @@
     "topic": "types",
     "kind": "single_choice",
     "added_on": "2026-12-08"
+  },
+  {
+    "id": "typescript-junior-021",
+    "technology": "typescript",
+    "level": "junior",
+    "topic": "types",
+    "kind": "single_choice",
+    "added_on": "2026-12-09"
   },
   {
     "id": "typescript-mid-001",

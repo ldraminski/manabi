@@ -317,5 +317,22 @@
     "explanation": "readonly działa tylko przy sprawdzaniu typów: przypisanie do takiej właściwości to błąd kompilacji. W czasie działania nic się nie zmienia — TypeScript nie zamraża obiektu.",
     "source_url": "https://github.com/microsoft/TypeScript-Website/blob/v2/packages/documentation/copy/en/handbook-v2/Object%20Types.md",
     "added_on": "2026-12-08"
+  },
+  {
+    "id": "typescript-junior-021",
+    "topic": "types",
+    "kind": "single_choice",
+    "prompt": "Jaką wartość ma Status.Done?",
+    "code": "enum Status {\n  Todo,\n  InProgress,\n  Done,\n}",
+    "options": [
+      "\"Done\"",
+      "2",
+      "3",
+      "undefined — członkowie enuma bez inicjalizatora nie mają wartości"
+    ],
+    "correct": 1,
+    "explanation": "Członkowie liczbowego enuma bez inicjalizatorów dostają kolejne liczby od 0: Todo = 0, InProgress = 1, Done = 2. Napisy dostajesz tylko w enumie tekstowym, gdzie każdą wartość podajesz sam.",
+    "source_url": "https://github.com/microsoft/TypeScript-Website/blob/v2/packages/documentation/copy/en/reference/Enums.md",
+    "added_on": "2026-12-09"
   }
 ]

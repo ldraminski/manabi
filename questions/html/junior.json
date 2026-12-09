@@ -316,5 +316,22 @@
     "explanation": "open jest atrybutem logicznym (Boolean): treść jest widoczna, gdy atrybut istnieje, niezależnie od wartości. Żeby <details> startował zwinięty, trzeba usunąć atrybut open całkowicie.",
     "source_url": "https://github.com/mdn/content/blob/main/files/en-us/web/html/reference/elements/details/index.md",
     "added_on": "2026-12-08"
+  },
+  {
+    "id": "html-junior-021",
+    "topic": "semantics-and-forms",
+    "kind": "single_choice",
+    "prompt": "Na stronie nie ma elementu z id=\"top\". Co zrobi kliknięcie w ten link?",
+    "code": "<a href=\"#top\">Do góry</a>",
+    "options": [
+      "Nic — fragment musi wskazywać istniejący id",
+      "Przewinie stronę na sam początek",
+      "Przeładuje stronę",
+      "Przejdzie do pierwszego nagłówka <h1>"
+    ],
+    "correct": 1,
+    "explanation": "Specyfikacja HTML traktuje fragment #top (oraz pusty #) specjalnie: gdy nie ma elementu o takim id, przeglądarka przewija na początek dokumentu. Inne fragmenty przewijają do elementu o pasującym id.",
+    "source_url": "https://github.com/mdn/content/blob/main/files/en-us/web/html/reference/elements/a/index.md",
+    "added_on": "2026-12-09"
   }
 ]

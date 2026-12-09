@@ -310,5 +310,21 @@
     "explanation": "Tryb no-cors nie omija CORS — tylko pozwala wysłać żądanie bez niego, a odpowiedź jest nieprzezroczysta (opaque): jej nagłówki i treść są niedostępne dla JavaScriptu. Parsowanie takiego pustego ciała przez res.json() się nie uda. Żeby odczytać dane z innej domeny, serwer musi zwrócić odpowiednie nagłówki CORS (np. Access-Control-Allow-Origin).",
     "source_url": "https://github.com/mdn/content/blob/main/files/en-us/web/api/request/mode/index.md",
     "added_on": "2026-12-07"
+  },
+  {
+    "id": "rest-api-junior-021",
+    "topic": "http-basics",
+    "kind": "single_choice",
+    "prompt": "Klient wysyła POST /orders z Content-Type: application/json, ale body to uszkodzony JSON (brak zamykającej klamry). Jaki status powinno zwrócić API?",
+    "options": [
+      "201 Created",
+      "400 Bad Request",
+      "404 Not Found",
+      "500 Internal Server Error"
+    ],
+    "correct": 1,
+    "explanation": "400 oznacza błąd po stronie klienta, typowo źle sformatowane żądanie. Ponowienie bez zmian znów się nie uda. 500 sugerowałoby błąd serwera, choć to klient wysłał niepoprawne dane.",
+    "source_url": "https://github.com/mdn/content/blob/main/files/en-us/web/http/reference/status/400/index.md",
+    "added_on": "2026-12-09"
   }
 ]

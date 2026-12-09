@@ -391,5 +391,39 @@
     "explanation": "MouseEvent.button: 0 to przycisk główny (zwykle lewy), 1 — pomocniczy (kółko/środkowy), 2 — drugorzędny (zwykle prawy), 3 i 4 — boczne przyciski Wstecz i Dalej.",
     "source_url": "https://github.com/mdn/content/blob/main/files/en-us/web/api/mouseevent/button/index.md",
     "added_on": "2026-12-02"
+  },
+  {
+    "id": "javascript-junior-026",
+    "topic": "arrays",
+    "kind": "single_choice",
+    "prompt": "Co wypisze ten kod?",
+    "code": "const nums = [10, 1, 25, 2];\nnums.sort();\nconsole.log(nums);",
+    "options": [
+      "[1, 2, 10, 25]",
+      "[1, 10, 2, 25]",
+      "[25, 10, 2, 1]",
+      "[10, 1, 25, 2] — sort() bez argumentu nie zmienia tablicy"
+    ],
+    "correct": 1,
+    "explanation": "Bez funkcji porównującej sort() zamienia elementy na napisy i porównuje je znak po znaku (jednostki UTF-16). Napis \"10\" jest przed \"2\", bo \"1\" < \"2\". Liczby sortuj przez nums.sort((a, b) => a - b).",
+    "source_url": "https://github.com/mdn/content/blob/main/files/en-us/web/javascript/reference/global_objects/array/sort/index.md",
+    "added_on": "2026-12-09"
+  },
+  {
+    "id": "javascript-junior-027",
+    "topic": "scope-and-functions",
+    "kind": "single_choice",
+    "prompt": "Co będzie w zmiennej doubled?",
+    "code": "const doubled = [1, 2, 3].map((n) => {\n  n * 2;\n});",
+    "options": [
+      "[2, 4, 6]",
+      "[1, 2, 3]",
+      "[undefined, undefined, undefined]",
+      "Błąd składni"
+    ],
+    "correct": 2,
+    "explanation": "Klamry po strzałce tworzą ciało blokowe, a w nim wartość trzeba zwrócić jawnie przez return. Bez return funkcja zwraca undefined dla każdego elementu. Niejawny zwrot działa tylko w zapisie (n) => n * 2.",
+    "source_url": "https://github.com/mdn/content/blob/main/files/en-us/web/javascript/reference/functions/arrow_functions/index.md",
+    "added_on": "2026-12-09"
   }
 ]

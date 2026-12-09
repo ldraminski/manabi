@@ -288,5 +288,22 @@
     "explanation": "W produkcji błędy z Server Components trafiają do klienta z ogólnym komunikatem, żeby nie wyciekły wrażliwe szczegóły (jak nazwa bazy). error.digest to automatycznie generowany hash błędu, po którym znajdziesz pełny wpis w logach serwera. W trybie deweloperskim widać oryginalny message — dlatego ta różnica często zaskakuje dopiero po wdrożeniu.",
     "source_url": "https://github.com/vercel/next.js/blob/canary/docs/01-app/03-api-reference/03-file-conventions/error.mdx",
     "added_on": "2026-12-07"
+  },
+  {
+    "id": "nextjs-junior-019",
+    "topic": "app-router",
+    "kind": "single_choice",
+    "prompt": "Strona app/blog/[slug]/page.tsx w aktualnym Next.js. Jak poprawnie odczytać slug?",
+    "code": "export default async function Page({ params }) {\n  // ?\n}",
+    "options": [
+      "const { slug } = params",
+      "const { slug } = await params",
+      "const slug = params.get(\"slug\")",
+      "const slug = useParams().slug — params nie trafia do strony"
+    ],
+    "correct": 1,
+    "explanation": "W App Routerze params jest Promise, który rozwiązuje się do obiektu z parametrami trasy, np. { slug: \"pierwszy-post\" }. W komponencie async używasz await, a w komponencie klienckim funkcji use z Reacta.",
+    "source_url": "https://github.com/vercel/next.js/blob/canary/docs/01-app/03-api-reference/03-file-conventions/page.mdx",
+    "added_on": "2026-12-09"
   }
 ]
