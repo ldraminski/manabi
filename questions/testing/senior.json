@@ -255,5 +255,21 @@
     "explanation": "--only-changed uruchamia pliki testów zmienione względem podanej referencji Gita, a na Node.js także testy, które importują zmienione pliki. Release notes 1.65 wymieniają różnice pod Bunem: nie ma trybu watch, a --only-changed nie podąża za importami. Dodatkowo pod Bunem --tsconfig nie ma wpływu, bo Bun sam ładuje moduły. Jeśli CI ma wybierać testy po zależnościach, trzeba zostać przy Node.js albo uruchamiać pełną suite.",
     "source_url": "https://github.com/microsoft/playwright/blob/main/docs/src/release-notes-js.md",
     "added_on": "2026-12-05"
+  },
+  {
+    "id": "testing-senior-017",
+    "topic": "test-infrastructure",
+    "kind": "single_choice",
+    "prompt": "Vitest z domyślną pulą. Żeby kontrolować process.nextTick w testach kolejki zdarzeń, zespół ustawił fakeTimers: { toFake: [\"setTimeout\", \"nextTick\"] }. Testy zaczęły się zawieszać. Co jest przyczyną?",
+    "options": [
+      "Domyślna pula forks uruchamia testy przez node:child_process, który sam używa process.nextTick, więc zamockowany nextTick go zawiesza; fałszowanie nextTick jest wspierane w pool: \"threads\"",
+      "nextTick nie może być fałszowany razem z setTimeout — trzeba wybrać jedno z nich",
+      "Vitest nigdy nie fałszuje nextTick, więc opcja jest ignorowana, a zawieszenie ma inną przyczynę",
+      "Domyślna pula threads nie ma dostępu do obiektu process, więc nextTick jest undefined"
+    ],
+    "correct": 0,
+    "explanation": "Domyślna pula Vitest to forks, oparta na node:child_process. Dokumentacja fakeTimers mówi wprost: mockowanie nextTick nie jest wspierane w puli forks, bo Node.js używa process.nextTick wewnętrznie w child_process i proces się zawiesza; działa w pool: \"threads\". Dlatego domyślna lista toFake obejmuje wszystko poza nextTick i queueMicrotask.",
+    "source_url": "https://github.com/vitest-dev/vitest/blob/main/docs/config/faketimers.md",
+    "added_on": "2026-12-10"
   }
 ]

@@ -280,5 +280,39 @@
     "explanation": "AbortSignal.timeout() nie ma sposobu na anulowanie odliczania — ani wcześniejsze zakończenie operacji, ani przerwanie innego sygnału połączonego przez AbortSignal.any() go nie zatrzymuje. Dopóki timeout trwa, sygnał z listenerami abort jest utrzymywany przy życiu, a jego nieosiągalność nie gwarantuje anulowania. Przy długich timeoutach trzeba zdejmować listenery albo przejść na AbortController + setTimeout/clearTimeout.",
     "source_url": "https://github.com/mdn/content/blob/main/files/en-us/web/api/abortsignal/timeout_static/index.md",
     "added_on": "2026-12-05"
+  },
+  {
+    "id": "javascript-senior-018",
+    "topic": "async-patterns",
+    "kind": "single_choice",
+    "prompt": "Biblioteka przyjmuje callback użytkownika, który może być synchroniczny albo asynchroniczny, i rozważa dwa sposoby opakowania go w Promise. Co wypisze ten kod?",
+    "code": "console.log(\"A\");\nPromise.try(() => console.log(\"B\"));\nPromise.resolve().then(() => console.log(\"C\"));\nconsole.log(\"D\");",
+    "options": [
+      "A, B, D, C",
+      "A, D, B, C",
+      "A, D, C, B",
+      "A, B, C, D"
+    ],
+    "correct": 0,
+    "explanation": "Promise.try wywołuje funkcję synchronicznie (synchroniczny wyjątek zamienia na odrzuconą obietnicę), więc B pojawia się od razu po A. MDN podkreśla, że Promise.resolve().then(func) nie jest odpowiednikiem: callback przekazany do then() zawsze wykonuje się asynchronicznie, jako mikrozadanie po zakończeniu bieżącego kodu, więc C pojawia się po D.",
+    "source_url": "https://github.com/mdn/content/blob/main/files/en-us/web/javascript/reference/global_objects/promise/try/index.md",
+    "added_on": "2026-12-10"
+  },
+  {
+    "id": "javascript-senior-019",
+    "topic": "data-and-iteration",
+    "kind": "single_choice",
+    "prompt": "Ile razy wypisze się \"read\" i co trafi do result?",
+    "code": "function* nums() {\n  let i = 1;\n  while (true) {\n    console.log(\"read\", i);\n    yield i++;\n  }\n}\n\nconst result = nums()\n  .filter((n) => n % 2 === 0)\n  .map((n) => n * 10)\n  .take(2)\n  .toArray();",
+    "options": [
+      "4 razy, [20, 40] — pomocnicy iteratora są leniwi, a take(2) po drugim elemencie kończy się i zamyka źródło bez pobierania kolejnej wartości",
+      "Kod się zawiesza — filter i map przechodzą cały nieskończony generator, zanim take dostanie wartości",
+      "5 razy, [20, 40] — take musi pobrać jeszcze jedną wartość, żeby stwierdzić, że skończył",
+      "2 razy, [20, 40] — take(2) ogranicza liczbę odczytów ze źródła do dwóch"
+    ],
+    "correct": 0,
+    "explanation": "Metody pomocnicze iteratora są leniwe: produkują następną wartość dopiero na żądanie, dlatego działają z nieskończonymi iteratorami. toArray() prosi take o kolejne elementy, a filter pobiera ze źródła 1, 2 (pierwszy wynik), potem 3, 4 (drugi). Po zwróceniu limitu elementów take kończy iterację i wywołuje return() źródła, zamiast czytać dalej. Odpowiednik na tablicach musiałby najpierw zbudować całą tablicę, co przy nieskończonym źródle jest niemożliwe.",
+    "source_url": "https://github.com/mdn/content/blob/main/files/en-us/web/javascript/reference/global_objects/iterator/take/index.md",
+    "added_on": "2026-12-10"
   }
 ]

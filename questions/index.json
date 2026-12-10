@@ -1560,6 +1560,46 @@
     "added_on": "2026-12-03"
   },
   {
+    "id": "aws-senior-017",
+    "technology": "aws",
+    "level": "senior",
+    "topic": "dynamodb",
+    "kind": "single_choice",
+    "added_on": "2026-12-10"
+  },
+  {
+    "id": "aws-senior-018",
+    "technology": "aws",
+    "level": "senior",
+    "topic": "dynamodb",
+    "kind": "single_choice",
+    "added_on": "2026-12-10"
+  },
+  {
+    "id": "aws-senior-019",
+    "technology": "aws",
+    "level": "senior",
+    "topic": "dynamodb",
+    "kind": "single_choice",
+    "added_on": "2026-12-10"
+  },
+  {
+    "id": "aws-senior-020",
+    "technology": "aws",
+    "level": "senior",
+    "topic": "dynamodb",
+    "kind": "single_choice",
+    "added_on": "2026-12-10"
+  },
+  {
+    "id": "aws-senior-021",
+    "technology": "aws",
+    "level": "senior",
+    "topic": "dynamodb",
+    "kind": "single_choice",
+    "added_on": "2026-12-10"
+  },
+  {
     "id": "css-junior-001",
     "technology": "css",
     "level": "junior",
@@ -3240,6 +3280,22 @@
     "added_on": "2026-11-28"
   },
   {
+    "id": "html-senior-018",
+    "technology": "html",
+    "level": "senior",
+    "topic": "loading-and-components",
+    "kind": "single_choice",
+    "added_on": "2026-12-10"
+  },
+  {
+    "id": "html-senior-019",
+    "technology": "html",
+    "level": "senior",
+    "topic": "performance-and-security",
+    "kind": "single_choice",
+    "added_on": "2026-12-10"
+  },
+  {
     "id": "javascript-junior-001",
     "technology": "javascript",
     "level": "junior",
@@ -3950,6 +4006,22 @@
     "topic": "memory-and-concurrency",
     "kind": "single_choice",
     "added_on": "2026-12-05"
+  },
+  {
+    "id": "javascript-senior-018",
+    "technology": "javascript",
+    "level": "senior",
+    "topic": "async-patterns",
+    "kind": "single_choice",
+    "added_on": "2026-12-10"
+  },
+  {
+    "id": "javascript-senior-019",
+    "technology": "javascript",
+    "level": "senior",
+    "topic": "data-and-iteration",
+    "kind": "single_choice",
+    "added_on": "2026-12-10"
   },
   {
     "id": "nextjs-junior-001",
@@ -7288,6 +7360,14 @@
     "added_on": "2026-12-05"
   },
   {
+    "id": "testing-senior-017",
+    "technology": "testing",
+    "level": "senior",
+    "topic": "test-infrastructure",
+    "kind": "single_choice",
+    "added_on": "2026-12-10"
+  },
+  {
     "id": "typescript-junior-001",
     "technology": "typescript",
     "level": "junior",
@@ -8278,5 +8358,21 @@
     "topic": "performance-and-ssr",
     "kind": "single_choice",
     "added_on": "2026-12-04"
+  },
+  {
+    "id": "vue-senior-017",
+    "technology": "vue",
+    "level": "senior",
+    "topic": "reactivity-in-depth",
+    "kind": "single_choice",
+    "added_on": "2026-12-10"
+  },
+  {
+    "id": "vue-senior-018",
+    "technology": "vue",
+    "level": "senior",
+    "topic": "performance-and-ssr",
+    "kind": "single_choice",
+    "added_on": "2026-12-10"
   }
 ]

@@ -276,5 +276,37 @@
     "explanation": "Zasoby pobierane z zewnętrznych arkuszy używają polityki domyślnej (strict-origin-when-cross-origin), chyba że nadpisze ją nagłówek Referrer-Policy na odpowiedzi z arkuszem. Polityka dokumentu obowiązuje tylko dla <style> i atrybutów style. Żeby wyciszyć Referer także tutaj, trzeba ustawić nagłówek na pliku CSS.",
     "source_url": "https://github.com/mdn/content/blob/main/files/en-us/web/http/reference/headers/referrer-policy/index.md",
     "added_on": "2026-11-28"
+  },
+  {
+    "id": "html-senior-018",
+    "topic": "loading-and-components",
+    "kind": "single_choice",
+    "prompt": "Skrypt w <head> dynamicznie tworzy i wstawia <script src=\"/ab-test.js\">, który podmienia nagłówek strony. Użytkownicy przez chwilę widzą starą wersję. Co sprawi, że wstawiony skrypt zablokuje renderowanie?",
+    "options": [
+      "Ustawienie mu blocking = \"render\" — dynamicznie dodany skrypt sam z siebie nie blokuje renderowania",
+      "Ustawienie async = false — wtedy blokuje renderowanie jak każdy skrypt klasyczny",
+      "Dodanie type=\"module\", bo skrypty modułowe blokują renderowanie",
+      "Przeniesienie go na koniec <body>, bo tylko tam skrypt może blokować renderowanie"
+    ],
+    "correct": 0,
+    "explanation": "MDN: skrypty domyślnie nie blokują renderowania. Klasyczny skrypt bez async, defer i type=\"module\" blokuje parsowanie, a nie rendering. Renderowanie mogą blokować tylko elementy script w <head>, a skrypt dodany dynamicznie trzeba w tym celu oznaczyć blocking = \"render\". Skrypty modułowe są domyślnie odroczone.",
+    "source_url": "https://github.com/mdn/content/blob/main/files/en-us/web/html/reference/elements/script/index.md",
+    "added_on": "2026-12-10"
+  },
+  {
+    "id": "html-senior-019",
+    "topic": "performance-and-security",
+    "kind": "single_choice",
+    "prompt": "Skrypt RUM po zdarzeniu load sprawdza, czy wszystkie obrazki w viewporcie są już wczytane (img.complete). Obrazki nad linią zgięcia mają loading=\"lazy\" i często nie są jeszcze gotowe. Co jest prawdą?",
+    "options": [
+      "To oczekiwane: load jest wywoływany na podstawie obrazków ładowanych zachłannie, a obrazki lazy nie są brane pod uwagę, nawet jeśli przy wczytaniu strony są w viewporcie",
+      "To błąd przeglądarki: load zawsze czeka na wszystkie obrazki w viewporcie",
+      "loading=\"lazy\" działa tylko przy wyłączonym JavaScripcie, więc obrazki ładują się dopiero po skryptach",
+      "Obrazki lazy są pobierane dopiero po pierwszym przewinięciu strony przez użytkownika"
+    ],
+    "correct": 0,
+    "explanation": "MDN: obrazki lazy znajdujące się w viewporcie mogą nie być jeszcze widoczne w chwili zdarzenia load, bo load zależy od obrazków ładowanych zachłannie — lazy nie są uwzględniane nawet w viewporcie. Przeglądarka ładuje je, gdy znajdą się w wyliczonej przez nią odległości od viewportu (bez czekania na przewinięcie), a odraczanie działa tylko przy włączonym JavaScripcie. Pomiar musi więc osobno czekać na zdarzenia load tych obrazków.",
+    "source_url": "https://github.com/mdn/content/blob/main/files/en-us/web/html/reference/elements/img/index.md",
+    "added_on": "2026-12-10"
   }
 ]

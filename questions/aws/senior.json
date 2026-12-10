@@ -254,5 +254,84 @@
     "explanation": "Maksymalny visibility timeout to 12 godzin liczone od momentu, w którym SQS dostał żądanie ReceiveMessage, a przedłużanie nie resetuje tego maksimum. Po jego upływie wiadomość znów stanie się widoczna i inny konsument może ją odebrać. Jeśli przetwarzanie trwa dłużej niż 12 godzin, dokumentacja proponuje Step Functions.",
     "source_url": "https://github.com/awsdocs/amazon-sqs-developer-guide/blob/main/doc_source/sqs-visibility-timeout.md",
     "added_on": "2026-12-03"
+  },
+  {
+    "id": "aws-senior-017",
+    "topic": "dynamodb",
+    "kind": "single_choice",
+    "prompt": "Tabela zdarzeń ma klucz partycji równy dacie (np. 2026-12-10), więc cały dzisiejszy ruch zapisów trafia w jedną wartość klucza i jest dławiony. Aplikacja często czyta też pojedyncze zdarzenie po OrderId przez GetItem. Jak rozłożyć zapisy według dokumentacji DynamoDB?",
+    "options": [
+      "Doklejać do daty sufiks wyliczany z OrderId (np. hash modulo 200 + 1): zapisy rozkładają się na 200 wartości klucza, GetItem nadal zna pełny klucz, a odczyt całego dnia wymaga 200 zapytań Query i scalenia wyników",
+      "Doklejać losowy sufiks 1–200: GetItem po OrderId działa bez zmian, bo DynamoDB sam odnajdzie właściwy sufiks",
+      "Dodać GSI z kluczem partycji równym dacie — zapisy do indeksu nie zużywają przepustowości, więc problem znika"
+    ],
+    "correct": 0,
+    "explanation": "Dokumentacja opisuje write sharding. Losowy sufiks dobrze rozkłada zapisy, ale utrudnia odczyt pojedynczego elementu, bo nie wiadomo, jakiego sufiksu użyto. Sufiks wyliczany z atrybutu, po którym się czyta (tu OrderId), daje podobnie równy rozkład i pozwala zbudować pełny klucz dla GetItem. Ceną jest odczyt całego dnia: osobne Query dla każdej wartości data.N i scalenie wyników w aplikacji. GSI z tym samym kluczem byłby tak samo gorący, a zapisy do indeksu też zużywają jednostki zapisu.",
+    "source_url": "https://github.com/awsdocs/amazon-dynamodb-developer-guide/blob/master/doc_source/bp-partition-key-sharding.md",
+    "added_on": "2026-12-10"
+  },
+  {
+    "id": "aws-senior-018",
+    "topic": "dynamodb",
+    "kind": "single_choice",
+    "prompt": "Zespół zamienia trzy osobne PutItem (elementy po 1 KB) na jedno TransactWriteItems z tymi samymi trzema elementami. Jak zmieni się zużycie jednostek zapisu (WCU)?",
+    "options": [
+      "Bez zmian — każdy element zużywa tyle samo WCU co przy PutItem",
+      "Wzrośnie mniej więcej dwukrotnie — DynamoDB wykonuje dwa zapisy każdego elementu transakcji: przygotowujący i zatwierdzający",
+      "Spadnie do 1 WCU, bo transakcja liczy się jako jedna operacja",
+      "Wzrośnie trzykrotnie, bo każdy element jest blokowany, zapisywany i odblokowywany osobnym zapisem"
+    ],
+    "correct": 1,
+    "explanation": "Za włączenie transakcji nie ma dodatkowej opłaty, płaci się za odczyty i zapisy wchodzące w transakcję. DynamoDB wykonuje jednak dwa podstawowe zapisy każdego elementu — jeden, by przygotować transakcję, drugi, by ją zatwierdzić — i oba są widoczne w metrykach CloudWatch. Planując przepustowość, trzeba też uwzględnić ponowienia, które SDK domyślnie wykonuje np. przy TransactionInProgressException.",
+    "source_url": "https://github.com/awsdocs/amazon-dynamodb-developer-guide/blob/master/doc_source/transaction-apis.md",
+    "added_on": "2026-12-10"
+  },
+  {
+    "id": "aws-senior-019",
+    "topic": "dynamodb",
+    "kind": "single_choice",
+    "prompt": "Tabela w trybie provisioned ma 1000 WCU. Dodano do niej GSI z 50 WCU, „bo indeks jest rzadko czytany”. Każdy zapisywany element ma atrybut klucza indeksu. Co się stanie w szczycie zapisów do tabeli?",
+    "options": [
+      "Dławione będą tylko aktualizacje indeksu — zapisy do tabeli przejdą, a GSI nadrobi zaległości później",
+      "Zapisy do tabeli zaczną być dławione, bo zapis udaje się tylko wtedy, gdy tabela i wszystkie jej GSI mają dość przepustowości zapisu",
+      "Nic — GSI zużywa jednostki tylko przy odczytach z indeksu",
+      "DynamoDB automatycznie przeniesie brakujące WCU z tabeli do indeksu"
+    ],
+    "correct": 1,
+    "explanation": "GSI jest aktualizowany asynchronicznie (ostatecznie spójnie), ale przepustowość już nie jest niezależna: żeby zapis do tabeli się powiódł, tabela i wszystkie jej GSI muszą mieć dość jednostek zapisu, inaczej zapis do tabeli jest dławiony. Dokumentacja zaleca, by provisioned write capacity indeksu była równa lub większa niż tabeli. To, jak często indeks jest czytany, wpływa tylko na RCU.",
+    "source_url": "https://github.com/awsdocs/amazon-dynamodb-developer-guide/blob/master/doc_source/GSI.md",
+    "added_on": "2026-12-10"
+  },
+  {
+    "id": "aws-senior-020",
+    "topic": "dynamodb",
+    "kind": "single_choice",
+    "prompt": "Klient bez SDK AWS wysyła TransactWriteItems z ClientRequestToken; transakcja kończy się sukcesem, ale odpowiedź ginie przez timeout sieci. Po kilku sekundach klient ponawia żądanie z tym samym tokenem, tylko z nowym znacznikiem czasu w jednym z atrybutów. Co zrobi DynamoDB?",
+    "options": [
+      "Wykona transakcję ponownie, już z nowym znacznikiem czasu",
+      "Zwróci sukces bez żadnych zmian, ignorując nową wartość atrybutu",
+      "Zwróci błąd IdempotentParameterMismatch, bo w 10-minutowym oknie ten sam token przyszedł z innymi parametrami",
+      "Zwróci TransactionConflictException, bo pierwsza transakcja wciąż blokuje elementy"
+    ],
+    "correct": 2,
+    "explanation": "Token klienta czyni TransactWriteItems idempotentnym: jeśli pierwsze wywołanie się udało, kolejne z tym samym tokenem zwracają sukces bez wprowadzania zmian. Token jest ważny 10 minut od zakończenia żądania; zmiana innego parametru w tym oknie kończy się błędem IdempotentParameterMismatch. Dlatego wartości takie jak znacznik czasu trzeba wyliczyć raz, przed pierwszą próbą, i przy ponowieniu wysłać identyczne żądanie.",
+    "source_url": "https://github.com/awsdocs/amazon-dynamodb-developer-guide/blob/master/doc_source/transaction-apis.md",
+    "added_on": "2026-12-10"
+  },
+  {
+    "id": "aws-senior-021",
+    "topic": "dynamodb",
+    "kind": "single_choice",
+    "prompt": "Licznik w DynamoDB jest aktualizowany z blokadą optymistyczną: UpdateItem z ConditionExpression \"version = :expected\". Przy dużej rywalizacji 80% prób kończy się ConditionalCheckFailedException i jest ponawianych. Co z kosztem tych nieudanych prób?",
+    "options": [
+      "Nieudane zapisy warunkowe nic nie kosztują — płaci się tylko za udane",
+      "Nieudany zapis warunkowy też zużywa jednostki zapisu (zależnie od rozmiaru elementu), więc każda przegrana próba kosztuje, a rachunek rośnie z liczbą ponowień",
+      "Nieudane próby zużywają tylko jednostki odczytu potrzebne do sprawdzenia warunku",
+      "Koszt nieudanej próby jest zwracany w odpowiedzi, więc DynamoDB go nie nalicza"
+    ],
+    "correct": 1,
+    "explanation": "Gdy ConditionExpression daje false, DynamoDB i tak zużywa jednostki zapisu: 1 WCU, jeśli elementu nie ma, a jeśli istnieje — tyle, ile wynika z jego rozmiaru (np. 2 WCU dla elementu 2 KB). Zapisy nigdy nie zużywają RCU. Odpowiedź z ConditionalCheckFailedException nie zawiera informacji o zużyciu; widać je w metryce ConsumedWriteCapacityUnits w CloudWatch. Przy dużej rywalizacji warto więc ograniczyć liczbę ponowień albo zmienić model danych.",
+    "source_url": "https://github.com/awsdocs/amazon-dynamodb-developer-guide/blob/master/doc_source/WorkingWithItems.md",
+    "added_on": "2026-12-10"
   }
 ]

@@ -262,5 +262,37 @@
     "explanation": "Większość dyrektyw operuje bezpośrednio na DOM, więc w SSR są ignorowane. Żeby dyrektywa dodawała atrybuty do HTML z serwera, ma hook getSSRProps. Dostaje tylko binding (bez elementu) i zwraca obiekt propsów, które Vue wyrenderuje na elemencie.",
     "source_url": "https://github.com/vuejs/docs/blob/main/src/guide/scaling-up/ssr.md",
     "added_on": "2026-12-04"
+  },
+  {
+    "id": "vue-senior-017",
+    "topic": "reactivity-in-depth",
+    "kind": "single_choice",
+    "prompt": "Serwis poza komponentami przy każdym otwarciu panelu wywołuje composable, który tworzy kilka computed i watch. Przy zamknięciu panelu wszystkie te efekty mają przestać działać. Co zaleca API Vue?",
+    "options": [
+      "Uruchomić composable w effectScope().run(...) i przy zamknięciu wywołać scope.stop() — zatrzyma wszystkie computed i watchery utworzone w środku i wywoła callbacki onScopeDispose",
+      "Nic nie robić — Vue samo zatrzyma efekty, gdy panel zniknie z DOM",
+      "Wywołać onUnmounted wewnątrz composable — działa także poza komponentem",
+      "Zamienić watch na watchEffect, bo watchEffect zatrzymuje się sam po pierwszym uruchomieniu"
+    ],
+    "correct": 0,
+    "explanation": "Poza setup() komponentu nie ma instancji, z którą Vue powiązałoby efekty, więc trzeba je zatrzymać ręcznie. effectScope() przechwytuje efekty (computed i watchery) utworzone w scope.run(), a scope.stop() usuwa je razem. setup() każdego komponentu też działa w effect scope, dlatego onScopeDispose jest zalecanym zamiennikiem onUnmounted w composables — callback wykona się zarówno przy odmontowaniu komponentu, jak i przy zatrzymaniu ręcznie utworzonego scope.",
+    "source_url": "https://github.com/vuejs/docs/blob/main/src/api/reactivity-advanced.md",
+    "added_on": "2026-12-10"
+  },
+  {
+    "id": "vue-senior-018",
+    "topic": "performance-and-ssr",
+    "kind": "single_choice",
+    "prompt": "Vue 3, SSR. Komponent pobiera dane wyłącznie w onServerPrefetch. Przy pierwszym wejściu na stronę dane są widoczne, ale po przejściu do tego widoku linkiem routera (render tylko w przeglądarce) lista jest pusta. Dlaczego?",
+    "options": [
+      "onServerPrefetch wykonuje się tylko podczas renderowania na serwerze; gdy komponent renderuje się dynamicznie w przeglądarce, trzeba pobrać dane osobno, np. w onMounted, jeśli ich brakuje",
+      "W przeglądarce onServerPrefetch wykonuje się dopiero po onMounted, więc dane przychodzą za późno",
+      "Router zapamiętuje wynik onServerPrefetch tylko dla pierwszej nawigacji",
+      "W przeglądarce Promise zwrócony z onServerPrefetch jest ignorowany, jeśli setup nie jest async"
+    ],
+    "correct": 0,
+    "explanation": "onServerPrefetch rejestruje funkcję, na której Promise serwer czeka przed wyrenderowaniem komponentu, i jest wywoływany tylko podczas SSR. Przykład w dokumentacji uzupełnia go o onMounted: jeśli przy montowaniu danych nie ma, komponent został wyrenderowany dynamicznie po stronie klienta i musi pobrać je sam.",
+    "source_url": "https://github.com/vuejs/docs/blob/main/src/api/composition-api-lifecycle.md",
+    "added_on": "2026-12-10"
   }
 ]
