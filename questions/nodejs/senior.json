@@ -1048,5 +1048,54 @@
     "explanation": "Dokumentacja mówi, że zwrócona funkcja usuwa tylko tę jedną rejestrację, zostawiając inne rejestracje tego samego ref, że kolejne wywołania nie mają efektu i że funkcja nie trzyma silnej referencji do ref. Pozwala to wyrejestrować callback po ręcznym zwolnieniu zasobu, zamiast obsługiwać w nim stan „już zamknięte”.",
     "source_url": "https://nodejs.org/docs/v26.14.0/api/process.html#processfinalizationregisterref-callback",
     "added_on": "2026-12-01"
+  },
+  {
+    "id": "nodejs-senior-066",
+    "topic": "upgrades-and-security",
+    "kind": "single_choice",
+    "prompt": "Serwer HTTPS ma rejectUnauthorized: false i sam odrzuca klientów z niechcianym certyfikatem, wołając socket.destroy() w listenerze secureConnection. Co mogło się dziać przed poprawką z 22.24.0 / 24.24.0 / 26.15.0 (CVE-2026-144283)?",
+    "code": "server.on('secureConnection', (socket) => {\n  const cert = socket.getPeerCertificate();\n  if (!allowedClients.has(cert.subject?.CN)) {\n    socket.destroy();\n  }\n});",
+    "options": [
+      "Nic — socket.destroy() w secureConnection zawsze zatrzymywał obsługę żądań",
+      "Żądanie, które przyszło w tym samym odczycie co koniec handshake'u, mogło zostać sparsowane i trafić do handlera request razem z ciałem",
+      "Serwer zamykał wszystkie aktywne połączenia, nie tylko odrzucone",
+      "Odrzucony klient dostawał odpowiedź 403 zamiast zerwanego połączenia"
+    ],
+    "correct": 1,
+    "explanation": "Wewnętrzny listener secureConnection serwera podpina parser HTTP (lub sesję HTTP/2) do gniazda TLS, zanim uruchomią się listenery aplikacji. socket.destroy() zamyka natywny uchwyt dopiero później, więc żądania z tego samego odczytu co koniec handshake'u były parsowane i trafiały do handlera request lub stream — klienci, których aplikacja chciała zablokować, mogli wykonać żądanie. Poprawka przestaje obsługiwać zniszczone gniazda.",
+    "source_url": "https://nodejs.org/en/blog/vulnerability/december-2026-security-releases",
+    "added_on": "2026-12-11"
+  },
+  {
+    "id": "nodejs-senior-067",
+    "topic": "upgrades-and-security",
+    "kind": "single_choice",
+    "prompt": "Serwer TCP utworzony przez net.createServer({ blockList }) jest po rozpoczęciu nasłuchiwania przekazywany do Workera przez worker.postMessage(..., [server]). Co się działo z blokowanymi adresami przed poprawką CVE-2026-143949?",
+    "options": [
+      "Połączenia z blokowanych adresów były odrzucane tak jak w wątku głównym",
+      "postMessage rzucał wyjątek, bo serwera z blockList nie da się przekazać",
+      "Połączenia z blokowanych adresów trafiały do handlera connection jako zdarzenie error",
+      "Odtworzony w Workerze serwer nie miał blockList, więc przyjmował wszystkie połączenia, bez błędu ani ostrzeżenia"
+    ],
+    "correct": 3,
+    "explanation": "Przy przekazaniu serwera do Workera kopiowane były inne opcje konstrukcyjne, ale nie blockList. Odtworzony serwer akceptował każde połączenie, także z jawnie zablokowanych adresów, a mechanizm kontroli dostępu po cichu przestawał działać. Dotyczyło linii 24.x i 26.x; poprawka jest w 24.24.0 i 26.15.0.",
+    "source_url": "https://nodejs.org/en/blog/vulnerability/december-2026-security-releases",
+    "added_on": "2026-12-11"
+  },
+  {
+    "id": "nodejs-senior-068",
+    "topic": "upgrades-and-security",
+    "kind": "single_choice",
+    "prompt": "Serwer TLS ma requestCert: true, własne ca i rejectUnauthorized: false. Uwierzytelnia użytkownika po socket.authorized i nazwie z certyfikatu. Klient łączy się certyfikatem z zaufanego CA, a potem renegocjuje TLS 1.2 z certyfikatem innej osoby wydanym przez niezaufane CA. Co raportował Node.js przed poprawką CVE-2026-143942?",
+    "options": [
+      "socket.authorized pozostawało true, więc klient mógł podszyć się pod inną osobę",
+      "socket.authorized zmieniało się na false, ale getPeerCertificate() zwracało stary certyfikat",
+      "Renegocjacja kończyła się błędem, bo serwer z requestCert jej nie dopuszcza",
+      "Połączenie było zrywane, bo rejectUnauthorized dotyczy też renegocjacji"
+    ],
+    "correct": 0,
+    "explanation": "Funkcja obsługująca handshake serwera ustawiała authorized na true, gdy certyfikat klienta był poprawny, ale przy kolejnym handshake'u (renegocjacji TLS 1.2) nie przywracała false po nieudanej weryfikacji. Klient mógł więc po renegocjacji przedstawić tożsamość z niezaufanego CA i nadal mieć authorized: true. Poprawka resetuje authorized przy renegocjacji; dodatkowo DEP0213 zaleca w ogóle unikać renegocjacji.",
+    "source_url": "https://nodejs.org/en/blog/vulnerability/december-2026-security-releases",
+    "added_on": "2026-12-11"
   }
 ]

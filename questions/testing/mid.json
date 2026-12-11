@@ -457,5 +457,86 @@
     "explanation": "Notatki do 1.65: reporter blob znowu usuwa zawartość katalogu wyjściowego, zanim zapisze raport; 1.64 zostawiał raporty o innych nazwach. Przy kilku przebiegach na jednej maszynie każdy shard potrzebuje osobnego katalogu albo trzeba przenieść raport przed kolejnym biegiem.",
     "source_url": "https://github.com/microsoft/playwright/blob/main/docs/src/release-notes-js.md",
     "added_on": "2026-12-06"
+  },
+  {
+    "id": "testing-mid-029",
+    "topic": "test-runner-upgrades",
+    "kind": "single_choice",
+    "prompt": "Playwright 1.66. Konfiguracja ma retries: 2 i retryStrategy: 'deferred'. Kiedy uruchomią się ponowienia nieudanych testów?",
+    "options": [
+      "Od razu, gdy zwolni się worker, przemieszane z resztą testów",
+      "Trafią do kolejki za testami, które jeszcze się nie uruchomiły, i mogą iść równolegle, do limitu workers",
+      "Na samym końcu, po wszystkich testach, po jednym naraz w jednym workerze",
+      "Dopiero w osobnym przebiegu uruchomionym z flagą --last-failed"
+    ],
+    "correct": 1,
+    "explanation": "retryStrategy ma trzy wartości. 'immediate' (domyślna) ponawia test, gdy tylko zwolni się worker. Nowa w 1.66 wartość 'deferred' ustawia ponowienia w kolejce za testami, które jeszcze nie ruszyły, ale mogą one iść równolegle do limitu workers. 'isolated' odkłada ponowienia na koniec i wykonuje je po jednym w jednym workerze.",
+    "source_url": "https://github.com/microsoft/playwright/blob/main/docs/src/test-api/class-testconfig.md",
+    "added_on": "2026-12-11"
+  },
+  {
+    "id": "testing-mid-030",
+    "topic": "test-runner-upgrades",
+    "kind": "single_choice",
+    "prompt": "Playwright 1.66. Projekt local ma własny webServer (npm run start na porcie 3000), a projekt production celuje w https://production.example i nie ma serwera. Co się stanie po uruchomieniu npx playwright test --project=production?",
+    "code": "export default defineConfig({\n  projects: [\n    {\n      name: 'local',\n      use: { baseURL: 'http://localhost:3000' },\n      webServer: {\n        command: 'npm run start',\n        url: 'http://localhost:3000',\n        reuseExistingServer: !process.env.CI,\n      },\n    },\n    {\n      name: 'production',\n      use: { baseURL: 'https://production.example' },\n    },\n  ],\n});",
+    "options": [
+      "Lokalny serwer wystartuje, bo Playwright uruchamia przed testami wszystkie serwery z konfiguracji",
+      "Playwright zgłosi błąd, bo webServer można ustawić tylko na najwyższym poziomie konfiguracji",
+      "Lokalny serwer nie wystartuje — serwer projektu uruchamia się tylko wtedy, gdy wybrano ten projekt albo projekt, który od niego zależy"
+    ],
+    "correct": 2,
+    "explanation": "testProject.webServer (nowość w 1.66) uruchamia serwer tylko dla wybranego projektu oraz projektów, które od niego zależą. Dokumentacja podaje dokładnie ten przykład: npx playwright test --project=production nie startuje lokalnego serwera. Serwery projektów działają obok serwerów z najwyższego poziomu konfiguracji, nie zastępują ich.",
+    "source_url": "https://github.com/microsoft/playwright/blob/main/docs/src/test-api/class-testproject.md",
+    "added_on": "2026-12-11"
+  },
+  {
+    "id": "testing-mid-031",
+    "topic": "test-runner-upgrades",
+    "kind": "single_choice",
+    "prompt": "Predykat przekazany do locator.waitForFunction() jest funkcją async. Zwraca false, dopóki wykres się nie wyrenderuje. Jak zachowa się to oczekiwanie po aktualizacji do Playwright 1.66?",
+    "options": [
+      "Będzie czekać dalej — 1.66 czeka na obietnicę zwróconą przez predykat i sprawdza jej wartość, więc false nie kończy oczekiwania",
+      "Zakończy się od razu, bo zwrócona obietnica jest obiektem, czyli wartością truthy",
+      "Rzuci błąd, bo predykat waitForFunction nie może być funkcją async",
+      "Zakończy się, gdy obietnica się rozstrzygnie, niezależnie od tego, czy wartość to true, czy false"
+    ],
+    "correct": 0,
+    "explanation": "To zmiana łamiąca w 1.66: locator.waitForFunction() czeka na obietnicę zwróconą przez predykat i dopiero potem sprawdza jej wartość. Predykat async, który rozstrzyga się do false, czeka dalej, zamiast kończyć się natychmiast (wcześniej sama obietnica liczyła się jako wartość prawdziwa). Testy, które przypadkiem przechodziły dzięki temu skrótowi, mogą teraz kończyć się timeoutem.",
+    "source_url": "https://github.com/microsoft/playwright/releases/tag/v1.66.0",
+    "added_on": "2026-12-11"
+  },
+  {
+    "id": "testing-mid-032",
+    "topic": "test-runner-upgrades",
+    "kind": "single_choice",
+    "prompt": "Playwright 1.66. Test dodaje ciasteczko tak jak poniżej, bez pól path i domain. Jaką ścieżkę (path) dostanie to ciasteczko?",
+    "code": "await context.addCookies([\n  { name: 'session', value: 'abc', url: 'https://example.com/api/login' },\n]);",
+    "options": [
+      "/",
+      "/api/",
+      "/api",
+      "/api/login"
+    ],
+    "correct": 2,
+    "explanation": "Od 1.66 ciasteczka dodane z url dostają domyślną ścieżkę według RFC 6265 — katalog adresu bez końcowego ukośnika. Dla https://example.com/api/login to /api, a nie /api/ jak wcześniej. Jeśli test potrzebuje konkretnego zakresu, trzeba jawnie podać path i domain.",
+    "source_url": "https://github.com/microsoft/playwright/releases/tag/v1.66.0",
+    "added_on": "2026-12-11"
+  },
+  {
+    "id": "testing-mid-033",
+    "topic": "test-runner-upgrades",
+    "kind": "single_choice",
+    "prompt": "Po aktualizacji do Playwright 1.66 asercja toMatchAriaSnapshot dla formularza logowania zaczęła failować, choć strona się nie zmieniła. Pole e-mail ma atrybut required. Co jest najbardziej prawdopodobną przyczyną?",
+    "options": [
+      "1.66 przestał uwzględniać w snapshotach pola formularza bez etykiety",
+      "Snapshoty ARIA zawierają teraz [required] dla kontrolek z natywnym required lub aria-required=\"true\", więc zapisane oczekiwania trzeba zaktualizować",
+      "Atrybut required powoduje, że Playwright traktuje pole jako niewidoczne dla drzewa dostępności",
+      "Snapshoty ARIA w 1.66 wymagają flagi --update-snapshots przy każdym uruchomieniu"
+    ],
+    "correct": 1,
+    "explanation": "W 1.66 snapshoty ARIA zaczęły pokazywać [required] dla kontrolek z natywnym atrybutem required albo aria-required=\"true\". Informacje o wydaniu wprost ostrzegają, że może to wymagać aktualizacji zapisanych oczekiwań.",
+    "source_url": "https://github.com/microsoft/playwright/releases/tag/v1.66.0",
+    "added_on": "2026-12-11"
   }
 ]

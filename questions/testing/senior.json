@@ -271,5 +271,36 @@
     "explanation": "Domyślna pula Vitest to forks, oparta na node:child_process. Dokumentacja fakeTimers mówi wprost: mockowanie nextTick nie jest wspierane w puli forks, bo Node.js używa process.nextTick wewnętrznie w child_process i proces się zawiesza; działa w pool: \"threads\". Dlatego domyślna lista toFake obejmuje wszystko poza nextTick i queueMicrotask.",
     "source_url": "https://github.com/vitest-dev/vitest/blob/main/docs/config/faketimers.md",
     "added_on": "2026-12-10"
+  },
+  {
+    "id": "testing-senior-018",
+    "topic": "test-infrastructure",
+    "kind": "single_choice",
+    "prompt": "Playwright 1.66. Serwer aplikacji przeniesiono z webServer najwyższego poziomu do testProject.webServer projektu e2e. Od tego czasu globalSetup, który loguje się na http://localhost:3000 i zapisuje storageState, kończy się błędem połączenia. Dlaczego?",
+    "options": [
+      "Serwery projektów startują po globalSetup i zatrzymują się przed globalTeardown, więc w tych hookach nie są dostępne",
+      "globalSetup działa w osobnym procesie i nigdy nie ma dostępu do localhost",
+      "Serwer projektu słucha na losowym porcie, a nie na porcie z konfiguracji",
+      "reuseExistingServer wyłącza start serwera, gdy w konfiguracji jest globalSetup"
+    ],
+    "correct": 0,
+    "explanation": "Dokumentacja testProject.webServer mówi, że serwery projektów startują po globalSetup i zatrzymują się przed funkcją teardown, którą on zwraca, oraz przed globalTeardown — w tych hookach nie są dostępne. Logowanie, które potrzebuje działającej aplikacji, nie może więc odbywać się w globalSetup, gdy aplikację uruchamia serwer projektu.",
+    "source_url": "https://github.com/microsoft/playwright/blob/main/docs/src/test-api/class-testproject.md",
+    "added_on": "2026-12-11"
+  },
+  {
+    "id": "testing-senior-019",
+    "topic": "parallel-tests",
+    "kind": "single_choice",
+    "prompt": "Zestaw E2E ma kilka niestabilnych testów, które failują głównie wtedy, gdy obciążają tę samą bazę testową co inne testy. Chcesz, żeby ponowienia jak najmniej przeszkadzały reszcie zestawu, i akceptujesz dłuższy czas przebiegu. Którą wartość retryStrategy wybrać?",
+    "options": [
+      "'immediate'",
+      "'deferred'",
+      "'isolated'"
+    ],
+    "correct": 2,
+    "explanation": "'isolated' uruchamia ponowienia na końcu, po wszystkich innych testach, po jednym naraz w jednym workerze. Dokumentacja wprost podaje ten kompromis: mniej zakłóceń między ponawianymi testami a resztą zestawu kosztem dłuższego przebiegu. 'immediate' (domyślna) i 'deferred' pozwalają ponowieniom iść równolegle z innymi testami.",
+    "source_url": "https://github.com/microsoft/playwright/blob/main/docs/src/test-api/class-testconfig.md",
+    "added_on": "2026-12-11"
   }
 ]

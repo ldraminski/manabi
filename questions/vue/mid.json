@@ -415,5 +415,39 @@
     "explanation": "Od Vue 3.5 deep może być liczbą — maksymalną głębokością przechodzenia. Vue 3.5.47 poprawił watch z kilkoma źródłami: głębokość stosuje się do każdego źródła, a nie do tablicy, która je opakowuje. deep: 1 śledzi więc właściwości pierwszego poziomu filters.value (status, tags), ale nie elementy tablicy tags. W starszych wersjach 3.5 ta sama konfiguracja nie reagowała nawet na zmianę status.",
     "source_url": "https://github.com/vuejs/core/blob/main/CHANGELOG.md",
     "added_on": "2026-12-06"
+  },
+  {
+    "id": "vue-mid-026",
+    "topic": "reactivity-in-depth",
+    "kind": "single_choice",
+    "prompt": "Vue 3.5.47. Co wypisze ten kod?",
+    "code": "const source = ref(0)\nconst calls = []\n\nwatch(\n  source,\n  (value, _, onCleanup) => {\n    calls.push(value)\n    onCleanup(() => calls.push('cleanup'))\n    if (value === 1) {\n      source.value = 2\n      calls.push('source updated')\n    }\n  },\n  { once: true, flush: 'sync' },\n)\n\nsource.value = 1\nconsole.log(calls)",
+    "options": [
+      "[1, 'source updated', 'cleanup']",
+      "[1, 'cleanup', 2, 'cleanup', 'source updated']",
+      "[1, 'source updated', 'cleanup', 2]",
+      "[1, 'source updated']"
+    ],
+    "correct": 0,
+    "explanation": "Watcher z once: true wywołuje callback tylko raz. W 3.5.46 zapis do source wewnątrz callbacku z flush: 'sync' uruchamiał go ponownie (wynik [1, 'cleanup', 2, 'cleanup', 'source updated']). Od 3.5.47 callback jest oznaczany jako wywołany przed uruchomieniem, ponowne wejście jest pomijane, a watcher zatrzymuje się w bloku finally — cleanup uruchamia się po zakończeniu callbacku.",
+    "source_url": "https://github.com/vuejs/core/pull/16468",
+    "added_on": "2026-12-11"
+  },
+  {
+    "id": "vue-mid-027",
+    "topic": "components-in-depth",
+    "kind": "single_choice",
+    "prompt": "Komponent nasłuchuje zdarzenia o dynamicznej nazwie z modyfikatorem .right, a eventName ma wartość 'mousedown'. Jak zachowuje się to w Vue 3.5.46, a jak w 3.5.47?",
+    "code": "<div @[eventName].right=\"openMenu\">…</div>",
+    "options": [
+      "W obu wersjach handler działa tak samo jak @mousedown.right",
+      "W 3.5.46 handler nigdy się nie wywoływał dla zdarzeń myszy; od 3.5.47 wywołuje się po wciśnięciu prawego przycisku",
+      "W 3.5.46 handler wywoływał się dla każdego przycisku; od 3.5.47 tylko dla prawego",
+      "W obu wersjach handler reaguje tylko na klawisz strzałki w prawo, bo przy dynamicznej nazwie .right jest modyfikatorem klawisza"
+    ],
+    "correct": 1,
+    "explanation": "Przy dynamicznej nazwie kompilator nie wie, czy .right oznacza przycisk myszy, czy strzałkę, więc owija handler w withKeys(withModifiers(fn, [\"right\"]), [\"right\"]). Do 3.5.46 withKeys odrzucał zdarzenia bez właściwości key, a MouseEvent jej nie ma — handler nigdy się nie uruchamiał. 3.5.47 przepuszcza zdarzenia bez key, gdy modyfikatory zawierają left lub right, a sprawdzenie przycisku zostawia withModifiers.",
+    "source_url": "https://github.com/vuejs/core/pull/16183",
+    "added_on": "2026-12-11"
   }
 ]

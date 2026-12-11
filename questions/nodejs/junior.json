@@ -317,5 +317,20 @@
     "explanation": "DEP0212 mówi wprost: zamiast util.TextDecoder i util.TextEncoder należy używać globalnych TextDecoder i TextEncoder. Są dostępne w Node.js jako globalne obiekty od dawna, tak samo jak w przeglądarce. Na razie to deprecjacja tylko w dokumentacji, więc stary kod nie wypisuje ostrzeżenia.",
     "source_url": "https://nodejs.org/api/deprecations.html#dep0212-utiltextdecoder-and-utiltextencoder",
     "added_on": "2026-11-27"
+  },
+  {
+    "id": "nodejs-junior-021",
+    "topic": "upgrades-and-security",
+    "kind": "single_choice",
+    "prompt": "9 grudnia 2026 Node.js wydał poprawki bezpieczeństwa: 22.24.0, 24.24.0 i 26.15.0. Twoja usługa działa na Node.js 20. Co z tego wynika?",
+    "options": [
+      "Node.js 20 dostanie te poprawki z kilkutygodniowym opóźnieniem",
+      "Node.js 20 nie jest podatny, bo poprawki dotyczą tylko nowszych linii",
+      "Node.js 20 ma status End-of-Life: nie dostaje poprawek, a wersje EOL zawsze uznaje się za podatne — trzeba przejść na wspieraną linię LTS"
+    ],
+    "correct": 2,
+    "explanation": "Node.js 20 ma status EOL (ostatnia aktualizacja: marzec 2026). Ogłoszenie o wydaniach bezpieczeństwa mówi, że wersje End-of-Life są zawsze podatne, gdy pojawia się security release. Rozwiązaniem jest przejście na wspieraną linię LTS (22, 24 lub 26) w najnowszej wersji.",
+    "source_url": "https://nodejs.org/en/blog/vulnerability/december-2026-security-releases",
+    "added_on": "2026-12-11"
   }
 ]

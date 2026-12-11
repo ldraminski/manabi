@@ -1220,5 +1220,38 @@
     "explanation": "mockResolvedValue(value) zmienia implementację mocka na funkcję zwracającą Promise.resolve(value) — na stałe, tak jak mockImplementation(). W tym samym wydaniu doszły też mockReturnValue(), mockRejectedValue() i mockThrownValue(). Do zmiany tylko jednego wywołania nadal służy mockImplementationOnce().",
     "source_url": "https://nodejs.org/docs/v26.14.0/api/test.html#ctxmockresolvedvaluevalue",
     "added_on": "2026-12-01"
+  },
+  {
+    "id": "nodejs-mid-076",
+    "topic": "upgrades-and-security",
+    "kind": "single_choice",
+    "prompt": "Serwis weryfikuje podpisy kluczem publicznym PEM przysłanym przez klienta. Napastnik wysyła PUBLIC KEY z nagłówkami Proc-Type: 4,ENCRYPTED i DEK-Info. Na Node.js sprzed grudniowych poprawek (np. 24.23.0) cały proces przestaje odpowiadać, choć wywołanie crypto.createPublicKey() jest w try/catch. Dlaczego?",
+    "code": "try {\n  const key = crypto.createPublicKey(pemFromClient);\n  ok = crypto.verify(null, data, key, signature);\n} catch {\n  ok = false;\n}",
+    "options": [
+      "createPublicKey rzuca wyjątek asynchronicznie, więc synchroniczny try/catch go nie łapie",
+      "OpenSSL bez callbacku hasła użył domyślnego, który synchronicznie czeka na hasło z terminala lub stdin — odczyt nigdy nie wraca, więc try/catch nic nie daje",
+      "Node.js próbuje odszyfrować klucz w puli wątków i wyczerpuje ją, blokując operacje na plikach",
+      "Klucz z nagłówkiem ENCRYPTED wywołuje nieskończoną pętlę w V8"
+    ],
+    "correct": 1,
+    "explanation": "CVE-2026-143948 (high): przy parsowaniu publicznych kluczy i certyfikatów PEM Node.js nie przekazywał OpenSSL callbacku hasła, więc OpenSSL użył PEM_def_callback(), który wypisuje prośbę o hasło i synchronicznie czyta z terminala lub stdin. Gdy stdin to bezczynny pipe (domyślnie w child_process.spawn()) albo podłączona konsola, odczyt nie wraca i pętla zdarzeń stoi. try/catch nie pomaga, bo nie ma wyjątku. Poprawka jest w 22.24.0, 24.24.0 i 26.15.0.",
+    "source_url": "https://nodejs.org/en/blog/vulnerability/december-2026-security-releases",
+    "added_on": "2026-12-11"
+  },
+  {
+    "id": "nodejs-mid-077",
+    "topic": "upgrades-and-security",
+    "kind": "single_choice",
+    "prompt": "Adres proxy w zmiennej środowiskowej zawiera hasło z niezakodowanym znakiem „/” i nie daje się sparsować. Node.js zgłasza ERR_PROXY_INVALID_CONFIG. Co poprawiło grudniowe wydanie bezpieczeństwa (CVE-2026-144275) w tej sytuacji?",
+    "options": [
+      "Node.js zaczął automatycznie kodować znaki specjalne w haśle proxy",
+      "Błąd ERR_PROXY_INVALID_CONFIG został zastąpiony cichym pominięciem proxy",
+      "Dane logowania do proxy nie trafiają już do treści komunikatu błędu — wcześniej wyciek był możliwy, bo redakcja obsługiwała tylko prosty zapis //user:pass@",
+      "Node.js odrzuca teraz każdy adres proxy, który zawiera dane logowania"
+    ],
+    "correct": 2,
+    "explanation": "To niepełna poprawka wcześniejszego CVE: funkcja redactProxyUrl() usuwała dane logowania tylko między dosłownym // a @, bez / pomiędzy. Niezakodowany /, \\, ?, # albo nowa linia w danych logowania, separator http:/ albo brak schematu zostawiały login i hasło w komunikatach ERR_PROXY_INVALID_CONFIG. Takie komunikaty trafiają na stderr, do logów kontenerów i systemów agregacji logów.",
+    "source_url": "https://nodejs.org/en/blog/vulnerability/december-2026-security-releases",
+    "added_on": "2026-12-11"
   }
 ]

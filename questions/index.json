@@ -4680,6 +4680,14 @@
     "added_on": "2026-11-27"
   },
   {
+    "id": "nodejs-junior-021",
+    "technology": "nodejs",
+    "level": "junior",
+    "topic": "upgrades-and-security",
+    "kind": "single_choice",
+    "added_on": "2026-12-11"
+  },
+  {
     "id": "nodejs-mid-001",
     "technology": "nodejs",
     "level": "mid",
@@ -5280,6 +5288,22 @@
     "added_on": "2026-12-01"
   },
   {
+    "id": "nodejs-mid-076",
+    "technology": "nodejs",
+    "level": "mid",
+    "topic": "upgrades-and-security",
+    "kind": "single_choice",
+    "added_on": "2026-12-11"
+  },
+  {
+    "id": "nodejs-mid-077",
+    "technology": "nodejs",
+    "level": "mid",
+    "topic": "upgrades-and-security",
+    "kind": "single_choice",
+    "added_on": "2026-12-11"
+  },
+  {
     "id": "nodejs-senior-001",
     "technology": "nodejs",
     "level": "senior",
@@ -5798,6 +5822,30 @@
     "topic": "diagnostics-and-resilience",
     "kind": "single_choice",
     "added_on": "2026-12-01"
+  },
+  {
+    "id": "nodejs-senior-066",
+    "technology": "nodejs",
+    "level": "senior",
+    "topic": "upgrades-and-security",
+    "kind": "single_choice",
+    "added_on": "2026-12-11"
+  },
+  {
+    "id": "nodejs-senior-067",
+    "technology": "nodejs",
+    "level": "senior",
+    "topic": "upgrades-and-security",
+    "kind": "single_choice",
+    "added_on": "2026-12-11"
+  },
+  {
+    "id": "nodejs-senior-068",
+    "technology": "nodejs",
+    "level": "senior",
+    "topic": "upgrades-and-security",
+    "kind": "single_choice",
+    "added_on": "2026-12-11"
   },
   {
     "id": "react-junior-001",
@@ -7232,6 +7280,46 @@
     "added_on": "2026-12-06"
   },
   {
+    "id": "testing-mid-029",
+    "technology": "testing",
+    "level": "mid",
+    "topic": "test-runner-upgrades",
+    "kind": "single_choice",
+    "added_on": "2026-12-11"
+  },
+  {
+    "id": "testing-mid-030",
+    "technology": "testing",
+    "level": "mid",
+    "topic": "test-runner-upgrades",
+    "kind": "single_choice",
+    "added_on": "2026-12-11"
+  },
+  {
+    "id": "testing-mid-031",
+    "technology": "testing",
+    "level": "mid",
+    "topic": "test-runner-upgrades",
+    "kind": "single_choice",
+    "added_on": "2026-12-11"
+  },
+  {
+    "id": "testing-mid-032",
+    "technology": "testing",
+    "level": "mid",
+    "topic": "test-runner-upgrades",
+    "kind": "single_choice",
+    "added_on": "2026-12-11"
+  },
+  {
+    "id": "testing-mid-033",
+    "technology": "testing",
+    "level": "mid",
+    "topic": "test-runner-upgrades",
+    "kind": "single_choice",
+    "added_on": "2026-12-11"
+  },
+  {
     "id": "testing-senior-001",
     "technology": "testing",
     "level": "senior",
@@ -7366,6 +7454,22 @@
     "topic": "test-infrastructure",
     "kind": "single_choice",
     "added_on": "2026-12-10"
+  },
+  {
+    "id": "testing-senior-018",
+    "technology": "testing",
+    "level": "senior",
+    "topic": "test-infrastructure",
+    "kind": "single_choice",
+    "added_on": "2026-12-11"
+  },
+  {
+    "id": "testing-senior-019",
+    "technology": "testing",
+    "level": "senior",
+    "topic": "parallel-tests",
+    "kind": "single_choice",
+    "added_on": "2026-12-11"
   },
   {
     "id": "typescript-junior-001",
@@ -8230,6 +8334,22 @@
     "topic": "reactivity-in-depth",
     "kind": "single_choice",
     "added_on": "2026-12-06"
+  },
+  {
+    "id": "vue-mid-026",
+    "technology": "vue",
+    "level": "mid",
+    "topic": "reactivity-in-depth",
+    "kind": "single_choice",
+    "added_on": "2026-12-11"
+  },
+  {
+    "id": "vue-mid-027",
+    "technology": "vue",
+    "level": "mid",
+    "topic": "components-in-depth",
+    "kind": "single_choice",
+    "added_on": "2026-12-11"
   },
   {
     "id": "vue-senior-001",
