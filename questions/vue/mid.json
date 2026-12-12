@@ -449,5 +449,22 @@
     "explanation": "Przy dynamicznej nazwie kompilator nie wie, czy .right oznacza przycisk myszy, czy strzałkę, więc owija handler w withKeys(withModifiers(fn, [\"right\"]), [\"right\"]). Do 3.5.46 withKeys odrzucał zdarzenia bez właściwości key, a MouseEvent jej nie ma — handler nigdy się nie uruchamiał. 3.5.47 przepuszcza zdarzenia bez key, gdy modyfikatory zawierają left lub right, a sprawdzenie przycisku zostawia withModifiers.",
     "source_url": "https://github.com/vuejs/core/pull/16183",
     "added_on": "2026-12-11"
+  },
+  {
+    "id": "vue-mid-028",
+    "topic": "reactivity-in-depth",
+    "kind": "single_choice",
+    "prompt": "Vue 3.5.47. Czy callback się wywoła po przypisaniu state.a, i jak było w 3.5.46?",
+    "code": "const state = reactive({ a: { b: 1 } })\n\nwatch([state], cb, { deep: 1 })\n\nstate.a = { b: 2 }",
+    "options": [
+      "W 3.5.47 tak; w 3.5.46 nie, bo pierwszy poziom deep zużywała tablica źródeł",
+      "W obu wersjach tak, bo reactive() jako źródło zawsze jest obserwowane głęboko",
+      "W obu wersjach nie — deep: 1 obserwuje tylko zamianę całego state",
+      "W 3.5.47 tylko po zmianie state.a.b; samo przypisanie state.a nie wywołuje cb"
+    ],
+    "correct": 0,
+    "explanation": "Przy wielu źródłach getter zwraca tablicę ich wartości, a traverse do 3.5.46 liczył tę tablicę jako pierwszy poziom głębokości. Przez to watch([state], cb, { deep: 1 }) widział o jeden poziom mniej niż watch(state, cb, { deep: 1 }). Od 3.5.47 przy wielu źródłach przechodzenie zaczyna się od depth + 1, więc deep dotyczy każdego źródła osobno. deep: true nadal oznacza nieskończoną głębokość.",
+    "source_url": "https://github.com/vuejs/core/pull/15959",
+    "added_on": "2026-12-12"
   }
 ]

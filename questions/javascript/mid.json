@@ -751,5 +751,72 @@
     "explanation": "setMonth() zachowuje dzień miesiąca i przelicza nadmiar. 31 lutego 2026 (luty ma 28 dni) to 3 marca, więc getMonth() zwraca 2, a getDate() 3. MDN pokazuje ten sam efekt: 31 sierpnia 2016 po setMonth(1) staje się 2 marca. Przy dodawaniu miesięcy trzeba samemu przyciąć dzień do długości miesiąca docelowego.",
     "source_url": "https://github.com/mdn/content/blob/main/files/en-us/web/javascript/reference/global_objects/date/setmonth/index.md",
     "added_on": "2026-12-07"
+  },
+  {
+    "id": "javascript-mid-046",
+    "topic": "data-and-iteration",
+    "kind": "single_choice",
+    "prompt": "Co wypisze ten kod?",
+    "code": "const a = new Set([1, 2, 3]);\nconst b = new Set([4, 3, 5]);\n\nconsole.log(a.symmetricDifference(b));",
+    "options": [
+      "Set(4) {1, 2, 4, 5}",
+      "Set(1) {3}",
+      "Set(5) {1, 2, 3, 4, 5}",
+      "Set(2) {1, 2}"
+    ],
+    "correct": 0,
+    "explanation": "symmetricDifference() zwraca nowy Set z elementami, które są w jednym ze zbiorów, ale nie w obu — tu 3 odpada. Kolejność: najpierw elementy z this, potem z argumentu. {3} to wynik intersection(), {1, 2, 3, 4, 5} — union(), a {1, 2} — difference().",
+    "source_url": "https://github.com/mdn/content/blob/main/files/en-us/web/javascript/reference/global_objects/set/symmetricdifference/index.md",
+    "added_on": "2026-12-12"
+  },
+  {
+    "id": "javascript-mid-047",
+    "topic": "data-and-iteration",
+    "kind": "single_choice",
+    "prompt": "Co się stanie po uruchomieniu tego kodu?",
+    "code": "const tags = new Set(['js', 'css']);\n\nconsole.log(tags.union(['css', 'html']));",
+    "options": [
+      "TypeError — tablica nie jest obiektem set-like (nie ma size ani has())",
+      "Set(3) {'js', 'css', 'html'}",
+      "Set(4) {'js', 'css', 0, 1} — union() bierze elementy z keys() tablicy",
+      "Set(2) {'js', 'css'} — argument, który nie jest Setem, jest ignorowany"
+    ],
+    "correct": 0,
+    "explanation": "Metody złożenia zbiorów (union, intersection, difference itd.) przyjmują jako argument obiekt set-like: z liczbową właściwością size oraz metodami has() i keys(). Tablica nie ma size ani has(), więc dostajesz TypeError. Działa np. Map (zachowuje się jak zbiór kluczy) albo new Set(['css', 'html']).",
+    "source_url": "https://github.com/mdn/content/blob/main/files/en-us/web/javascript/reference/global_objects/set/index.md",
+    "added_on": "2026-12-12"
+  },
+  {
+    "id": "javascript-mid-048",
+    "topic": "data-and-iteration",
+    "kind": "single_choice",
+    "prompt": "Co wypisze ten kod?",
+    "code": "const a = [1, 2, 3];\n\nconsole.log(a.with(-1, 9));\nconsole.log(a);\nconsole.log(a.with(3, 4));",
+    "options": [
+      "[1, 2, 9], potem [1, 2, 3], potem RangeError",
+      "[1, 2, 9], potem [1, 2, 9], potem [1, 2, 9, 4]",
+      "[1, 2, 3, 9], potem [1, 2, 3], potem [1, 2, 3, 4]",
+      "RangeError już w pierwszej linii, bo indeks nie może być ujemny"
+    ],
+    "correct": 0,
+    "explanation": "with() zwraca nową tablicę z podmienionym elementem i nie zmienia oryginału. Ujemny indeks liczy się od końca, więc -1 to ostatni element. W przeciwieństwie do a[3] = 4, które wydłuża tablicę, with() rzuca RangeError, gdy indeks po normalizacji wychodzi poza zakres (index >= length albo index < -length).",
+    "source_url": "https://github.com/mdn/content/blob/main/files/en-us/web/javascript/reference/global_objects/array/with/index.md",
+    "added_on": "2026-12-12"
+  },
+  {
+    "id": "javascript-mid-049",
+    "topic": "async-patterns",
+    "kind": "single_choice",
+    "prompt": "Co zwraca Promise.withResolvers()?",
+    "options": [
+      "Zwykły obiekt { promise, resolve, reject } — nową obietnicę i funkcje, które ją rozstrzygają",
+      "Tablicę [promise, resolve, reject]",
+      "Obietnicę, która rozstrzyga się obiektem { resolve, reject }",
+      "Obiekt { promise, resolve, reject }, w którym promise jest już rozwiązana wartością undefined"
+    ],
+    "correct": 0,
+    "explanation": "Promise.withResolvers() zwraca zwykły obiekt z nową, oczekującą obietnicą i dwiema funkcjami odpowiadającymi parametrom executora z new Promise((resolve, reject) => …). To odpowiednik ręcznego wyciągania resolve i reject do zmiennych poza executorem — przydaje się, gdy obietnicę rozstrzyga ktoś inny, np. handler zdarzenia.",
+    "source_url": "https://github.com/mdn/content/blob/main/files/en-us/web/javascript/reference/global_objects/promise/withresolvers/index.md",
+    "added_on": "2026-12-12"
   }
 ]

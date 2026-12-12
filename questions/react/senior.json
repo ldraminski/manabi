@@ -343,5 +343,22 @@
     "explanation": "Wartość zwróconą przez browser() można podać jako powód przerwania renderu serwerowego. React zostawia wtedy oczekujące granice Suspense w stanie fallback i dokańcza je w przeglądarce. Taki powód nie wywołuje onError ani onRecoverableError z hydrateRoot — zamiast tego każda odzyskana granica jest zgłaszana do onBrowserBailout. Dla API przyjmujących AbortSignal przekazuje się browser() jako powód do AbortController.abort().",
     "source_url": "https://github.com/reactjs/react.dev/blob/main/src/content/reference/react-dom/browser.md",
     "added_on": "2026-12-03"
+  },
+  {
+    "id": "react-senior-022",
+    "topic": "server-and-client",
+    "kind": "single_choice",
+    "prompt": "Server Component. Ktoś chciał, żeby zapytanie było anulowane po zakończeniu renderowania, i przeniósł fetch na poziom modułu. Co się stanie?",
+    "code": "import { cacheSignal } from 'react';\n\nconst response = fetch(url, { signal: cacheSignal() });\n\nasync function Component() {\n  await response;\n}",
+    "options": [
+      "Poza renderowaniem cacheSignal() zwraca null, więc fetch nie ma sygnału i nie zostanie przerwany po zakończeniu renderowania",
+      "Zapytanie zostanie przerwane po zakończeniu pierwszego renderowania Component",
+      "React rzuci błąd, bo cacheSignal() można wywołać tylko wewnątrz cache()",
+      "cacheSignal() zwróci sygnał przerwany od razu, więc fetch natychmiast się nie powiedzie"
+    ],
+    "correct": 0,
+    "explanation": "cacheSignal() zwraca AbortSignal tylko wtedy, gdy jest wywołany w trakcie renderowania Server Componentu; poza renderowaniem zwraca null. Sygnał jest przerywany, gdy React skończy renderowanie — z sukcesem, przez abort albo z błędem. Żeby anulować zapytanie, trzeba wywołać fetch z cacheSignal() wewnątrz komponentu (np. przez cache(fetch)).",
+    "source_url": "https://github.com/reactjs/react.dev/blob/main/src/content/reference/react/cacheSignal.md",
+    "added_on": "2026-12-12"
   }
 ]

@@ -298,5 +298,21 @@
     "explanation": "Subgrid przejmuje ścieżki rodzica razem z odstępami: gap, column-gap i row-gap rodzica dają te same odstępy w subgridzie. To zachowanie domyślne — ustawienie gap (np. row-gap: 0) na kontenerze subgridu je nadpisuje.",
     "source_url": "https://github.com/mdn/content/blob/main/files/en-us/web/css/guides/grid_layout/subgrid/index.md",
     "added_on": "2026-12-05"
+  },
+  {
+    "id": "css-senior-019",
+    "topic": "css-production",
+    "kind": "single_choice",
+    "prompt": "W arkuszu jest :root { interpolate-size: allow-keywords; }, a panel ma transition: height 0.3s. Która zmiana wysokości zostanie płynnie animowana?",
+    "options": [
+      "height: 0 → height: auto",
+      "height: auto → height: max-content",
+      "height: min-content → height: fit-content",
+      "Żadna — interpolate-size działa tylko z @keyframes"
+    ],
+    "correct": 0,
+    "explanation": "interpolate-size: allow-keywords pozwala interpolować między wartością <length-percentage> a rozmiarem wewnętrznym (auto, min-content, max-content, fit-content). Nie włącza animacji między dwiema wartościami wewnętrznymi — jeden koniec musi być długością lub procentem. Właściwość jest dziedziczona, więc ustawienie jej na :root działa w całym dokumencie, zarówno dla przejść, jak i animacji.",
+    "source_url": "https://github.com/mdn/content/blob/main/files/en-us/web/css/reference/properties/interpolate-size/index.md",
+    "added_on": "2026-12-12"
   }
 ]

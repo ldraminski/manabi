@@ -615,5 +615,55 @@
     "explanation": "getComputedStyle() zwraca wartości rozwiązane (resolved), a dla width po layoucie jest to wartość użyta w pikselach. computedStyleMap() zwraca wartości obliczone (computed) jako obiekty CSS Typed OM — dla procentowej szerokości to wciąż 50%.",
     "source_url": "https://github.com/mdn/content/blob/main/files/en-us/web/api/element/computedstylemap/index.md",
     "added_on": "2026-12-02"
+  },
+  {
+    "id": "css-mid-038",
+    "topic": "css-functions",
+    "kind": "single_choice",
+    "prompt": "Użytkownik ma w systemie ciemny motyw. Ani CSS, ani <meta name=\"color-scheme\"> nie ustawiają schematu kolorów. Jaki kolor tekstu dostanie body?",
+    "code": "body {\n  color: light-dark(black, white);\n}",
+    "options": [
+      "black — bez color-scheme: light dark strona używa jasnego schematu, więc light-dark() zwraca pierwszą wartość",
+      "white — light-dark() zawsze czyta preferencję systemu",
+      "Kolor domyślny przeglądarki, bo deklaracja jest niepoprawna bez color-scheme",
+      "Raz black, raz white, zależnie od tła rodzica"
+    ],
+    "correct": 0,
+    "explanation": "light-dark() wybiera wartość według aktywnego schematu kolorów elementu, a nie bezpośrednio według prefers-color-scheme. Żeby mogła wybrać wartość dla ciemnego motywu, color-scheme musi mieć wartość light dark (zwykle na :root). Bez tego używany jest schemat jasny i funkcja zwraca pierwszy argument.",
+    "source_url": "https://github.com/mdn/content/blob/main/files/en-us/web/css/reference/values/color_value/light-dark/index.md",
+    "added_on": "2026-12-12"
+  },
+  {
+    "id": "css-mid-039",
+    "topic": "css-production",
+    "kind": "single_choice",
+    "prompt": "Nagłówki i długie akapity dostały text-wrap: balance. W Chromium nagłówki są ładnie wyrównane, ale 15-linijkowy akapit wygląda jak bez tej właściwości. Dlaczego?",
+    "options": [
+      "balance działa tylko dla bloków o ograniczonej liczbie linii (w Chromium do sześciu); dla długiego tekstu lepsze jest text-wrap: pretty",
+      "balance działa tylko na elementach h1–h6",
+      "Akapit potrzebuje dodatkowo text-align: justify",
+      "balance działa tylko z white-space: nowrap"
+    ],
+    "correct": 0,
+    "explanation": "Wyrównywanie liczby znaków w liniach jest kosztowne, więc przeglądarki stosują text-wrap: balance tylko do krótkich bloków: Chromium do sześciu linii, Firefox do dziesięciu. To wartość dla nagłówków, podpisów i cytatów. Dla dłuższych tekstów jest text-wrap: pretty, które poprawia łamanie, ale kosztuje więcej czasu renderowania.",
+    "source_url": "https://github.com/mdn/content/blob/main/files/en-us/web/css/reference/properties/text-wrap/index.md",
+    "added_on": "2026-12-12"
+  },
+  {
+    "id": "css-mid-040",
+    "topic": "css-production",
+    "kind": "single_choice",
+    "prompt": "Pole komentarza ma rosnąć razem z tekstem, ale na start mieć wysokość mniej więcej trzech linii. Dlaczego rows=\"3\" nie działa i jak to poprawić?",
+    "code": "<textarea rows=\"3\"></textarea>\n\ntextarea {\n  field-sizing: content;\n}",
+    "options": [
+      "Przy field-sizing: content atrybuty rows i cols nie mają wpływu; minimalny rozmiar ustawia się w CSS, np. min-height: 3lh",
+      "rows działa tylko z field-sizing: fixed, więc trzeba ustawić height: 3lh",
+      "Trzeba dodać atrybut wrap=\"hard\", żeby textarea liczyła wiersze",
+      "rows działa, ale dopiero po wpisaniu pierwszego znaku"
+    ],
+    "correct": 0,
+    "explanation": "rows i cols zmieniają domyślny preferowany rozmiar textarea, a field-sizing: content go zastępuje, więc te atrybuty przestają działać. Dokumentacja zaleca łączenie field-sizing: content z min-width/min-height i max-width/max-height. Stała height (lub width) z powrotem narzuciłaby stały rozmiar i pole by nie rosło.",
+    "source_url": "https://github.com/mdn/content/blob/main/files/en-us/web/css/reference/properties/field-sizing/index.md",
+    "added_on": "2026-12-12"
   }
 ]

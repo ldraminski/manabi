@@ -2048,6 +2048,30 @@
     "added_on": "2026-12-02"
   },
   {
+    "id": "css-mid-038",
+    "technology": "css",
+    "level": "mid",
+    "topic": "css-functions",
+    "kind": "single_choice",
+    "added_on": "2026-12-12"
+  },
+  {
+    "id": "css-mid-039",
+    "technology": "css",
+    "level": "mid",
+    "topic": "css-production",
+    "kind": "single_choice",
+    "added_on": "2026-12-12"
+  },
+  {
+    "id": "css-mid-040",
+    "technology": "css",
+    "level": "mid",
+    "topic": "css-production",
+    "kind": "single_choice",
+    "added_on": "2026-12-12"
+  },
+  {
     "id": "css-senior-001",
     "technology": "css",
     "level": "senior",
@@ -2190,6 +2214,14 @@
     "topic": "layout-in-depth",
     "kind": "single_choice",
     "added_on": "2026-12-05"
+  },
+  {
+    "id": "css-senior-019",
+    "technology": "css",
+    "level": "senior",
+    "topic": "css-production",
+    "kind": "single_choice",
+    "added_on": "2026-12-12"
   },
   {
     "id": "git-junior-001",
@@ -2792,6 +2824,22 @@
     "added_on": "2026-11-15"
   },
   {
+    "id": "git-senior-019",
+    "technology": "git",
+    "level": "senior",
+    "topic": "advanced-tools",
+    "kind": "single_choice",
+    "added_on": "2026-12-12"
+  },
+  {
+    "id": "git-senior-020",
+    "technology": "git",
+    "level": "senior",
+    "topic": "advanced-tools",
+    "kind": "single_choice",
+    "added_on": "2026-12-12"
+  },
+  {
     "id": "html-junior-001",
     "technology": "html",
     "level": "junior",
@@ -3142,6 +3190,22 @@
     "topic": "headings",
     "kind": "single_choice",
     "added_on": "2026-11-29"
+  },
+  {
+    "id": "html-mid-024",
+    "technology": "html",
+    "level": "mid",
+    "topic": "html-in-depth",
+    "kind": "single_choice",
+    "added_on": "2026-12-12"
+  },
+  {
+    "id": "html-mid-025",
+    "technology": "html",
+    "level": "mid",
+    "topic": "html-in-depth",
+    "kind": "single_choice",
+    "added_on": "2026-12-12"
   },
   {
     "id": "html-senior-001",
@@ -3870,6 +3934,38 @@
     "topic": "dates",
     "kind": "single_choice",
     "added_on": "2026-12-07"
+  },
+  {
+    "id": "javascript-mid-046",
+    "technology": "javascript",
+    "level": "mid",
+    "topic": "data-and-iteration",
+    "kind": "single_choice",
+    "added_on": "2026-12-12"
+  },
+  {
+    "id": "javascript-mid-047",
+    "technology": "javascript",
+    "level": "mid",
+    "topic": "data-and-iteration",
+    "kind": "single_choice",
+    "added_on": "2026-12-12"
+  },
+  {
+    "id": "javascript-mid-048",
+    "technology": "javascript",
+    "level": "mid",
+    "topic": "data-and-iteration",
+    "kind": "single_choice",
+    "added_on": "2026-12-12"
+  },
+  {
+    "id": "javascript-mid-049",
+    "technology": "javascript",
+    "level": "mid",
+    "topic": "async-patterns",
+    "kind": "single_choice",
+    "added_on": "2026-12-12"
   },
   {
     "id": "javascript-senior-001",
@@ -6440,6 +6536,14 @@
     "added_on": "2026-12-03"
   },
   {
+    "id": "react-senior-022",
+    "technology": "react",
+    "level": "senior",
+    "topic": "server-and-client",
+    "kind": "single_choice",
+    "added_on": "2026-12-12"
+  },
+  {
     "id": "rest-api-junior-001",
     "technology": "rest-api",
     "level": "junior",
@@ -6752,6 +6856,22 @@
     "added_on": "2026-12-06"
   },
   {
+    "id": "rest-api-mid-019",
+    "technology": "rest-api",
+    "level": "mid",
+    "topic": "http-in-depth",
+    "kind": "single_choice",
+    "added_on": "2026-12-12"
+  },
+  {
+    "id": "rest-api-mid-020",
+    "technology": "rest-api",
+    "level": "mid",
+    "topic": "http-in-depth",
+    "kind": "single_choice",
+    "added_on": "2026-12-12"
+  },
+  {
     "id": "rest-api-senior-001",
     "technology": "rest-api",
     "level": "senior",
@@ -6894,6 +7014,30 @@
     "topic": "http-at-scale",
     "kind": "single_choice",
     "added_on": "2026-11-28"
+  },
+  {
+    "id": "rest-api-senior-019",
+    "technology": "rest-api",
+    "level": "senior",
+    "topic": "http-at-scale",
+    "kind": "single_choice",
+    "added_on": "2026-12-12"
+  },
+  {
+    "id": "rest-api-senior-020",
+    "technology": "rest-api",
+    "level": "senior",
+    "topic": "http-at-scale",
+    "kind": "single_choice",
+    "added_on": "2026-12-12"
+  },
+  {
+    "id": "rest-api-senior-021",
+    "technology": "rest-api",
+    "level": "senior",
+    "topic": "caching-at-scale",
+    "kind": "single_choice",
+    "added_on": "2026-12-12"
   },
   {
     "id": "testing-junior-001",
@@ -8350,6 +8494,14 @@
     "topic": "components-in-depth",
     "kind": "single_choice",
     "added_on": "2026-12-11"
+  },
+  {
+    "id": "vue-mid-028",
+    "technology": "vue",
+    "level": "mid",
+    "topic": "reactivity-in-depth",
+    "kind": "single_choice",
+    "added_on": "2026-12-12"
   },
   {
     "id": "vue-senior-001",

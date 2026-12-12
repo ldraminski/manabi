@@ -292,5 +292,39 @@
     "explanation": "MDN podaje wprost: odpowiedź 410 jest cache'owalna domyślnie. Bez jawnego Cache-Control cache może sam wyliczyć czas świeżości i serwować 410 po przywróceniu zasobu. Jeśli usunięcie może być odwracalne, użyj 404 albo ustaw krótki czas życia w Cache-Control.",
     "source_url": "https://github.com/mdn/content/blob/main/files/en-us/web/http/reference/status/410/index.md",
     "added_on": "2026-12-06"
+  },
+  {
+    "id": "rest-api-mid-019",
+    "topic": "http-in-depth",
+    "kind": "single_choice",
+    "prompt": "Serwer obsługuje ETagi. Aktualny ETag zasobu to \"xyz\", a zasób ostatnio zmieniono 1 grudnia. Klient wysyła poniższe żądanie. Co powinien odpowiedzieć serwer?",
+    "code": "GET /articles/7 HTTP/1.1\nIf-None-Match: \"abc\"\nIf-Modified-Since: Fri, 04 Dec 2026 10:00:00 GMT",
+    "options": [
+      "200 OK z pełną treścią — If-None-Match ma pierwszeństwo, a ETag się nie zgadza, więc If-Modified-Since jest ignorowany",
+      "304 Not Modified — zasób nie zmienił się od daty z If-Modified-Since",
+      "412 Precondition Failed — jeden z warunków jest spełniony, a drugi nie",
+      "400 Bad Request — nie wolno wysyłać obu nagłówków naraz"
+    ],
+    "correct": 0,
+    "explanation": "Gdy żądanie zawiera If-None-Match, serwer, który go obsługuje, ignoruje If-Modified-Since. ETag \"abc\" różni się od aktualnego \"xyz\", więc warunek If-None-Match jest spełniony i serwer odsyła 200 z nową wersją. 412 dotyczy warunków If-Match i If-Unmodified-Since, a dla GET z If-None-Match niespełniony warunek kończy się 304.",
+    "source_url": "https://github.com/mdn/content/blob/main/files/en-us/web/http/reference/headers/if-modified-since/index.md",
+    "added_on": "2026-12-12"
+  },
+  {
+    "id": "rest-api-mid-020",
+    "topic": "http-in-depth",
+    "kind": "single_choice",
+    "prompt": "Plik ma 800 bajtów, a serwer obsługuje żądania zakresowe. Klient wysyła poniższe żądanie. Jaka odpowiedź jest właściwa?",
+    "code": "GET /files/prose.txt HTTP/1.1\nRange: bytes=1000-1999",
+    "options": [
+      "416 Range Not Satisfiable z nagłówkiem Content-Range: bytes */800",
+      "206 Partial Content z pustym ciałem i Content-Range: bytes 1000-1999/800",
+      "400 Bad Request, bo nagłówek Range jest niepoprawny składniowo",
+      "404 Not Found, bo żądany fragment pliku nie istnieje"
+    ],
+    "correct": 0,
+    "explanation": "Zakres jest poprawny składniowo, ale zaczyna się za końcem pliku, więc nie da się go obsłużyć. Serwer odpowiada 416 i podaje w Content-Range gwiazdkę oraz aktualną długość zasobu (bytes */800), żeby klient wiedział, ile bajtów jest dostępnych. Przeglądarka zwykle uznaje wtedy pobieranie za niewznawialne albo pobiera cały plik bez Range.",
+    "source_url": "https://github.com/mdn/content/blob/main/files/en-us/web/http/reference/status/416/index.md",
+    "added_on": "2026-12-12"
   }
 ]

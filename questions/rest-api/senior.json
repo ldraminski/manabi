@@ -286,5 +286,56 @@
     "explanation": "Polityka referera wpływa też na Origin. Żądania GET i HEAD oraz w trybie cors, websocket i webtransport zawsze dostają prawdziwy origin. Dla innych, np. wysłania formularza (tryb navigate), przy no-referrer przeglądarka ustawia Origin: null. fetch domyślnie działa w trybie cors, więc wysyła prawdziwy origin. Ochrona oparta na Origin musi uwzględniać ten przypadek.",
     "source_url": "https://github.com/mdn/content/blob/main/files/en-us/web/http/reference/headers/referrer-policy/index.md",
     "added_on": "2026-11-28"
+  },
+  {
+    "id": "rest-api-senior-019",
+    "topic": "http-at-scale",
+    "kind": "single_choice",
+    "prompt": "Po wylogowaniu endpoint https://example.com/logout odpowiada nagłówkiem poniżej. Mimo to w przeglądarce zostają ciasteczka i localStorage. Dlaczego?",
+    "code": "Clear-Site-Data: cookies, storage",
+    "options": [
+      "Dyrektywy muszą być w cudzysłowach (\"cookies\", \"storage\"); bez nich są niepoprawne i przeglądarka je pomija",
+      "Clear-Site-Data działa tylko w odpowiedzi na żądanie POST",
+      "Przeglądarka czyści dane dopiero po zamknięciu wszystkich kart z tą witryną",
+      "Trzeba dodać \"*\", bo pojedyncze dyrektywy czyszczą tylko cache"
+    ],
+    "correct": 0,
+    "explanation": "Każda dyrektywa Clear-Site-Data musi być zapisana jako quoted-string, np. Clear-Site-Data: \"cookies\", \"storage\". Dyrektywa bez cudzysłowów jest niepoprawna. Nagłówek działa też tylko w bezpiecznym kontekście (HTTPS). Metoda żądania nie ma znaczenia, a \"cookies\" i \"storage\" działają samodzielnie — \"*\" to tylko skrót dla wszystkich typów.",
+    "source_url": "https://github.com/mdn/content/blob/main/files/en-us/web/http/reference/headers/clear-site-data/index.md",
+    "added_on": "2026-12-12"
+  },
+  {
+    "id": "rest-api-senior-020",
+    "topic": "http-at-scale",
+    "kind": "single_choice",
+    "prompt": "Aplikacja działa na https://app.example.com, a sklep na https://shop.example.com; każda ustawia własne ciasteczka. Wylogowanie w aplikacji zwraca nagłówek poniżej. Co stanie się z ciasteczkami sklepu?",
+    "code": "Clear-Site-Data: \"cookies\"",
+    "options": [
+      "Też zostaną usunięte — \"cookies\" czyści ciasteczka całej domeny rejestrowalnej example.com, razem z subdomenami",
+      "Zostaną, bo Clear-Site-Data czyści dane tylko dla dokładnego originu odpowiedzi",
+      "Zostaną usunięte tylko ciasteczka z atrybutem Domain=example.com",
+      "Zostaną usunięte tylko wtedy, gdy shop.example.com też odeśle Clear-Site-Data"
+    ],
+    "correct": 0,
+    "explanation": "Dla typu \"cookies\" Clear-Site-Data działa na całą domenę rejestrowalną, łącznie z subdomenami — odpowiedź z app.example.com usuwa też ciasteczka shop.example.com. Usuwane są również dane uwierzytelniania HTTP. Przy wspólnej domenie nadrzędnej trzeba to uwzględnić, zanim doda się ten nagłówek do wylogowania tylko jednej z aplikacji.",
+    "source_url": "https://github.com/mdn/content/blob/main/files/en-us/web/http/reference/headers/clear-site-data/index.md",
+    "added_on": "2026-12-12"
+  },
+  {
+    "id": "rest-api-senior-021",
+    "topic": "caching-at-scale",
+    "kind": "single_choice",
+    "prompt": "CDN obsługuje stale-if-error. Odpowiedź zapisano z nagłówkiem poniżej. Po 4500 s od zapisania przychodzi żądanie, a serwer źródłowy odpowiada 503. Co dostanie klient?",
+    "code": "Cache-Control: max-age=600, stale-if-error=3600",
+    "options": [
+      "503 — okno stale-if-error skończyło się po 4200 s (600 + 3600), więc CDN przekazuje błąd",
+      "Przeterminowaną odpowiedź z cache, bo stale-if-error liczy się od chwili pierwszego błędu",
+      "Przeterminowaną odpowiedź z cache, bo przy 503 CDN zawsze może jej użyć",
+      "504 Gateway Timeout wygenerowany przez CDN"
+    ],
+    "correct": 0,
+    "explanation": "Odpowiedź jest świeża przez 600 s. Potem jest przeterminowana, ale przez kolejne 3600 s cache może jej użyć, gdy serwer źródłowy zwraca 500, 502, 503 lub 504. Po 4500 s to okno już minęło (skończyło się po 4200 s), więc klient dostaje błąd z serwera. Gdyby żądanie przyszło np. po 1000 s, CDN mógłby oddać przeterminowaną kopię zamiast 503.",
+    "source_url": "https://github.com/mdn/content/blob/main/files/en-us/web/http/reference/headers/cache-control/index.md",
+    "added_on": "2026-12-12"
   }
 ]

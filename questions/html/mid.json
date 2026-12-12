@@ -380,5 +380,39 @@
     "explanation": "headingoffset zmienia wyłącznie obliczony poziom nagłówka. Nazwa elementu, a więc selektory i domyślne style, zostaje bez zmian, podobnie rola ARIA heading. Jawny aria-level na nagłówku ma pierwszeństwo przed obliczonym poziomem.",
     "source_url": "https://github.com/mdn/content/blob/main/files/en-us/web/html/reference/global_attributes/headingoffset/index.md",
     "added_on": "2026-11-29"
+  },
+  {
+    "id": "html-mid-024",
+    "topic": "html-in-depth",
+    "kind": "single_choice",
+    "prompt": "Rozwinięcie odpowiedzi w FAQ jest ukryte przez hidden=\"until-found\". Wyszukiwanie w stronie (Ctrl+F) nie odsłania tekstu, a link do #answer-3 też go nie pokazuje. Co jest najbardziej prawdopodobną przyczyną?",
+    "code": "<span id=\"answer-3\" hidden=\"until-found\">\n  Zwroty przyjmujemy przez 30 dni.\n</span>",
+    "options": [
+      "Element ma display: inline (span); hidden until found nie odsłania elementów z display none, contents ani inline — trzeba np. display: block",
+      "hidden=\"until-found\" działa tylko na elemencie <details>",
+      "Trzeba nasłuchiwać beforematch i ręcznie usunąć atrybut hidden",
+      "Fragment URL nie może wskazywać na ukryty element, a Ctrl+F przeszukuje tylko widoczny tekst"
+    ],
+    "correct": 0,
+    "explanation": "Przeglądarki realizują hidden until found przez content-visibility: hidden, które wymaga zawierania układu (layout containment). Element z display none, contents albo inline nie zostanie odsłonięty przez wyszukiwanie ani nawigację do fragmentu. Dla blokowego elementu przeglądarka sama wywoła beforematch, usunie hidden i przewinie stronę — handler beforematch jest opcjonalny.",
+    "source_url": "https://github.com/mdn/content/blob/main/files/en-us/web/html/reference/global_attributes/hidden/index.md",
+    "added_on": "2026-12-12"
+  },
+  {
+    "id": "html-mid-025",
+    "topic": "html-in-depth",
+    "kind": "single_choice",
+    "prompt": "Przycisk ma bez JavaScriptu wywoływać na elemencie #player własną akcję „odśwież”, którą obsłużysz w handlerze CommandEvent. Jaką wartość musi mieć atrybut command?",
+    "code": "<button commandfor=\"player\" command=\"…\">Odśwież</button>",
+    "options": [
+      "--refresh",
+      "refresh",
+      "custom-refresh",
+      "toggle-popover"
+    ],
+    "correct": 0,
+    "explanation": "Wbudowane komendy to m.in. show-modal, close, request-close, show-popover, hide-popover i toggle-popover. Własne komendy muszą zaczynać się od dwóch myślników (np. --refresh) — wtedy przeglądarka wysyła CommandEvent do elementu wskazanego przez commandfor. Wartości bez tego prefiksu nie są traktowane jak własne komendy.",
+    "source_url": "https://github.com/mdn/content/blob/main/files/en-us/web/html/reference/elements/button/index.md",
+    "added_on": "2026-12-12"
   }
 ]
