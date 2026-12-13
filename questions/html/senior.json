@@ -308,5 +308,37 @@
     "explanation": "MDN: obrazki lazy znajdujące się w viewporcie mogą nie być jeszcze widoczne w chwili zdarzenia load, bo load zależy od obrazków ładowanych zachłannie — lazy nie są uwzględniane nawet w viewporcie. Przeglądarka ładuje je, gdy znajdą się w wyliczonej przez nią odległości od viewportu (bez czekania na przewinięcie), a odraczanie działa tylko przy włączonym JavaScripcie. Pomiar musi więc osobno czekać na zdarzenia load tych obrazków.",
     "source_url": "https://github.com/mdn/content/blob/main/files/en-us/web/html/reference/elements/img/index.md",
     "added_on": "2026-12-10"
+  },
+  {
+    "id": "html-senior-020",
+    "topic": "performance-and-security",
+    "kind": "single_choice",
+    "prompt": "Miniatury poniżej zgięcia mają loading=\"lazy\", srcset z deskryptorami w i sizes=\"auto\" — dobierają właściwy rozmiar. Ten sam znacznik skopiowano do obrazka hero na górze strony i usunięto loading=\"lazy\". Teraz hero pobiera za duży plik. Dlaczego?",
+    "options": [
+      "sizes=\"auto\" działa tylko z loading=\"lazy\"; bez tego przeglądarka nie może go użyć i bez innych wartości w sizes przyjmuje domyślne 100vw",
+      "sizes=\"auto\" zawsze wybiera największego kandydata z srcset",
+      "Bez loading=\"lazy\" przeglądarka ignoruje cały atrybut srcset",
+      "Obrazek hero musi mieć fetchpriority=\"high\", żeby sizes zadziałało"
+    ],
+    "correct": 0,
+    "explanation": "auto oznacza użycie rzeczywistej szerokości elementu po layoucie, dlatego jest poprawne tylko razem z loading=\"lazy\" — wtedy przy ładowaniu obrazka znany jest już CSS. Bez sizes domyślną wartością jest 100vw. Dla obrazka ładowanego od razu trzeba podać zwykłe source sizes; przy auto zaleca się też wartości zapasowe po przecinku oraz atrybuty width i height.",
+    "source_url": "https://github.com/mdn/content/blob/main/files/en-us/web/html/reference/elements/img/index.md",
+    "added_on": "2026-12-13"
+  },
+  {
+    "id": "html-senior-021",
+    "topic": "performance-and-security",
+    "kind": "single_choice",
+    "prompt": "Obrazek LCP używa srcset (400w, 800w, 1600w) i sizes. Żeby przyspieszyć jego ładowanie, w <head> dodano <link rel=\"preload\" as=\"image\" href=\"hero-1600.jpg\">. Na telefonach w zakładce Network widać dwa pobrania obrazka hero. Jak to poprawić?",
+    "options": [
+      "Dodać do <link> atrybut fetchpriority=\"low\"",
+      "Podać w <link> imagesrcset i imagesizes z tymi samymi wartościami co srcset i sizes obrazka",
+      "Zamienić rel=\"preload\" na rel=\"prefetch\"",
+      "Przenieść <link> na koniec <body>"
+    ],
+    "correct": 1,
+    "explanation": "Preload z samym href pobiera dokładnie ten plik, niezależnie od kandydata, którego <img> wybierze z srcset — na wąskim ekranie obrazek pobiera potem mniejszy wariant, a 1600 px idzie na marne. Atrybuty imagesrcset i imagesizes (tylko dla rel=\"preload\" i as=\"image\") mają składnię srcset i sizes, więc preload wybiera ten sam zasób co obrazek.",
+    "source_url": "https://github.com/mdn/content/blob/main/files/en-us/web/html/reference/elements/link/index.md",
+    "added_on": "2026-12-13"
   }
 ]

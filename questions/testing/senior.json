@@ -302,5 +302,37 @@
     "explanation": "'isolated' uruchamia ponowienia na końcu, po wszystkich innych testach, po jednym naraz w jednym workerze. Dokumentacja wprost podaje ten kompromis: mniej zakłóceń między ponawianymi testami a resztą zestawu kosztem dłuższego przebiegu. 'immediate' (domyślna) i 'deferred' pozwalają ponowieniom iść równolegle z innymi testami.",
     "source_url": "https://github.com/microsoft/playwright/blob/main/docs/src/test-api/class-testconfig.md",
     "added_on": "2026-12-11"
+  },
+  {
+    "id": "testing-senior-020",
+    "topic": "test-infrastructure",
+    "kind": "single_choice",
+    "prompt": "Playwright. Wspólny helper login(page) opakowuje kroki w test.step('login', …). Gdy logowanie się nie uda, raport wskazuje linię wewnątrz pliku helpera, a zespół chce widzieć miejsce wywołania login() w teście. Co zrobić?",
+    "options": [
+      "Przekazać do test.step opcję { box: true }",
+      "Zamienić asercje w helperze na expect.soft",
+      "Użyć test.step.skip zamiast test.step",
+      "Dodać adnotację przez test.info().annotations.push"
+    ],
+    "correct": 0,
+    "explanation": "Opcja box w test.step (domyślnie false) „pakuje” krok w raporcie: błędy rzucone wewnątrz kroku wskazują miejsce wywołania kroku, a nie jego wnętrze. Dokumentacja pokazuje to na przykładzie helpera login i dekoratora boxedStep.",
+    "source_url": "https://github.com/microsoft/playwright/blob/main/docs/src/test-api/class-test.md",
+    "added_on": "2026-12-13"
+  },
+  {
+    "id": "testing-senior-021",
+    "topic": "test-infrastructure",
+    "kind": "single_choice",
+    "prompt": "Vitest, domyślna konfiguracja update. Ktoś zmienił nazwę testu z toMatchSnapshot(). Lokalnie przebieg jest zielony i powstał nowy wpis w pliku .snap, ale na CI (process.env.CI jest ustawione) przebieg failuje. Dlaczego i co zrobić?",
+    "options": [
+      "Na CI snapshoty są zawsze nadpisywane, więc test porównuje się sam ze sobą; trzeba dodać --update=false",
+      "Na CI Vitest działa jak update: 'none' — nie zapisuje snapshotów i failuje m.in. na przestarzałych wpisach; usuń stary wpis lokalnie przez vitest -u i zacommituj .snap",
+      "Snapshoty działają tylko w trybie watch; na CI trzeba użyć toMatchInlineSnapshot",
+      "Plik .snap jest ignorowany na CI, dopóki nie doda się go do include"
+    ],
+    "correct": 1,
+    "explanation": "Przy update: false (domyślnie) Vitest wybiera tryb według środowiska: lokalnie działa jak 'new' (zapisuje nowe snapshoty, nie zmienia i nie usuwa przestarzałych), a na CI jak 'none' — nic nie zapisuje i failuje przy niezgodnych, brakujących i przestarzałych snapshotach. Po zmianie nazwy stary wpis zostaje przestarzały; -u (czyli 'all') aktualizuje zmienione i usuwa przestarzałe.",
+    "source_url": "https://github.com/vitest-dev/vitest/blob/main/docs/config/update.md",
+    "added_on": "2026-12-13"
   }
 ]

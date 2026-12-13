@@ -286,5 +286,22 @@
     "explanation": "TypeScript sam wnioskuje wariancję. Adnotacje in/out służą do rzadkich przypadków (np. cyklicznych typów), w których pomiar jest niedokładny, i są brane pod uwagę tylko przy porównaniu opartym na instancjach. Tu literał obiektu to typ anonimowy, więc porównanie jest strukturalne i adnotacja nie działa. To, który rodzaj porównania zostanie użyty, nie jest wyspecyfikowane i może się zmienić, dlatego adnotacja musi zgadzać się ze strukturalnym zachowaniem typu.",
     "source_url": "https://github.com/microsoft/TypeScript-Website/blob/v2/packages/documentation/copy/en/handbook-v2/Type%20Manipulation/Generics.md",
     "added_on": "2026-12-05"
+  },
+  {
+    "id": "typescript-senior-019",
+    "topic": "advanced-types",
+    "kind": "single_choice",
+    "prompt": "Plugin rozszerza interfejs z biblioteki drugą deklaracją, która jest scalana po oryginale. Jaki typ ma r?",
+    "code": "interface Formatter {\n  format(value: string): string;\n}\ninterface Formatter {\n  format(value: unknown): void;\n}\n\ndeclare const f: Formatter;\nconst r = f.format(\"abc\");",
+    "options": [
+      "string",
+      "void",
+      "string | void",
+      "Błąd: zduplikowana metoda format"
+    ],
+    "correct": 1,
+    "explanation": "Metody o tej samej nazwie w scalanych interfejsach stają się przeciążeniami, a grupy z późniejszej deklaracji trafiają na początek listy. Scalony typ to format(value: unknown): void, a potem format(value: string): string. Przy wywołaniu wybierane jest pierwsze pasujące przeciążenie, a \"abc\" pasuje do unknown, więc r ma typ void. Wyjątkiem są sygnatury z parametrem typu pojedynczego literału string — te przesuwają się na górę.",
+    "source_url": "https://github.com/microsoft/TypeScript-Website/blob/v2/packages/documentation/copy/en/reference/Declaration%20Merging.md",
+    "added_on": "2026-12-13"
   }
 ]

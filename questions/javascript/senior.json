@@ -314,5 +314,39 @@
     "explanation": "Metody pomocnicze iteratora są leniwe: produkują następną wartość dopiero na żądanie, dlatego działają z nieskończonymi iteratorami. toArray() prosi take o kolejne elementy, a filter pobiera ze źródła 1, 2 (pierwszy wynik), potem 3, 4 (drugi). Po zwróceniu limitu elementów take kończy iterację i wywołuje return() źródła, zamiast czytać dalej. Odpowiednik na tablicach musiałby najpierw zbudować całą tablicę, co przy nieskończonym źródle jest niemożliwe.",
     "source_url": "https://github.com/mdn/content/blob/main/files/en-us/web/javascript/reference/global_objects/iterator/take/index.md",
     "added_on": "2026-12-10"
+  },
+  {
+    "id": "javascript-senior-020",
+    "topic": "memory-and-concurrency",
+    "kind": "single_choice",
+    "prompt": "Cache metadanych używa WeakMap z symbolami jako kluczami. Co się stanie?",
+    "code": "const meta = new WeakMap();\nmeta.set(Symbol(\"user\"), { ttl: 60 });\nmeta.set(Symbol.for(\"user\"), { ttl: 60 });",
+    "options": [
+      "Obie linie działają; symbole to jedyne prymitywy dozwolone jako klucze",
+      "Pierwsze set działa, drugie rzuca TypeError — symbol z globalnego rejestru (Symbol.for) nie może być kluczem WeakMap",
+      "Obie linie rzucają TypeError, bo kluczami mogą być tylko obiekty",
+      "Druga linia nadpisuje wpis z pierwszej, bo oba symbole mają opis \"user\""
+    ],
+    "correct": 1,
+    "explanation": "Klucz WeakMap musi dać się zebrać przez garbage collector. Dozwolone są obiekty i niezarejestrowane symbole — są unikalne i nie da się ich odtworzyć. Symbol.for() zwraca symbol z globalnego rejestru, który można odtworzyć w dowolnym momencie, więc set rzuca TypeError. Dwa wywołania Symbol(\"user\") dają różne symbole, mimo tego samego opisu.",
+    "source_url": "https://github.com/mdn/content/blob/main/files/en-us/web/javascript/reference/global_objects/weakmap/index.md",
+    "added_on": "2026-12-13"
+  },
+  {
+    "id": "javascript-senior-021",
+    "topic": "data-and-iteration",
+    "kind": "single_choice",
+    "prompt": "Limit znaków w nazwie użytkownika ma się zgadzać z tym, co widzi użytkownik. Co wypisze ten kod?",
+    "code": "const s = \"👨‍👩‍👧\"; // jedno emoji rodziny (sekwencja ZWJ)\nconsole.log(\n  s.length,\n  [...s].length,\n  [...new Intl.Segmenter().segment(s)].length\n);",
+    "options": [
+      "1 1 1",
+      "8 5 1",
+      "5 5 1",
+      "8 3 3"
+    ],
+    "correct": 1,
+    "explanation": "length liczy jednostki UTF-16: trzy emoji spoza BMP po 2 jednostki plus dwa łączniki ZWJ, razem 8. Rozwinięcie stringa iteruje po punktach kodowych, czyli 5. Intl.Segmenter domyślnie dzieli tekst na klastry grafemów (granularity: \"grapheme\") — znaki postrzegane przez użytkownika — więc daje 1.",
+    "source_url": "https://github.com/mdn/content/blob/main/files/en-us/web/javascript/reference/global_objects/intl/segmenter/segmenter/index.md",
+    "added_on": "2026-12-13"
   }
 ]

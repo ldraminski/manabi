@@ -306,5 +306,37 @@
     "explanation": "prefetch=\"navigation\" renderuje w prefetchu także treść odroczoną przez navigation(), więc komentarze pojawiają się od razu po nawigacji. Prefetch nie sięga jednak poza niecache'owane dane: ViewCount nadal renderuje się dopiero przy nawigacji, a do tego czasu widać jego fallback.",
     "source_url": "https://github.com/vercel/next.js/blob/v16.5.0/docs/01-app/03-api-reference/04-functions/navigation.mdx",
     "added_on": "2026-12-04"
+  },
+  {
+    "id": "nextjs-senior-020",
+    "topic": "server-runtime",
+    "kind": "single_choice",
+    "prompt": "onRequestError w instrumentation.ts wysyła błędy do własnego systemu i grupuje je po err.message. Dla błędów z renderowania Server Components grupy nie zgadzają się z błędami rzucanymi w kodzie. Co zaleca dokumentacja?",
+    "options": [
+      "Przenieść onRequestError do app/layout.tsx",
+      "Zawęzić err (typ unknown) i identyfikować błąd po właściwości digest — instancja może nie być oryginalnym błędem, bo przetworzył ją React",
+      "Nie czekać (await) na wysyłkę, żeby nie blokować odpowiedzi",
+      "Obsłużyć te błędy w error.tsx, bo onRequestError łapie tylko błędy po stronie klienta"
+    ],
+    "correct": 1,
+    "explanation": "onRequestError śledzi błędy serwerowe. Dokumentacja zaznacza, że przekazany błąd może nie być oryginalną instancją, jeśli wystąpił podczas renderowania Server Components i przetworzył go React — wtedy rzeczywisty błąd identyfikuje się po digest. Parametr error ma typ unknown, więc trzeba go zawęzić przed odczytem message czy digest, a zadania async w onRequestError należy awaitować.",
+    "source_url": "https://github.com/vercel/next.js/blob/canary/docs/01-app/03-api-reference/03-file-conventions/instrumentation.mdx",
+    "added_on": "2026-12-13"
+  },
+  {
+    "id": "nextjs-senior-021",
+    "topic": "server-runtime",
+    "kind": "single_choice",
+    "prompt": "Funkcja register w instrumentation.ts wykonuje await loadRemoteConfig(), co trwa około 4 s. Jaki ma to wpływ na działanie aplikacji?",
+    "options": [
+      "Każde żądanie jest dłuższe o 4 s, bo register wywołuje się przy każdym żądaniu",
+      "register wywołuje się raz przy starcie każdej nowej instancji serwera i musi się zakończyć, zanim serwer zacznie obsługiwać żądania — każdy zimny start jest dłuższy o ~4 s",
+      "register działa w tle; żądania są obsługiwane od razu, a konfiguracja dochodzi później",
+      "register wykonuje się tylko podczas next build, więc w runtime nie ma wpływu"
+    ],
+    "correct": 1,
+    "explanation": "Dokumentacja: register jest wywoływana raz, gdy startuje nowa instancja serwera Next.js, i musi się zakończyć, zanim serwer będzie gotowy do obsługi żądań; może być async. Wolna inicjalizacja nie spowalnia każdego żądania, ale opóźnia gotowość każdej nowej instancji — ma to znaczenie przy autoskalowaniu i środowiskach serverless.",
+    "source_url": "https://github.com/vercel/next.js/blob/canary/docs/01-app/03-api-reference/03-file-conventions/instrumentation.mdx",
+    "added_on": "2026-12-13"
   }
 ]

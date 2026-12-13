@@ -294,5 +294,54 @@
     "explanation": "onServerPrefetch rejestruje funkcję, na której Promise serwer czeka przed wyrenderowaniem komponentu, i jest wywoływany tylko podczas SSR. Przykład w dokumentacji uzupełnia go o onMounted: jeśli przy montowaniu danych nie ma, komponent został wyrenderowany dynamicznie po stronie klienta i musi pobrać je sam.",
     "source_url": "https://github.com/vuejs/docs/blob/main/src/api/composition-api-lifecycle.md",
     "added_on": "2026-12-10"
+  },
+  {
+    "id": "vue-senior-019",
+    "topic": "reactivity-in-depth",
+    "kind": "single_choice",
+    "prompt": "Vue 3.4+. Żeby nie wyzwalać efektów, computed zwraca poprzedni obiekt, gdy zapytanie się nie zmieniło. Co się stanie, gdy do list.value trafi nowa tablica, a query zostanie bez zmian?",
+    "code": "const result = computed((old) => {\n  if (old && old.query === query.value) return old\n  return {\n    query: query.value,\n    items: list.value.filter((i) => i.name.includes(query.value))\n  }\n})",
+    "options": [
+      "result przeliczy się poprawnie, bo Vue pamięta zależności z pierwszego uruchomienia",
+      "result zwróci stare items, a kolejne zmiany list przestaną go unieważniać, bo w tym przebiegu list.value nie zostało odczytane",
+      "Vue rzuci ostrzeżenie, że getter computed nie może przyjmować argumentu",
+      "result przeliczy się dwa razy: raz dla query, raz dla list"
+    ],
+    "correct": 1,
+    "explanation": "Zależności computed są zbierane od nowa przy każdym przeliczeniu. Wczesny return pomija odczyt list.value, więc ten przebieg zwraca stary obiekt, a list wypada z zależności. Dokumentacja zaleca, żeby zawsze wykonać pełne obliczenie, a dopiero potem porównać wynik i ewentualnie zwrócić oldValue — wtedy w każdym przebiegu zbierane są te same zależności.",
+    "source_url": "https://github.com/vuejs/docs/blob/main/src/guide/best-practices/performance.md",
+    "added_on": "2026-12-13"
+  },
+  {
+    "id": "vue-senior-020",
+    "topic": "reactivity-in-depth",
+    "kind": "single_choice",
+    "prompt": "Zespół dodał do computed opcję onTrigger, żeby w produkcji raportować do telemetrii, która mutacja wywołała przeliczenie. Lokalnie w trybie dev logi są, a w buildzie produkcyjnym nie ma żadnych. Dlaczego?",
+    "options": [
+      "onTrigger działa tylko dla watch, nie dla computed",
+      "Opcje onTrack i onTrigger działają wyłącznie w trybie deweloperskim",
+      "W produkcji trzeba dodatkowo ustawić deep: true",
+      "computed musi być utworzony wewnątrz effectScope"
+    ],
+    "correct": 1,
+    "explanation": "onTrack i onTrigger to narzędzia debugowania. Dokumentacja wprost podaje, że dla computed i dla watcherów działają tylko w trybie deweloperskim, więc nie nadają się do telemetrii w produkcji. Obsługują je zarówno computed(), jak i watch/watchEffect.",
+    "source_url": "https://github.com/vuejs/docs/blob/main/src/guide/extras/reactivity-in-depth.md",
+    "added_on": "2026-12-13"
+  },
+  {
+    "id": "vue-senior-021",
+    "topic": "reactivity-in-depth",
+    "kind": "single_choice",
+    "prompt": "Edytor ma duże drzewo stanu i potrzebuje undo/redo. Serializowanie całego stanu po każdej edycji jest za wolne. Jakie podejście opisuje dokumentacja Vue?",
+    "options": [
+      "Trzymać stan w reactive() i w watch z deep: true robić structuredClone po każdej zmianie",
+      "Trzymać niemutowalny stan (np. z Immer) w shallowRef i podmieniać state.value na wynik produce(); kolejne wersje współdzielą niezmienione fragmenty",
+      "Trzymać stan w ref() i zapisywać JSON.stringify(state.value) w tablicy historii",
+      "Pobierać toRaw() ze stanu reactive i mutować oryginał bez wyzwalania efektów"
+    ],
+    "correct": 1,
+    "explanation": "Dokumentacja zaleca do integracji z zewnętrznymi systemami stanu shallowRef — jest reaktywny tylko na przypisanie .value, a wewnętrzna wartość nie jest głęboko zamieniana na proxy. Niemutowalne struktury (Immer) tworzą nowe obiekty, które współdzielą niezmienione części ze starymi, więc każda wersja to tani snapshot do historii undo/redo. Kopiowanie lub serializacja całego drzewa po każdej edycji to właśnie kosztowne podejście, którego chcemy uniknąć.",
+    "source_url": "https://github.com/vuejs/docs/blob/main/src/guide/extras/reactivity-in-depth.md",
+    "added_on": "2026-12-13"
   }
 ]

@@ -314,5 +314,37 @@
     "explanation": "interpolate-size: allow-keywords pozwala interpolować między wartością <length-percentage> a rozmiarem wewnętrznym (auto, min-content, max-content, fit-content). Nie włącza animacji między dwiema wartościami wewnętrznymi — jeden koniec musi być długością lub procentem. Właściwość jest dziedziczona, więc ustawienie jej na :root działa w całym dokumencie, zarówno dla przejść, jak i animacji.",
     "source_url": "https://github.com/mdn/content/blob/main/files/en-us/web/css/reference/properties/interpolate-size/index.md",
     "added_on": "2026-12-12"
+  },
+  {
+    "id": "css-senior-020",
+    "topic": "layout-in-depth",
+    "kind": "single_choice",
+    "prompt": "Tooltip ma position-try-fallbacks: flip-block, flip-inline. Kotwica jest w rogu małego okna i żadna z opcji nie mieści tooltipa bez wychodzenia poza blok zawierający. Gdzie zostanie wyświetlony?",
+    "options": [
+      "W ostatniej opcji z listy (flip-inline)",
+      "W domyślnej pozycji, sprzed zastosowania opcji zapasowych",
+      "Nigdzie — zostanie ukryty",
+      "W opcji, która najmniej wychodzi poza okno"
+    ],
+    "correct": 1,
+    "explanation": "Przeglądarka próbuje opcji po kolei i stosuje pierwszą, przy której element nie wychodzi poza swój blok zawierający. Jeśli żadna się nie mieści, wraca do pozycji domyślnej, sprzed zastosowania opcji zapasowych. Ukrywanie wychodzących elementów to osobna właściwość: position-visibility.",
+    "source_url": "https://github.com/mdn/content/blob/main/files/en-us/web/css/reference/properties/position-try-fallbacks/index.md",
+    "added_on": "2026-12-13"
+  },
+  {
+    "id": "css-senior-021",
+    "topic": "layout-in-depth",
+    "kind": "single_choice",
+    "prompt": "Czym różnią się position-try-fallbacks: flip-block, flip-inline oraz position-try-fallbacks: flip-block flip-inline?",
+    "options": [
+      "Niczym, przecinek jest opcjonalny",
+      "Pierwsza to dwie osobne opcje próbowane po kolei; druga to jedna opcja, w której oba odbicia są złożone (element ląduje po przekątnej)",
+      "Pierwsza odbija oba osie naraz; druga próbuje ich po kolei",
+      "Druga wartość jest niepoprawna i cała deklaracja zostanie odrzucona"
+    ],
+    "correct": 1,
+    "explanation": "Lista rozdzielona przecinkami to kolejne opcje zapasowe, próbowane w podanej kolejności. Kilka <try-tactic> rozdzielonych spacją tworzy jedną opcję, w której ich przekształcenia są złożone — flip-block flip-inline odbija pozycję w obu osiach naraz.",
+    "source_url": "https://github.com/mdn/content/blob/main/files/en-us/web/css/reference/properties/position-try-fallbacks/index.md",
+    "added_on": "2026-12-13"
   }
 ]

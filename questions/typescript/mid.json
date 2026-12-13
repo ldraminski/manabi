@@ -403,5 +403,22 @@
     "explanation": "Lista zmian TypeScript 7: przy \"strict\": false nie wolno już pomijać argumentów dla parametrów typu undefined, unknown ani any. Wyjątkiem pozostaje void — parametr typu void można pominąć niezależnie od trybu strict.",
     "source_url": "https://github.com/microsoft/typescript-go/blob/main/CHANGES.md",
     "added_on": "2026-11-16"
+  },
+  {
+    "id": "typescript-mid-025",
+    "topic": "advanced-types",
+    "kind": "single_choice",
+    "prompt": "TypeScript 5.4+, strict. Czy ta funkcja się skompiluje?",
+    "code": "function getParams(url: string | URL, names: string[]) {\n  if (typeof url === \"string\") url = new URL(url);\n  const reset = () => { url = \"https://example.com\"; };\n  return names.map((name) => url.searchParams.get(name));\n}",
+    "options": [
+      "Tak — od 5.4 zawężenie po ostatnim przypisaniu jest zachowane w domknięciach",
+      "Nie — url jest przypisywany w zagnieżdżonej funkcji reset, więc w callbacku map zawężenie do URL nie działa",
+      "Nie, ale tylko jeśli reset zostanie gdzieś wywołana",
+      "Tak, bo callback map wykonuje się synchronicznie"
+    ],
+    "correct": 1,
+    "explanation": "TypeScript 5.4 zachowuje zawężenie parametrów i zmiennych let w niehoistowanych funkcjach utworzonych po ostatnim przypisaniu. Analiza nie działa jednak, gdy zmienna jest przypisywana gdziekolwiek w zagnieżdżonej funkcji, bo kompilator nie wie, kiedy ta funkcja się wykona. Bez linii z reset kod kompiluje się bez błędu.",
+    "source_url": "https://github.com/microsoft/TypeScript-Website/blob/v2/packages/documentation/copy/en/release-notes/TypeScript%205.4.md",
+    "added_on": "2026-12-13"
   }
 ]

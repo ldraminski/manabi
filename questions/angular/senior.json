@@ -274,5 +274,54 @@
     "explanation": "W trakcie oczekującej nawigacji router zamraża zasoby wystawione na ActivatedRoute, ukrywając pośrednie stany loading i reloading. Komponent dalej pokazuje dane z /user/1, a po załadowaniu /user/2 przechodzi od razu do nowych danych. Te zasoby są tylko do odczytu, a reload() w trakcie nawigacji lub odtwarzania po anulowaniu zwraca false, żeby nie zakłócić śledzenia przejścia. Surowe zasoby z ctx.resources() nie są zamrażane.",
     "source_url": "https://github.com/angular/angular/blob/main/adev/src/content/guide/routing/data-fetching-with-resources.md",
     "added_on": "2026-11-27"
+  },
+  {
+    "id": "angular-senior-018",
+    "topic": "components-in-depth",
+    "kind": "single_choice",
+    "prompt": "Szablon ma @defer (on viewport) { <heavy-chart /> }, ale w wyniku builda nie ma osobnego chunka — HeavyChart trafia do głównego bundla. Komponent jest importowany przez import { HeavyChart } from './charts', gdzie charts/index.ts reeksportuje też komponenty używane od razu. Co naprawi problem?",
+    "options": [
+      "Dodać prefetch on idle do bloku @defer",
+      "Importować HeavyChart bezpośrednio z jego pliku, np. './charts/heavy-chart.component'",
+      "Dodać blok @placeholder z jednym elementem głównym",
+      "Zmienić trigger na on interaction"
+    ],
+    "correct": 1,
+    "explanation": "Dokumentacja wskazuje pliki barrel (index.ts) jako częstą przyczynę: bundler widzi barrel jako jeden moduł i trzyma jego eksporty razem, więc komponent ląduje w głównym bundlu mimo @defer. Rozwiązaniem jest import prosto z pliku komponentu — wtedy bundler może wydzielić go do osobnego chunka. Triggery i @placeholder nie wpływają na podział kodu.",
+    "source_url": "https://github.com/angular/angular/blob/main/adev/src/content/guide/templates/defer.md",
+    "added_on": "2026-12-13"
+  },
+  {
+    "id": "angular-senior-019",
+    "topic": "signals-in-depth",
+    "kind": "single_choice",
+    "prompt": "Serwis z @Injectable({ providedIn: 'root' }) tworzy w konstruktorze effect(), który zapisuje signal z ustawieniami do localStorage. Serwis wstrzyknięto po raz pierwszy w komponencie SettingsPanel, który później został zniszczony. Co dzieje się z efektem?",
+    "options": [
+      "Jest niszczony razem z SettingsPanel, bo to tam serwis powstał",
+      "To efekt główny (root effect): działa, dopóki nie zostanie zniszczona aplikacja, i uruchamia się przed sprawdzeniem wszystkich komponentów",
+      "Konstruktor rzuca błąd, bo effect() można tworzyć tylko w komponentach",
+      "Wykonuje się tylko raz, bo serwis root nie śledzi zależności"
+    ],
+    "correct": 1,
+    "explanation": "Effect utworzony podczas tworzenia serwisu dostarczanego w root to „root effect”. Jest niszczony dopiero razem z aplikacją, a w wykrywaniu zmian wykonuje się przed sprawdzeniem wszystkich komponentów. „View effect” (utworzony w kontekście komponentu, także przez serwis z injectora komponentu) ginie z komponentem i działa przed sprawdzeniem tego komponentu.",
+    "source_url": "https://github.com/angular/angular/blob/main/adev/src/content/guide/signals/effect.md",
+    "added_on": "2026-12-13"
+  },
+  {
+    "id": "angular-senior-020",
+    "topic": "signals-in-depth",
+    "kind": "single_choice",
+    "prompt": "Komponent wykresu w afterRenderEffect odczytuje szerokość kontenera i ustawia wysokość elementu. Profiler pokazuje dodatkowe reflowy. Co zaleca dokumentacja?",
+    "code": "afterRenderEffect(() => {\n  const width = this.host.nativeElement.offsetWidth;\n  this.canvas().nativeElement.style.height = `${width / 2}px`;\n  this.chart.update(this.data());\n});",
+    "options": [
+      "Zamienić afterRenderEffect na effect(), bo działa wcześniej",
+      "Rozdzielić pracę na fazy: odczyt DOM w earlyRead, zapis w write — bez podanej fazy callback działa jako mixedReadWrite",
+      "Opakować ciało callbacku w setTimeout(…, 0)",
+      "Wywoływać afterNextRender przy każdej zmianie data()"
+    ],
+    "correct": 1,
+    "explanation": "afterRenderEffect bez podanych faz uruchamia callback w fazie mixedReadWrite, przed czym dokumentacja ostrzega, bo może to powodować dodatkowe reflowy. Fazy earlyRead, write, mixedReadWrite i read wykonują się w tej kolejności; wartość zwrócona z jednej fazy trafia do następnej jako Signal. effect() działa przed aktualizacją DOM przez Angulara, więc nie nadaje się do pomiarów.",
+    "source_url": "https://github.com/angular/angular/blob/main/adev/src/content/guide/signals/effect.md",
+    "added_on": "2026-12-13"
   }
 ]
