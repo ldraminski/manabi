@@ -305,5 +305,37 @@
     "explanation": "W App Routerze params jest Promise, który rozwiązuje się do obiektu z parametrami trasy, np. { slug: \"pierwszy-post\" }. W komponencie async używasz await, a w komponencie klienckim funkcji use z Reacta.",
     "source_url": "https://github.com/vercel/next.js/blob/canary/docs/01-app/03-api-reference/03-file-conventions/page.mdx",
     "added_on": "2026-12-09"
+  },
+  {
+    "id": "nextjs-junior-020",
+    "topic": "app-router",
+    "kind": "single_choice",
+    "prompt": "Tworzysz plik app/layout.tsx w nowym projekcie z App Routerem. Co ten główny layout musi zawierać?",
+    "options": [
+      "Tagi <html> i <body>, wewnątrz których renderuje children",
+      "Tylko <main>{children}</main> — <html> i <body> Next.js dodaje sam",
+      "Komponent <Head> z next/head z tytułem strony",
+      "Dyrektywę \"use client\", bo layout obejmuje całą aplikację"
+    ],
+    "correct": 0,
+    "explanation": "Katalog app musi mieć główny layout (root layout), zwykle app/layout.tsx. To on definiuje tagi <html> i <body> oraz wspólny UI dla całej aplikacji — dokumentacja mówi wprost, że musi je zawierać. Layouty są domyślnie Server Components, a metadane ustawia się przez export metadata, nie next/head.",
+    "source_url": "https://github.com/vercel/next.js/blob/canary/docs/01-app/03-api-reference/03-file-conventions/layout.mdx",
+    "added_on": "2026-12-14"
+  },
+  {
+    "id": "nextjs-junior-021",
+    "topic": "app-router",
+    "kind": "single_choice",
+    "prompt": "Stary adres /blog został na stałe przeniesiony pod /articles. Którą funkcję z next/navigation wywołasz w komponencie strony /blog, żeby Next.js zwrócił przekierowanie stałe (308)?",
+    "options": [
+      "permanentRedirect('/articles')",
+      "redirect('/articles')",
+      "notFound()",
+      "useRouter().replace('/articles')"
+    ],
+    "correct": 0,
+    "explanation": "redirect() domyślnie zwraca kod 307 (przekierowanie tymczasowe). Dla stałego przeniesienia służy permanentRedirect(), który zwraca 308. Next.js używa 307/308 zamiast 302/301, bo przy nich przeglądarka zachowuje metodę żądania (np. POST). useRouter to hook kliencki, a notFound() pokazuje stronę 404.",
+    "source_url": "https://github.com/vercel/next.js/blob/canary/docs/01-app/03-api-reference/04-functions/redirect.mdx",
+    "added_on": "2026-12-14"
   }
 ]

@@ -294,5 +294,38 @@
     "explanation": "Treść wpisana wewnątrz <ng-content> to treść zastępcza (fallback). Angular pokazuje ją, gdy komponent nie dostał żadnej pasującej treści do tego miejsca. Gdy rodzic poda element z atrybutem card-body, zastąpi on „Brak opisu”.",
     "source_url": "https://github.com/angular/angular/blob/main/adev/src/content/guide/components/content-projection.md",
     "added_on": "2026-12-07"
+  },
+  {
+    "id": "angular-junior-019",
+    "topic": "signals-and-templates",
+    "kind": "single_choice",
+    "prompt": "W szablonie jest @let count = items().length; oraz przycisk, który w (click) próbuje wykonać count = count + 1. Co się stanie?",
+    "code": "@let count = items().length;\n\n<p>Liczba: {{ count }}</p>\n<button (click)=\"count = count + 1\">Dodaj</button>",
+    "options": [
+      "Kod nie zadziała — zmiennej z @let nie można ponownie przypisać; jej wartość Angular sam aktualizuje na podstawie wyrażenia",
+      "count zwiększy się o 1 i zostanie tak do kolejnego przeładowania strony",
+      "count zwiększy się o 1, a przy następnej zmianie items() wróci do długości listy",
+      "Angular zamieni count na sygnał i zaktualizuje items()"
+    ],
+    "correct": 0,
+    "explanation": "W odróżnieniu od let w JavaScripcie zmiennej zadeklarowanej przez @let nie można przypisać ponownie. Angular sam utrzymuje jej wartość zgodną z wyrażeniem, podobnie jak przy bindingach. Żeby zmieniać wartość, trzymaj ją w sygnale w klasie komponentu.",
+    "source_url": "https://github.com/angular/angular/blob/main/adev/src/content/guide/templates/variables.md",
+    "added_on": "2026-12-14"
+  },
+  {
+    "id": "angular-junior-020",
+    "topic": "signals-and-templates",
+    "kind": "single_choice",
+    "prompt": "Lista ma wyświetlać „Zadanie 1 z 5”, „Zadanie 2 z 5” itd. Który zapis w bloku @for jest poprawny?",
+    "options": [
+      "@for (task of tasks(); track task.id) { <li>Zadanie {{ $index + 1 }} z {{ $count }}</li> }",
+      "@for (task of tasks(); track task.id) { <li>Zadanie {{ $index }} z {{ $count }}</li> }",
+      "@for (task of tasks(); track task.id) { <li>Zadanie {{ index + 1 }} z {{ tasks.length }}</li> }",
+      "@for (task of tasks(); track task.id) { <li>Zadanie {{ $position }} z {{ $length }}</li> }"
+    ],
+    "correct": 0,
+    "explanation": "Wewnątrz @for dostępne są zmienne kontekstowe, m.in. $index (indeks liczony od 0), $count (liczba elementów), $first, $last, $even i $odd. Numer liczony od 1 to więc $index + 1. Zmiennych index, $position czy $length Angular nie udostępnia.",
+    "source_url": "https://github.com/angular/angular/blob/main/adev/src/content/guide/templates/control-flow.md",
+    "added_on": "2026-12-14"
   }
 ]

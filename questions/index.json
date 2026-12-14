@@ -656,6 +656,22 @@
     "added_on": "2026-12-07"
   },
   {
+    "id": "angular-junior-019",
+    "technology": "angular",
+    "level": "junior",
+    "topic": "signals-and-templates",
+    "kind": "single_choice",
+    "added_on": "2026-12-14"
+  },
+  {
+    "id": "angular-junior-020",
+    "technology": "angular",
+    "level": "junior",
+    "topic": "signals-and-templates",
+    "kind": "single_choice",
+    "added_on": "2026-12-14"
+  },
+  {
     "id": "angular-mid-001",
     "technology": "angular",
     "level": "mid",
@@ -1776,6 +1792,30 @@
     "added_on": "2026-12-09"
   },
   {
+    "id": "css-junior-020",
+    "technology": "css",
+    "level": "junior",
+    "topic": "box-and-layout",
+    "kind": "single_choice",
+    "added_on": "2026-12-14"
+  },
+  {
+    "id": "css-junior-021",
+    "technology": "css",
+    "level": "junior",
+    "topic": "cascade",
+    "kind": "single_choice",
+    "added_on": "2026-12-14"
+  },
+  {
+    "id": "css-junior-022",
+    "technology": "css",
+    "level": "junior",
+    "topic": "cascade",
+    "kind": "single_choice",
+    "added_on": "2026-12-14"
+  },
+  {
     "id": "css-mid-001",
     "technology": "css",
     "level": "mid",
@@ -2094,6 +2134,14 @@
     "topic": "css-production",
     "kind": "single_choice",
     "added_on": "2026-12-12"
+  },
+  {
+    "id": "css-mid-041",
+    "technology": "css",
+    "level": "mid",
+    "topic": "cascade-in-depth",
+    "kind": "single_choice",
+    "added_on": "2026-12-14"
   },
   {
     "id": "css-senior-001",
@@ -4344,6 +4392,22 @@
     "added_on": "2026-12-09"
   },
   {
+    "id": "nextjs-junior-020",
+    "technology": "nextjs",
+    "level": "junior",
+    "topic": "app-router",
+    "kind": "single_choice",
+    "added_on": "2026-12-14"
+  },
+  {
+    "id": "nextjs-junior-021",
+    "technology": "nextjs",
+    "level": "junior",
+    "topic": "app-router",
+    "kind": "single_choice",
+    "added_on": "2026-12-14"
+  },
+  {
     "id": "nextjs-mid-001",
     "technology": "nextjs",
     "level": "mid",
@@ -6192,6 +6256,14 @@
     "added_on": "2026-12-08"
   },
   {
+    "id": "react-junior-021",
+    "technology": "react",
+    "level": "junior",
+    "topic": "rendering",
+    "kind": "single_choice",
+    "added_on": "2026-12-14"
+  },
+  {
     "id": "react-mid-001",
     "technology": "react",
     "level": "mid",
@@ -7552,6 +7624,14 @@
     "added_on": "2026-12-11"
   },
   {
+    "id": "testing-mid-034",
+    "technology": "testing",
+    "level": "mid",
+    "topic": "e2e-in-depth",
+    "kind": "single_choice",
+    "added_on": "2026-12-14"
+  },
+  {
     "id": "testing-senior-001",
     "technology": "testing",
     "level": "senior",
@@ -8398,6 +8478,22 @@
     "topic": "reactivity-and-templates",
     "kind": "single_choice",
     "added_on": "2026-12-08"
+  },
+  {
+    "id": "vue-junior-021",
+    "technology": "vue",
+    "level": "junior",
+    "topic": "reactivity-and-templates",
+    "kind": "single_choice",
+    "added_on": "2026-12-14"
+  },
+  {
+    "id": "vue-junior-022",
+    "technology": "vue",
+    "level": "junior",
+    "topic": "components",
+    "kind": "single_choice",
+    "added_on": "2026-12-14"
   },
   {
     "id": "vue-mid-001",

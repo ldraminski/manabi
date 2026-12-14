@@ -323,5 +323,38 @@
     "explanation": "Podwójne klamry wstawiają tekst, a v-html — prawdziwy HTML. Dokumentacja Vue ostrzega, że renderowanie dowolnego HTML łatwo prowadzi do XSS: v-html używaj tylko z zaufaną treścią, nigdy z treścią od użytkowników.",
     "source_url": "https://github.com/vuejs/docs/blob/main/src/guide/essentials/template-syntax.md",
     "added_on": "2026-12-08"
+  },
+  {
+    "id": "vue-junior-021",
+    "topic": "reactivity-and-templates",
+    "kind": "single_choice",
+    "prompt": "Komponent ma pobrać wyniki od razu po utworzeniu, a potem przy każdej zmianie query. Na razie przy pierwszym renderze nic się nie pobiera. Dlaczego?",
+    "code": "const query = ref('vue')\n\nwatch(query, (q) => {\n  fetchResults(q)\n})",
+    "options": [
+      "watch jest domyślnie leniwy — callback uruchamia się dopiero po pierwszej zmianie źródła; trzeba dodać opcję { immediate: true }",
+      "watch nie obserwuje refów, trzeba przekazać query.value",
+      "Callback watch uruchamia się tylko po zamontowaniu komponentu, więc trzeba go przenieść do onMounted",
+      "watch wymaga opcji { deep: true } przy refach z napisem"
+    ],
+    "correct": 0,
+    "explanation": "watch jest domyślnie leniwy: callback nie wywoła się, dopóki obserwowane źródło się nie zmieni. Opcja { immediate: true } wymusza pierwsze wywołanie od razu przy utworzeniu watchera, a potem przy każdej zmianie. Ref można przekazać do watch bezpośrednio — przekazanie query.value dałoby zwykły napis, którego nie da się obserwować.",
+    "source_url": "https://github.com/vuejs/docs/blob/main/src/guide/essentials/watchers.md",
+    "added_on": "2026-12-14"
+  },
+  {
+    "id": "vue-junior-022",
+    "topic": "components",
+    "kind": "single_choice",
+    "prompt": "Funkcja search ma się wywołać dopiero, gdy użytkownik naciśnie Enter w polu wyszukiwania. Który zapis jest poprawny?",
+    "options": [
+      "<input @keyup.enter=\"search\" />",
+      "<input @keyup=\"search\" key=\"enter\" />",
+      "<input @enter=\"search\" />",
+      "<input @keyup.13.native=\"search\" />"
+    ],
+    "correct": 0,
+    "explanation": "Vue pozwala dodać do v-on modyfikator klawisza: @keyup.enter wywoła handler tylko dla klawisza Enter. Jako modyfikatora można użyć dowolnej nazwy z KeyboardEvent.key zapisanej w kebab-case (np. .page-down). Nie ma zdarzenia enter, a modyfikator .native i kody liczbowe klawiszy nie działają w Vue 3.",
+    "source_url": "https://github.com/vuejs/docs/blob/main/src/guide/essentials/event-handling.md",
+    "added_on": "2026-12-14"
   }
 ]

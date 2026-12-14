@@ -538,5 +538,22 @@
     "explanation": "W 1.66 snapshoty ARIA zaczęły pokazywać [required] dla kontrolek z natywnym atrybutem required albo aria-required=\"true\". Informacje o wydaniu wprost ostrzegają, że może to wymagać aktualizacji zapisanych oczekiwań.",
     "source_url": "https://github.com/microsoft/playwright/releases/tag/v1.66.0",
     "added_on": "2026-12-11"
+  },
+  {
+    "id": "testing-mid-034",
+    "topic": "e2e-in-depth",
+    "kind": "single_choice",
+    "prompt": "Lista wyników ładuje się z API. Test Playwright czasem sprawdza 0 elementów zamiast 5. Jak to naprawić?",
+    "code": "await page.getByRole('button', { name: 'Szukaj' }).click();\nconst rows = await page.getByRole('listitem').all();\nfor (const row of rows) {\n  await expect(row).toContainText('Vue');\n}",
+    "options": [
+      "Przed all() poczekać na pełną listę, np. await expect(page.getByRole('listitem')).toHaveCount(5) — all() nie czeka na elementy, tylko zwraca to, co akurat jest na stronie",
+      "Zamienić all() na allTextContents(), które czeka na elementy pasujące do lokatora",
+      "Dodać await page.waitForTimeout(1000) przed all()",
+      "Nic — all() czeka, aż lista przestanie się zmieniać, więc to błąd w API"
+    ],
+    "correct": 0,
+    "explanation": "locator.all() nie czeka, aż elementy pasujące do lokatora się pojawią — od razu zwraca to, co jest na stronie. Przy dynamicznej liście daje to niestabilne wyniki, a pusta tablica sprawia, że pętla nie wykona żadnej asercji. Dokumentacja zaleca najpierw poczekać na załadowanie pełnej listy; asercja toHaveCount ponawia sprawdzanie aż do skutku. Stałe opóźnienie tylko maskuje problem.",
+    "source_url": "https://github.com/microsoft/playwright/blob/main/docs/src/api/class-locator.md",
+    "added_on": "2026-12-14"
   }
 ]

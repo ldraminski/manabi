@@ -299,5 +299,54 @@
     "explanation": "z-index ustala kolejność nakładania elementów pozycjonowanych (position inne niż static) oraz elementów flex i grid. Zwykły element blokowy z position: static go ignoruje — dodaj np. position: relative.",
     "source_url": "https://github.com/mdn/content/blob/main/files/en-us/web/css/reference/properties/z-index/index.md",
     "added_on": "2026-12-09"
+  },
+  {
+    "id": "css-junior-020",
+    "topic": "box-and-layout",
+    "kind": "single_choice",
+    "prompt": "Zdjęcia w galerii mają width: 200px i height: 200px, ale oryginały mają różne proporcje i wyglądają na rozciągnięte. Jak wypełnić cały kwadrat bez zniekształcania obrazu?",
+    "code": ".gallery img {\n  width: 200px;\n  height: 200px;\n  /* ? */\n}",
+    "options": [
+      "object-fit: cover — obraz zachowa proporcje i wypełni kwadrat, a nadmiar zostanie przycięty",
+      "object-fit: contain — obraz wypełni kwadrat w całości i nic nie zostanie przycięte",
+      "object-fit: fill — obraz zachowa proporcje",
+      "background-size: cover — działa bezpośrednio na <img>"
+    ],
+    "correct": 0,
+    "explanation": "object-fit: cover skaluje obraz z zachowaniem proporcji tak, żeby wypełnił całe pole; jeśli proporcje się nie zgadzają, nadmiar jest przycinany. contain też zachowuje proporcje, ale mieści cały obraz, więc zostają puste pasy. fill rozciąga obraz bez zachowania proporcji. background-size dotyczy tła, a nie zawartości <img>.",
+    "source_url": "https://github.com/mdn/content/blob/main/files/en-us/web/css/reference/properties/object-fit/index.md",
+    "added_on": "2026-12-14"
+  },
+  {
+    "id": "css-junior-021",
+    "topic": "cascade",
+    "kind": "single_choice",
+    "prompt": "Projektant nie chce obramowania fokusu po kliknięciu przycisku myszą, ale osoby korzystające z klawiatury muszą je widzieć. Którego selektora użyć do stylu fokusu?",
+    "options": [
+      "button:focus-visible",
+      "button:focus",
+      "button:active",
+      "button:hover"
+    ],
+    "correct": 0,
+    "explanation": ":focus-visible pasuje, gdy element ma fokus i przeglądarka na podstawie heurystyk uzna, że fokus trzeba pokazać — np. przy nawigacji klawiaturą, ale zwykle nie po kliknięciu przycisku myszą. :focus pasuje przy każdym fokusie, również po kliknięciu. Usunięcie stylów fokusu bez zamiennika utrudnia nawigację klawiaturą.",
+    "source_url": "https://github.com/mdn/content/blob/main/files/en-us/web/css/reference/selectors/_colon_focus-visible/index.md",
+    "added_on": "2026-12-14"
+  },
+  {
+    "id": "css-junior-022",
+    "topic": "cascade",
+    "kind": "single_choice",
+    "prompt": "Chcesz dodać ramkę tylko tym elementom .card, które zawierają obrazek <img>. Który selektor to zrobi?",
+    "options": [
+      ".card:has(img)",
+      ".card img",
+      ".card > img",
+      "img + .card"
+    ],
+    "correct": 0,
+    "explanation": ":has() wybiera element, jeśli przekazany selektor względny pasuje do co najmniej jednego elementu w jego obrębie — pozwala więc ostylować rodzica na podstawie dzieci. .card img i .card > img wybierają sam obrazek, a nie kartę. img + .card wybiera kartę stojącą tuż po obrazku.",
+    "source_url": "https://github.com/mdn/content/blob/main/files/en-us/web/css/reference/selectors/_colon_has/index.md",
+    "added_on": "2026-12-14"
   }
 ]

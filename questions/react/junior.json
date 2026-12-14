@@ -308,5 +308,22 @@
     "explanation": "React odróżnia komponenty od znaczników HTML po pierwszej literze: <section> to element HTML, <Profile /> to komponent. Trzeba zmienić nazwę na Profile i używać <Profile />.",
     "source_url": "https://github.com/reactjs/react.dev/blob/main/src/content/learn/your-first-component.md",
     "added_on": "2026-12-08"
+  },
+  {
+    "id": "react-junior-021",
+    "topic": "rendering",
+    "kind": "single_choice",
+    "prompt": "Nie da się nic wpisać w to pole — każdy znak od razu znika. Dlaczego?",
+    "code": "function NameForm() {\n  const [name, setName] = useState('');\n  return <input value={name} />;\n}",
+    "options": [
+      "Pole jest kontrolowane przez value, ale brak onChange, który aktualizuje stan — React przy każdej zmianie przywraca wartość z name",
+      "useState z pustym napisem blokuje pole do pierwszego renderu",
+      "Trzeba użyć defaultValue razem z value",
+      "Pole bez atrybutu name jest w React tylko do odczytu"
+    ],
+    "correct": 0,
+    "explanation": "Przekazując value, wymuszasz, by pole zawsze miało tę wartość. Bez onChange, który synchronicznie aktualizuje stan, React po każdym naciśnięciu klawisza przywraca value z name. React zgłosi też błąd w konsoli. Dodaj onChange={e => setName(e.target.value)} albo, jeśli pole ma być niekontrolowane, użyj samego defaultValue.",
+    "source_url": "https://github.com/reactjs/react.dev/blob/main/src/content/reference/react-dom/components/input.md",
+    "added_on": "2026-12-14"
   }
 ]
