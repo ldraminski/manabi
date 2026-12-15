@@ -1253,5 +1253,55 @@
     "explanation": "To niepełna poprawka wcześniejszego CVE: funkcja redactProxyUrl() usuwała dane logowania tylko między dosłownym // a @, bez / pomiędzy. Niezakodowany /, \\, ?, # albo nowa linia w danych logowania, separator http:/ albo brak schematu zostawiały login i hasło w komunikatach ERR_PROXY_INVALID_CONFIG. Takie komunikaty trafiają na stderr, do logów kontenerów i systemów agregacji logów.",
     "source_url": "https://nodejs.org/en/blog/vulnerability/december-2026-security-releases",
     "added_on": "2026-12-11"
+  },
+  {
+    "id": "nodejs-mid-078",
+    "topic": "production-runtime",
+    "kind": "single_choice",
+    "prompt": "W Node.js 27 (od alpha.0.3.0) node --run przekazuje SIGTERM do skryptu. Wysyłasz SIGTERM do procesu node --run start, a server.js go nie dostaje. Co jest przyczyną i jak to poprawić?",
+    "code": "{\n  \"scripts\": {\n    \"start\": \"node build.js && node server.js\"\n  }\n}",
+    "options": [
+      "Skrypt działa w powłoce, a przy poleceniu złożonym sygnał może nie dotrzeć do drugiego polecenia; trzeba napisać node build.js && exec node server.js",
+      "node --run przekazuje sygnały tylko na Windows; na Linuksie trzeba wysłać SIGTERM bezpośrednio do PID server.js",
+      "Trzeba dodać flagę --forward-signals, bo przekazywanie jest domyślnie wyłączone",
+      "node --run przekazuje tylko SIGINT; SIGTERM trzeba obsłużyć w samym node --run przez process.on"
+    ],
+    "correct": 0,
+    "explanation": "Od 27.0.0-alpha.0.3.0 na POSIX node --run przekazuje SIGINT, SIGTERM, SIGHUP i SIGQUIT do skryptu, czeka na jego zakończenie i kończy się jego kodem wyjścia. Sygnał trafia jednak do powłoki uruchamiającej skrypt; przy build && start może nie dotrzeć do start. Dokumentacja zaleca exec, żeby server.js zastąpił powłokę i dostał sygnał.",
+    "source_url": "https://nodejs.org/docs/v27.0.0-alpha.0.3.0/api/cli.html#--run",
+    "added_on": "2026-12-15"
+  },
+  {
+    "id": "nodejs-mid-079",
+    "topic": "modules-and-http",
+    "kind": "single_choice",
+    "prompt": "W Node.js 27 (od alpha.0.3.0) wywołujesz server.close({ timeout: 5000 }). Po 5 sekundach wciąż trwa jedno zwykłe żądanie HTTP, a drugie połączenie zostało wcześniej przełączone na WebSocket. Co się z nimi stanie?",
+    "options": [
+      "Połączenie z trwającym żądaniem zostanie zniszczone przez closeAllConnections(), a gniazdo WebSocket pozostanie otwarte",
+      "Oba połączenia zostaną zniszczone",
+      "Nic — timeout dotyczy tylko bezczynnych połączeń keep-alive, więc serwer dalej czeka na żądanie",
+      "Serwer tylko wyemituje ostrzeżenie, a połączenia trzeba zamknąć ręcznie"
+    ],
+    "correct": 0,
+    "explanation": "Opcja timeout w server.close() określa, ile czekać na zakończenie pozostałych połączeń. Gdy minie, Node.js wywołuje server.closeAllConnections(), co przerywa trwające żądania. Gniazda przełączone na inny protokół, np. WebSocket albo HTTP/2, nie są niszczone. Bez opcji serwer czeka bez końca.",
+    "source_url": "https://nodejs.org/docs/v27.0.0-alpha.0.3.0/api/http.html",
+    "added_on": "2026-12-15"
+  },
+  {
+    "id": "nodejs-mid-080",
+    "topic": "modules-and-http",
+    "kind": "single_choice",
+    "prompt": "Node.js 27 (od alpha.0.3.0) dodaje zdarzenie sendingHeaders na odpowiedzi HTTP. Czy nagłówek X-User trafi do odpowiedzi?",
+    "code": "res.on('sendingHeaders', async function () {\n  const user = await loadUser(req)\n  this.setHeader('X-User', user.id)\n})\nres.end('ok')",
+    "options": [
+      "Nie — Node.js wywołuje listenery synchronicznie i nie czeka na zwróconą obietnicę, więc kod po await działa już po wysłaniu nagłówków",
+      "Tak — Node.js wstrzymuje wysłanie nagłówków do rozwiązania obietnicy z listenera",
+      "Nie — res.end() wysyła nagłówki bez emitowania sendingHeaders, zdarzenie działa tylko z writeHead()",
+      "Tak, ale jako trailer wysłany po treści odpowiedzi"
+    ],
+    "correct": 0,
+    "explanation": "sendingHeaders jest emitowane synchronicznie, dokładnie raz, tuż przed serializacją linii statusu i nagłówków — niezależnie od tego, czy wysyła je writeHead(), pierwszy write(), end() czy flushHeaders(). Zmiany nagłówków i statusu muszą nastąpić w synchronicznej części listenera; praca po await wykonuje się, gdy nagłówki są już wysłane.",
+    "source_url": "https://nodejs.org/docs/v27.0.0-alpha.0.3.0/api/http.html",
+    "added_on": "2026-12-15"
   }
 ]

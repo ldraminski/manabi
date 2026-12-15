@@ -555,5 +555,55 @@
     "explanation": "locator.all() nie czeka, aż elementy pasujące do lokatora się pojawią — od razu zwraca to, co jest na stronie. Przy dynamicznej liście daje to niestabilne wyniki, a pusta tablica sprawia, że pętla nie wykona żadnej asercji. Dokumentacja zaleca najpierw poczekać na załadowanie pełnej listy; asercja toHaveCount ponawia sprawdzanie aż do skutku. Stałe opóźnienie tylko maskuje problem.",
     "source_url": "https://github.com/microsoft/playwright/blob/main/docs/src/api/class-locator.md",
     "added_on": "2026-12-14"
+  },
+  {
+    "id": "testing-mid-035",
+    "topic": "test-infrastructure",
+    "kind": "single_choice",
+    "prompt": "Playwright 1.66, konfiguracja jak niżej. Test pada z błędem \"Target crashed\". Ile maksymalnie razy zostanie powtórzony?",
+    "code": "export default defineConfig({\n  retries: [\n    { count: 1 },\n    { count: 3, condition: /Target crashed|worker process exited unexpectedly/ },\n  ],\n})",
+    "options": [
+      "3 — pasują obie reguły, a obowiązuje największy pasujący count",
+      "1 — obowiązuje pierwsza pasująca reguła z listy",
+      "4 — liczby z pasujących reguł się sumują",
+      "0 — przy liście reguł każda musi mieć condition, więc konfiguracja jest ignorowana"
+    ],
+    "correct": 0,
+    "explanation": "Od 1.66 retries może być listą reguł dopasowywanych do komunikatu błędu. Obowiązuje największy count spośród pasujących reguł, a o tym, które reguły pasują, decyduje ostatnia nieudana próba. Dzięki temu awarie infrastruktury można powtarzać częściej niż zwykłe asercje.",
+    "source_url": "https://github.com/microsoft/playwright/releases/tag/v1.66.0",
+    "added_on": "2026-12-15"
+  },
+  {
+    "id": "testing-mid-036",
+    "topic": "e2e-in-depth",
+    "kind": "single_choice",
+    "prompt": "Playwright 1.66, test z test.use({ locateOnlyVisible: true }). Co zwrócą page.locator('div') i jego first()?",
+    "code": "await page.setContent('<div hidden>One</div><div>Two</div><div>Three</div>')",
+    "options": [
+      "Licznik 2, a first() wskaże \"Two\"",
+      "Licznik 3, a first() wskaże \"One\"",
+      "Licznik 2, ale first() wskaże \"One\", bo first() liczy wszystkie elementy",
+      "Licznik 3, a first() wskaże \"Two\""
+    ],
+    "correct": 0,
+    "explanation": "locateOnlyVisible: true sprawia, że lokatory znajdują tylko widoczne elementy, a first(), last() i nth() wybierają spośród widocznych. Ukryty div jest pomijany, więc toHaveCount(2) i first() ma tekst \"Two\". Opcja domyślnie ma wartość false, a jawne filtry widoczności mają pierwszeństwo.",
+    "source_url": "https://github.com/microsoft/playwright/releases/tag/v1.66.0",
+    "added_on": "2026-12-15"
+  },
+  {
+    "id": "testing-mid-037",
+    "topic": "test-infrastructure",
+    "kind": "single_choice",
+    "prompt": "Playwright 1.66 nagrywa page.screencast do MP4 (AV1). Chcesz jednej konfiguracji nagrywania dla Chromium, Firefoksa i WebKita. Jakie rozszerzenie ścieżki wybrać?",
+    "options": [
+      ".webm — nagranie VP9 działa w każdej przeglądarce, a MP4 tylko w Chromium",
+      ".mp4 — Playwright koduje AV1 zewnętrznym FFmpeg w każdej przeglądarce",
+      ".mp4 z opcją quality, która włącza kodowanie AV1 w Firefoksie i WebKicie",
+      "Bez znaczenia — Playwright zawsze zapisuje plik w formacie wynikającym z przeglądarki"
+    ],
+    "correct": 0,
+    "explanation": "screencast.start() zapisuje MP4 z AV1, gdy ścieżka kończy się na .mp4, ale tylko w Chromium, który używa wbudowanego enkodera (bez zewnętrznego FFmpeg). Notatki wydania zalecają .webm do nagrań VP9 w dowolnej przeglądarce. Opcja quality nie dotyczy nagrań MP4.",
+    "source_url": "https://github.com/microsoft/playwright/releases/tag/v1.66.0",
+    "added_on": "2026-12-15"
   }
 ]

@@ -976,6 +976,22 @@
     "added_on": "2026-11-27"
   },
   {
+    "id": "angular-mid-039",
+    "technology": "angular",
+    "level": "mid",
+    "topic": "signals-and-templates",
+    "kind": "single_choice",
+    "added_on": "2026-12-15"
+  },
+  {
+    "id": "angular-mid-040",
+    "technology": "angular",
+    "level": "mid",
+    "topic": "signal-forms",
+    "kind": "single_choice",
+    "added_on": "2026-12-15"
+  },
+  {
     "id": "angular-senior-001",
     "technology": "angular",
     "level": "senior",
@@ -1134,6 +1150,14 @@
     "topic": "signals-in-depth",
     "kind": "single_choice",
     "added_on": "2026-12-13"
+  },
+  {
+    "id": "angular-senior-021",
+    "technology": "angular",
+    "level": "senior",
+    "topic": "router-and-http",
+    "kind": "single_choice",
+    "added_on": "2026-12-15"
   },
   {
     "id": "aws-junior-001",
@@ -4600,6 +4624,14 @@
     "added_on": "2026-12-07"
   },
   {
+    "id": "nextjs-mid-025",
+    "technology": "nextjs",
+    "level": "mid",
+    "topic": "app-router",
+    "kind": "single_choice",
+    "added_on": "2026-12-15"
+  },
+  {
     "id": "nextjs-senior-001",
     "technology": "nextjs",
     "level": "senior",
@@ -4934,6 +4966,14 @@
     "topic": "upgrades-and-security",
     "kind": "single_choice",
     "added_on": "2026-12-11"
+  },
+  {
+    "id": "nodejs-junior-022",
+    "technology": "nodejs",
+    "level": "junior",
+    "topic": "cli-and-tooling",
+    "kind": "single_choice",
+    "added_on": "2026-12-15"
   },
   {
     "id": "nodejs-mid-001",
@@ -5550,6 +5590,30 @@
     "topic": "upgrades-and-security",
     "kind": "single_choice",
     "added_on": "2026-12-11"
+  },
+  {
+    "id": "nodejs-mid-078",
+    "technology": "nodejs",
+    "level": "mid",
+    "topic": "production-runtime",
+    "kind": "single_choice",
+    "added_on": "2026-12-15"
+  },
+  {
+    "id": "nodejs-mid-079",
+    "technology": "nodejs",
+    "level": "mid",
+    "topic": "modules-and-http",
+    "kind": "single_choice",
+    "added_on": "2026-12-15"
+  },
+  {
+    "id": "nodejs-mid-080",
+    "technology": "nodejs",
+    "level": "mid",
+    "topic": "modules-and-http",
+    "kind": "single_choice",
+    "added_on": "2026-12-15"
   },
   {
     "id": "nodejs-senior-001",
@@ -7632,6 +7696,30 @@
     "added_on": "2026-12-14"
   },
   {
+    "id": "testing-mid-035",
+    "technology": "testing",
+    "level": "mid",
+    "topic": "test-infrastructure",
+    "kind": "single_choice",
+    "added_on": "2026-12-15"
+  },
+  {
+    "id": "testing-mid-036",
+    "technology": "testing",
+    "level": "mid",
+    "topic": "e2e-in-depth",
+    "kind": "single_choice",
+    "added_on": "2026-12-15"
+  },
+  {
+    "id": "testing-mid-037",
+    "technology": "testing",
+    "level": "mid",
+    "topic": "test-infrastructure",
+    "kind": "single_choice",
+    "added_on": "2026-12-15"
+  },
+  {
     "id": "testing-senior-001",
     "technology": "testing",
     "level": "senior",
@@ -8886,5 +8974,21 @@
     "topic": "reactivity-in-depth",
     "kind": "single_choice",
     "added_on": "2026-12-13"
+  },
+  {
+    "id": "vue-senior-022",
+    "technology": "vue",
+    "level": "senior",
+    "topic": "hydration",
+    "kind": "single_choice",
+    "added_on": "2026-12-15"
+  },
+  {
+    "id": "vue-senior-023",
+    "technology": "vue",
+    "level": "senior",
+    "topic": "performance-and-ssr",
+    "kind": "single_choice",
+    "added_on": "2026-12-15"
   }
 ]

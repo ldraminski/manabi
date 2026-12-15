@@ -343,5 +343,38 @@
     "explanation": "Dokumentacja zaleca do integracji z zewnętrznymi systemami stanu shallowRef — jest reaktywny tylko na przypisanie .value, a wewnętrzna wartość nie jest głęboko zamieniana na proxy. Niemutowalne struktury (Immer) tworzą nowe obiekty, które współdzielą niezmienione części ze starymi, więc każda wersja to tani snapshot do historii undo/redo. Kopiowanie lub serializacja całego drzewa po każdej edycji to właśnie kosztowne podejście, którego chcemy uniknąć.",
     "source_url": "https://github.com/vuejs/docs/blob/main/src/guide/extras/reactivity-in-depth.md",
     "added_on": "2026-12-13"
+  },
+  {
+    "id": "vue-senior-022",
+    "topic": "hydration",
+    "kind": "single_choice",
+    "prompt": "Przed Vue 3.5.47 komponent renderuje h('div', { 'data-id': 10n, title: 10n }, 'x'). Co trafiało do HTML z SSR?",
+    "options": [
+      "<div>x</div> — SSR pomijał atrybuty z wartością BigInt, choć render po stronie klienta je ustawiał",
+      "<div data-id=\"10\" title=\"10\">x</div>, tak jak na kliencie",
+      "<div data-id=\"10n\" title=\"10n\">x</div>",
+      "Render rzucał TypeError, bo BigInt nie da się zserializować"
+    ],
+    "correct": 0,
+    "explanation": "Pomocnik isRenderableAttrValue akceptował tylko string, number i boolean, więc ssrRenderAttr i ssrRenderDynamicAttr zwracały pusty napis dla bigint. Sprawdzanie przy hydratacji korzystało z tej samej funkcji i nie zgłaszało niezgodności. Od 3.5.47 SSR renderuje data-id=\"10\", tak jak klient.",
+    "source_url": "https://github.com/vuejs/core/pull/16185",
+    "added_on": "2026-12-15"
+  },
+  {
+    "id": "vue-senior-023",
+    "topic": "performance-and-ssr",
+    "kind": "single_choice",
+    "prompt": "Przed Vue 3.5.47 SSR renderował styl z kluczem WebkitLineClamp. Dlaczego tekst z serwera nie był przycinany?",
+    "code": "h('p', { style: { display: '-webkit-box', WebkitBoxOrient: 'vertical', WebkitLineClamp: 3 } }, 'text')",
+    "options": [
+      "stringifyStyle gubił wiodący myślnik i generował webkit-line-clamp:3, które przeglądarka ignoruje",
+      "SSR pomijał wszystkie właściwości z prefiksem dostawcy",
+      "SSR zapisywał klucz dosłownie jako WebkitLineClamp:3",
+      "Właściwości z prefiksem były dodawane dopiero przy hydratacji"
+    ],
+    "correct": 0,
+    "explanation": "hyphenate() nigdy nie dodaje myślnika przed pierwszym znakiem, więc WebkitLineClamp zamieniał się w webkit-line-clamp. Hydratacja zostawiała atrybut z serwera, a sprawdzanie niezgodności w dev porównywało z tym samym błędnym napisem, więc ostrzeżenia nie było. Od 3.5.47 klucze zaczynające się od webkit-, moz- i ms- dostają wiodący myślnik.",
+    "source_url": "https://github.com/vuejs/core/pull/15864",
+    "added_on": "2026-12-15"
   }
 ]

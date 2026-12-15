@@ -626,5 +626,37 @@
     "explanation": "Trasy przodków inicjalizują się równolegle i mogą robić to asynchronicznie, więc ich zasoby nie są dostępne w trakcie konfigurowania trasy. Wywołanie ctx.resources() synchronicznie w ciele funkcji resources rzuca błąd i psuje nawigację. Trzeba czytać je reaktywnie w params, najlepiej przez chain(ctx.resources()['user'] as Resource<User>), które przekazuje też stan loading, error i idle przodka.",
     "source_url": "https://github.com/angular/angular/blob/main/adev/src/content/guide/routing/data-fetching-with-resources.md",
     "added_on": "2026-11-27"
+  },
+  {
+    "id": "angular-mid-039",
+    "topic": "signals-and-templates",
+    "kind": "single_choice",
+    "prompt": "Funkcja params zasobu (resource) rzuca wyjątek, więc status() to 'error'. Co od Angulara 22.3.3 robi wywołanie reload()?",
+    "options": [
+      "Zwraca false, status zostaje 'error', a loader się nie uruchamia; zasób wróci do pracy, gdy zmienią się sygnały czytane w params",
+      "Uruchamia loader ponownie z ostatnim poprawnym żądaniem",
+      "Przełącza status na 'idle' i czyści błąd",
+      "Rzuca ResourceValueError w miejscu wywołania"
+    ],
+    "correct": 0,
+    "explanation": "Przed poprawką reload() przy błędzie w params przełączał zasób na 'idle', choć error() dalej zwracał błąd, a hasValue() i snapshot() rzucały ResourceValueError. Od 22.3.3 reload() zwraca false, gdy params są w stanie błędu lub nie ma żądania, więc stan się nie zmienia i loader nie startuje. Test poprawki potwierdza też powrót do działania po zmianie sygnału źródłowego.",
+    "source_url": "https://github.com/angular/angular/commit/81c62cde22a473e33cb824d6323c477bc31eed5e",
+    "added_on": "2026-12-15"
+  },
+  {
+    "id": "angular-mid-040",
+    "topic": "signal-forms",
+    "kind": "single_choice",
+    "prompt": "Angular 22.4.0-next.1 pozwala wiązać liczbowe modele Signal Forms z natywnym <select [formField]>. Które pole nadal da błąd typu?",
+    "options": [
+      "signal<string | number>(1)",
+      "signal<number | null>(1)",
+      "signal<1 | 2 | null>(1)",
+      "Pole typu enum Priority { Low = 1, High = 2 }"
+    ],
+    "correct": 0,
+    "explanation": "Zmiana obsługuje number, number | null, unie literałów liczbowych i liczbowe enumy. Testy commita sprawdzają, że pola typu string | null, string | number oraz boolean przy <select> nadal kończą się błędem typu.",
+    "source_url": "https://github.com/angular/angular/commit/9f81786d45942b97fe0e19d8cca5a2e4500ab193",
+    "added_on": "2026-12-15"
   }
 ]

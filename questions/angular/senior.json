@@ -323,5 +323,21 @@
     "explanation": "afterRenderEffect bez podanych faz uruchamia callback w fazie mixedReadWrite, przed czym dokumentacja ostrzega, bo może to powodować dodatkowe reflowy. Fazy earlyRead, write, mixedReadWrite i read wykonują się w tej kolejności; wartość zwrócona z jednej fazy trafia do następnej jako Signal. effect() działa przed aktualizacją DOM przez Angulara, więc nie nadaje się do pomiarów.",
     "source_url": "https://github.com/angular/angular/blob/main/adev/src/content/guide/signals/effect.md",
     "added_on": "2026-12-13"
+  },
+  {
+    "id": "angular-senior-021",
+    "topic": "router-and-http",
+    "kind": "single_choice",
+    "prompt": "Angular 22.4.0-next.1 dodaje componentLoadStrategy w RouterConfigOptions. Trasa ma wolny guard i resolver, a loadComponent pobiera duży chunk. Która wartość zaczyna pobieranie wszystkich dopasowanych komponentów równolegle zaraz po dopasowaniu całego URL (po przekierowaniach, canMatch i loadChildren), tak by nakładało się na guardy i resolvery?",
+    "options": [
+      "'onRecognize'",
+      "'deferred'",
+      "'onMatch'",
+      "'eager'"
+    ],
+    "correct": 0,
+    "explanation": "'deferred' to domyślne zachowanie: loadComponent startuje dopiero po guardach i resolverach. 'onRecognize' uruchamia loadComponent wszystkich dopasowanych tras równolegle po zakończeniu pracy Recognizera. 'onMatch' startuje jeszcze wcześniej — przy dopasowaniu każdej trasy, dla tras z children przed dopasowaniem dzieci. Wartości 'eager' nie ma.",
+    "source_url": "https://github.com/angular/angular/pull/72319",
+    "added_on": "2026-12-15"
   }
 ]

@@ -388,5 +388,21 @@
     "explanation": "app/error.tsx nie łapie błędów layoutu z tego samego segmentu, więc dla głównego layoutu służy global-error.tsx. Gdy jest aktywny, zastępuje główny layout, dlatego musi sam zdefiniować <html> i <body> oraz zaimportować style i fonty, których potrzebuje. Jak każda granica błędu jest Client Componentem.",
     "source_url": "https://github.com/vercel/next.js/blob/canary/docs/01-app/03-api-reference/03-file-conventions/error.mdx",
     "added_on": "2026-12-07"
+  },
+  {
+    "id": "nextjs-mid-025",
+    "topic": "app-router",
+    "kind": "single_choice",
+    "prompt": "Server Action kończy się wywołaniem permanentRedirect('/new') bez drugiego argumentu. Jak według dokumentacji zmieni się historia przeglądarki?",
+    "options": [
+      "Doda nowy wpis (push); poza Server Actions domyślne jest replace",
+      "Zastąpi bieżący wpis (replace), bo przekierowanie stałe zawsze używa replace",
+      "Nie zmieni się — w Server Action permanentRedirect zwraca tylko status 308 bez nawigacji",
+      "Doda wpis tylko wtedy, gdy jawnie przekażesz RedirectType.push; domyślnie nic nie robi"
+    ],
+    "correct": 0,
+    "explanation": "Dokumentacja permanentRedirect podaje domyślny typ push w Server Actions i replace wszędzie indziej, tak samo jak przy redirect(). W praktyce permanentRedirect w Server Actions używał replace, dopóki poprawka z v16.6.0-canary.16 (PR #103209) nie wyrównała go z redirect(). Przy formularzu bez JS odpowiedź ma status 303, w pozostałych przypadkach 308.",
+    "source_url": "https://github.com/vercel/next.js/blob/canary/docs/01-app/03-api-reference/04-functions/permanentRedirect.mdx",
+    "added_on": "2026-12-15"
   }
 ]

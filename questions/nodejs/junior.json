@@ -332,5 +332,22 @@
     "explanation": "Node.js 20 ma status EOL (ostatnia aktualizacja: marzec 2026). Ogłoszenie o wydaniach bezpieczeństwa mówi, że wersje End-of-Life są zawsze podatne, gdy pojawia się security release. Rozwiązaniem jest przejście na wspieraną linię LTS (22, 24 lub 26) w najnowszej wersji.",
     "source_url": "https://nodejs.org/en/blog/vulnerability/december-2026-security-releases",
     "added_on": "2026-12-11"
+  },
+  {
+    "id": "nodejs-junior-022",
+    "topic": "cli-and-tooling",
+    "kind": "single_choice",
+    "prompt": "package.json ma skrypty prestart i start. Co uruchomi polecenie node --run start?",
+    "code": "{\n  \"scripts\": {\n    \"prestart\": \"node check-env.js\",\n    \"start\": \"node server.js\"\n  }\n}",
+    "options": [
+      "Tylko start — node --run celowo nie uruchamia skryptów pre i post",
+      "Najpierw prestart, potem start, tak jak npm run start",
+      "Tylko prestart, bo ma pierwszeństwo przed start",
+      "Zakończy się błędem, bo node --run nie obsługuje plików z hookami pre"
+    ],
+    "correct": 0,
+    "explanation": "Dokumentacja node --run wprost wymienia uruchamianie skryptów pre i post jako funkcję innych narzędzi run, którą Node.js celowo pomija (podobnie jak zmienne środowiskowe specyficzne dla menedżera pakietów). Jeśli projekt polega na prestart, trzeba go wywołać jawnie albo zostać przy npm run.",
+    "source_url": "https://nodejs.org/api/cli.html#--run",
+    "added_on": "2026-12-15"
   }
 ]
