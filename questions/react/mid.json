@@ -546,5 +546,21 @@
     "explanation": "Client Component może renderować Server Component, jeśli dostaje go jako JSX w propsach, np. children. Wtedy moduł kliencki w ogóle nie importuje Cart — robi to serwerowy Page, a Cart wykonuje się na serwerze, zanim Modal zacznie się renderować. Import w Modal.js zrobiłby z Cart część kodu klienckiego. 'use server' oznacza Server Functions, a nie Server Components.",
     "source_url": "https://github.com/reactjs/react.dev/blob/main/src/content/reference/rsc/use-client.md",
     "added_on": "2026-12-07"
+  },
+  {
+    "id": "react-mid-034",
+    "topic": "rendering-in-depth",
+    "kind": "single_choice",
+    "prompt": "W którym z tych przypadków użycie indeksu tablicy jako key jest akceptowalne?",
+    "options": [
+      "Lista wersów wiersza, która nigdy się nie zmienia ani nie jest przestawiana",
+      "Lista zadań, do której można dodawać nowe zadania na początku",
+      "Tabela produktów sortowana po kliknięciu w nagłówek kolumny",
+      "Lista koszyka, z której można usuwać pozycje"
+    ],
+    "correct": 0,
+    "explanation": "Indeks jako key wiąże stan i element DOM z pozycją, a nie z konkretnym elementem danych. Gdy elementy są wstawiane, usuwane lub przestawiane, pozycje się przesuwają i React dopasowuje stan do złych elementów — to prowadzi do trudnych do znalezienia błędów. Indeks to także domyślny key, gdy żadnego nie podasz. Jest bezpieczny tylko dla listy, której kolejność i skład się nie zmieniają, np. wersów wiersza.",
+    "source_url": "https://github.com/reactjs/react.dev/blob/main/src/content/learn/rendering-lists.md",
+    "added_on": "2026-12-16"
   }
 ]

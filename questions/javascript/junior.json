@@ -425,5 +425,22 @@
     "explanation": "Klamry po strzałce tworzą ciało blokowe, a w nim wartość trzeba zwrócić jawnie przez return. Bez return funkcja zwraca undefined dla każdego elementu. Niejawny zwrot działa tylko w zapisie (n) => n * 2.",
     "source_url": "https://github.com/mdn/content/blob/main/files/en-us/web/javascript/reference/functions/arrow_functions/index.md",
     "added_on": "2026-12-09"
+  },
+  {
+    "id": "javascript-junior-028",
+    "topic": "arrays",
+    "kind": "single_choice",
+    "prompt": "Co wypisze ten kod?",
+    "code": "const scores = [5, 12, 8];\nconsole.log(scores[-1], scores.at(-1));",
+    "options": [
+      "undefined 8",
+      "8 8",
+      "5 8",
+      "undefined undefined"
+    ],
+    "correct": 0,
+    "explanation": "W nawiasach kwadratowych -1 jest traktowane jak zwykła nazwa właściwości \"-1\", której tablica nie ma, więc wynik to undefined. Metoda at() obsługuje indeksy ujemne i liczy je od końca: at(-1) to ostatni element. To krótszy zapis niż scores[scores.length - 1].",
+    "source_url": "https://github.com/mdn/content/blob/main/files/en-us/web/javascript/reference/global_objects/array/at/index.md",
+    "added_on": "2026-12-16"
   }
 ]

@@ -658,5 +658,21 @@
     "explanation": "Zmiana obsługuje number, number | null, unie literałów liczbowych i liczbowe enumy. Testy commita sprawdzają, że pola typu string | null, string | number oraz boolean przy <select> nadal kończą się błędem typu.",
     "source_url": "https://github.com/angular/angular/commit/9f81786d45942b97fe0e19d8cca5a2e4500ab193",
     "added_on": "2026-12-15"
+  },
+  {
+    "id": "angular-mid-041",
+    "topic": "components-in-depth",
+    "kind": "single_choice",
+    "prompt": "Własny pipe joinNames ma domyślne ustawienia (jest pure) i w szablonie dostaje tablicę: {{ names | joinNames }}. Komponent dodaje imię przez this.names.push('Ala'). Czy wynik pipe’a się zmieni?",
+    "options": [
+      "Nie — pure pipe uruchamia się ponownie dopiero, gdy zmieni się referencja tablicy; trzeba przypisać nową tablicę, np. [...this.names, 'Ala']",
+      "Tak — Angular porównuje zawartość tablicy przy każdej detekcji zmian",
+      "Tak, ale dopiero po ręcznym wywołaniu ngOnChanges",
+      "Nie — pipe’y wykonują się tylko raz, przy pierwszym renderowaniu komponentu"
+    ],
+    "correct": 0,
+    "explanation": "Domyślnie pipe’y są pure: Angular wywołuje transform ponownie tylko wtedy, gdy zmieni się wartość prymitywna albo referencja obiektu lub tablicy. Mutacja przez push zostawia tę samą referencję, więc pipe nie jest wywoływany. Rozwiązania: nowa tablica (najlepiej niemutowalne aktualizacje) albo pure: false, ale pipe nieczysty uruchamia się przy każdej detekcji zmian, co może być kosztowne.",
+    "source_url": "https://github.com/angular/angular/blob/main/adev/src/content/guide/templates/pipes.md",
+    "added_on": "2026-12-16"
   }
 ]

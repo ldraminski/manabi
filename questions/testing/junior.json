@@ -322,5 +322,38 @@
     "explanation": "toContain porównuje elementy tablicy przez ===, więc nowy obiekt o tych samych polach nie jest „tym samym” elementem. toContainEqual porównuje rekurencyjnie wszystkie pola, a nie tożsamość obiektu.",
     "source_url": "https://github.com/jestjs/jest/blob/main/docs/ExpectAPI.md",
     "added_on": "2026-12-09"
+  },
+  {
+    "id": "testing-junior-021",
+    "topic": "unit-tests",
+    "kind": "single_choice",
+    "prompt": "Ile testów uruchomi Vitest i jak będą nazwane?",
+    "code": "import { expect, test } from 'vitest'\n\ntest.each([\n  [1, 1, 2],\n  [1, 2, 3],\n  [2, 1, 3],\n])('add(%i, %i) -> %i', (a, b, expected) => {\n  expect(a + b).toBe(expected)\n})",
+    "options": [
+      "Trzy: add(1, 1) -> 2, add(1, 2) -> 3, add(2, 1) -> 3",
+      "Jeden test o nazwie add(%i, %i) -> %i, sprawdzający trzy przypadki",
+      "Trzy testy, każdy o nazwie add(%i, %i) -> %i",
+      "Dziewięć — po jednym dla każdej liczby w tablicach"
+    ],
+    "correct": 0,
+    "explanation": "test.each uruchamia ten sam test osobno dla każdego wiersza danych. Elementy wiersza trafiają do parametrów funkcji i są wstawiane w nazwę w miejsce znaczników printf, takich jak %i (liczba całkowita) czy %s (tekst). Każdy przypadek jest więc osobnym testem z czytelną nazwą w raporcie.",
+    "source_url": "https://github.com/vitest-dev/vitest/blob/main/docs/api/test.md",
+    "added_on": "2026-12-16"
+  },
+  {
+    "id": "testing-junior-022",
+    "topic": "unit-tests",
+    "kind": "single_choice",
+    "prompt": "Podczas debugowania oznaczyłeś jeden test jako test.only i zapomniałeś to usunąć przed pushem. Co zrobi Vitest uruchomiony w CI (domyślna konfiguracja)?",
+    "options": [
+      "Zgłosi błąd, bo w CI flaga only jest domyślnie niedozwolona",
+      "Po cichu uruchomi tylko ten jeden test i pokaże zielony wynik",
+      "Zignoruje only i uruchomi wszystkie testy",
+      "Pominie cały plik z tym testem"
+    ],
+    "correct": 0,
+    "explanation": "test.only uruchamia w danym pliku tylko oznaczone testy — przydatne lokalnie. Vitest wykrywa, że działa w CI, i zgłasza błąd, jeśli któryś test ma only, żeby zapomniane only nie wyłączyło po cichu reszty testów. To zachowanie zmienia opcja allowOnly.",
+    "source_url": "https://github.com/vitest-dev/vitest/blob/main/docs/api/test.md",
+    "added_on": "2026-12-16"
   }
 ]

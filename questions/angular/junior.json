@@ -327,5 +327,54 @@
     "explanation": "Wewnątrz @for dostępne są zmienne kontekstowe, m.in. $index (indeks liczony od 0), $count (liczba elementów), $first, $last, $even i $odd. Numer liczony od 1 to więc $index + 1. Zmiennych index, $position czy $length Angular nie udostępnia.",
     "source_url": "https://github.com/angular/angular/blob/main/adev/src/content/guide/templates/control-flow.md",
     "added_on": "2026-12-14"
+  },
+  {
+    "id": "angular-junior-021",
+    "topic": "signals-and-templates",
+    "kind": "single_choice",
+    "prompt": "Chcesz wyświetlić datę scheduledOn w formacie 'hh:mm' i w strefie czasowej UTC przy użyciu pipe’a date. Który zapis jest poprawny?",
+    "options": [
+      "{{ scheduledOn | date: 'hh:mm' : 'UTC' }}",
+      "{{ scheduledOn | date('hh:mm', 'UTC') }}",
+      "{{ scheduledOn | date: 'hh:mm', 'UTC' }}",
+      "{{ scheduledOn | date: ['hh:mm', 'UTC'] }}"
+    ],
+    "correct": 0,
+    "explanation": "Parametry pipe’a podaje się po nazwie, po dwukropku. Kolejne parametry też oddziela się dwukropkiem, a nie przecinkiem. DatePipe przyjmuje jako pierwszy parametr format, a jako drugi strefę czasową.",
+    "source_url": "https://github.com/angular/angular/blob/main/adev/src/content/guide/templates/pipes.md",
+    "added_on": "2026-12-16"
+  },
+  {
+    "id": "angular-junior-022",
+    "topic": "signals-and-templates",
+    "kind": "single_choice",
+    "prompt": "W jakiej kolejności Angular zastosuje pipe’y w tym wyrażeniu?",
+    "code": "<p>Wydarzenie odbędzie się {{ scheduledOn | date | uppercase }}.</p>",
+    "options": [
+      "Od lewej do prawej: najpierw date formatuje datę, potem uppercase zamienia wynik na wielkie litery",
+      "Od prawej do lewej: najpierw uppercase, potem date",
+      "Oba pipe’y dostają oryginalną wartość scheduledOn, a wynik jest łączony",
+      "To błąd — w jednym wyrażeniu można użyć tylko jednego pipe’a"
+    ],
+    "correct": 0,
+    "explanation": "Pipe’y można łączyć w łańcuch. Angular wykonuje je od lewej do prawej, a każdy kolejny dostaje wynik poprzedniego. Tu date zamienia datę na tekst, a uppercase zmienia ten tekst na wielkie litery.",
+    "source_url": "https://github.com/angular/angular/blob/main/adev/src/content/guide/templates/pipes.md",
+    "added_on": "2026-12-16"
+  },
+  {
+    "id": "angular-junior-023",
+    "topic": "components",
+    "kind": "single_choice",
+    "prompt": "Szablon komponentu zawiera {{ amount | currency }}, a kompilacja zgłasza, że nie zna pipe’a o nazwie currency. Jak to naprawić?",
+    "options": [
+      "Zaimportować CurrencyPipe z @angular/common i dodać go do tablicy imports komponentu",
+      "Dodać CurrencyPipe do providers komponentu",
+      "Wstrzyknąć CurrencyPipe przez inject() w klasie komponentu",
+      "Zamienić zapis na {{ currency(amount) }}"
+    ],
+    "correct": 0,
+    "explanation": "Pipe’y używane w szablonie komponentu trzeba dodać do jego imports, tak jak inne komponenty i dyrektywy. Wbudowane pipe’y, takie jak CurrencyPipe czy DatePipe, są w @angular/common. providers i inject() służą do wstrzykiwania zależności i nie rejestrują pipe’a w szablonie.",
+    "source_url": "https://github.com/angular/angular/blob/main/adev/src/content/guide/templates/pipes.md",
+    "added_on": "2026-12-16"
   }
 ]

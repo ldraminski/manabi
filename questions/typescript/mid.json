@@ -420,5 +420,73 @@
     "explanation": "TypeScript 5.4 zachowuje zawężenie parametrów i zmiennych let w niehoistowanych funkcjach utworzonych po ostatnim przypisaniu. Analiza nie działa jednak, gdy zmienna jest przypisywana gdziekolwiek w zagnieżdżonej funkcji, bo kompilator nie wie, kiedy ta funkcja się wykona. Bez linii z reset kod kompiluje się bez błędu.",
     "source_url": "https://github.com/microsoft/TypeScript-Website/blob/v2/packages/documentation/copy/en/release-notes/TypeScript%205.4.md",
     "added_on": "2026-12-13"
+  },
+  {
+    "id": "typescript-mid-026",
+    "topic": "tooling",
+    "kind": "single_choice",
+    "prompt": "W tsconfig włączono noUncheckedIndexedAccess. Jakie typy mają sysName i nodeEnv?",
+    "code": "interface EnvironmentVars {\n  NAME: string;\n  OS: string;\n  [propName: string]: string;\n}\n\ndeclare const env: EnvironmentVars;\n\nconst sysName = env.NAME;\nconst nodeEnv = env.NODE_ENV;",
+    "options": [
+      "sysName: string, nodeEnv: string | undefined",
+      "Oba mają typ string | undefined",
+      "Oba mają typ string — flaga dotyczy tylko tablic",
+      "sysName: string, a env.NODE_ENV to błąd kompilacji, bo NODE_ENV nie jest zadeklarowane"
+    ],
+    "correct": 0,
+    "explanation": "noUncheckedIndexedAccess dodaje undefined tylko do pól, które nie są zadeklarowane wprost i są pokryte przez sygnaturę indeksu. NAME jest zadeklarowane, więc zostaje string. NODE_ENV pochodzi z sygnatury indeksu, więc dostaje string | undefined. Bez flagi oba byłyby typu string. Odczyt przez sygnaturę indeksu nie jest błędem — zabrania go dopiero inna flaga, noPropertyAccessFromIndexSignature, i to tylko w zapisie z kropką.",
+    "source_url": "https://github.com/microsoft/TypeScript-Website/blob/v2/packages/tsconfig-reference/copy/en/options/noUncheckedIndexedAccess.md",
+    "added_on": "2026-12-16"
+  },
+  {
+    "id": "typescript-mid-027",
+    "topic": "tooling",
+    "kind": "single_choice",
+    "prompt": "W tsconfig włączono exactOptionalPropertyTypes. Która linia zgłosi błąd kompilacji?",
+    "code": "interface UserDefaults {\n  colorThemeOverride?: \"dark\" | \"light\";\n}\n\ndeclare const settings: UserDefaults;",
+    "options": [
+      "settings.colorThemeOverride = \"dark\";",
+      "settings.colorThemeOverride = undefined;",
+      "const empty: UserDefaults = {};",
+      "Żadna — ? zawsze dopuszcza undefined"
+    ],
+    "correct": 1,
+    "explanation": "Bez tej flagi właściwość opcjonalna przyjmuje też undefined. Z exactOptionalPropertyTypes ? znaczy tylko „właściwości może nie być”, więc jawne przypisanie undefined jest błędem. To ma znaczenie, bo obiekt z colorThemeOverride: undefined zachowuje się inaczej niż obiekt bez tego klucza, np. w \"colorThemeOverride\" in settings. Pominięcie właściwości ({}) nadal jest poprawne.",
+    "source_url": "https://github.com/microsoft/TypeScript-Website/blob/v2/packages/tsconfig-reference/copy/en/options/exactOptionalPropertyTypes.md",
+    "added_on": "2026-12-16"
+  },
+  {
+    "id": "typescript-mid-028",
+    "topic": "tooling",
+    "kind": "single_choice",
+    "prompt": "W tsconfig jest useUnknownInCatchVariables: true. Co trzeba zmienić, żeby ten kod się skompilował?",
+    "code": "try {\n  await save();\n} catch (err) {\n  console.log(err.message);\n}",
+    "options": [
+      "Zawęzić typ, np. if (err instanceof Error) console.log(err.message)",
+      "Nic — w catch zmienna zawsze ma typ Error",
+      "Zadeklarować catch (err: Error)",
+      "Zamienić console.log na console.error"
+    ],
+    "correct": 0,
+    "explanation": "Z tą flagą zmienna w catch ma typ unknown zamiast any, więc nie można od razu odczytać err.message. Rzucić można dowolną wartość, nie tylko Error, dlatego trzeba ją najpierw sprawdzić, np. przez instanceof Error. Adnotacja w catch może być tylko any albo unknown, więc catch (err: Error) się nie skompiluje. Flaga wchodzi w skład strict.",
+    "source_url": "https://github.com/microsoft/TypeScript-Website/blob/v2/packages/tsconfig-reference/copy/en/options/useUnknownInCatchVariables.md",
+    "added_on": "2026-12-16"
+  },
+  {
+    "id": "typescript-mid-029",
+    "topic": "tooling",
+    "kind": "single_choice",
+    "prompt": "W tsconfig włączono noPropertyAccessFromIndexSignature. Który odczyt zgłosi błąd?",
+    "code": "interface GameSettings {\n  speed: \"fast\" | \"medium\" | \"slow\";\n  quality: \"high\" | \"low\";\n  [key: string]: string;\n}\n\ndeclare const settings: GameSettings;",
+    "options": [
+      "settings.speed",
+      "settings.username",
+      "settings[\"username\"]",
+      "settings[\"quality\"]"
+    ],
+    "correct": 1,
+    "explanation": "Flaga wymaga, żeby pola, których typ wynika tylko z sygnatury indeksu, odczytywać przez nawiasy: settings[\"username\"]. Zapis z kropką zostaje dla pól zadeklarowanych wprost, jak speed. Dzięki temu w kodzie widać, które właściwości na pewno istnieją, a które są tylko „jakimś kluczem”. Zadeklarowane pola można czytać na oba sposoby.",
+    "source_url": "https://github.com/microsoft/TypeScript-Website/blob/v2/packages/tsconfig-reference/copy/en/options/noPropertyAccessFromIndexSignature.md",
+    "added_on": "2026-12-16"
   }
 ]

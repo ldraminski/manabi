@@ -572,5 +572,21 @@
     "explanation": "Git czyta wzorce z $GIT_COMMON_DIR/info/exclude, czyli z katalogu wspólnego dla wszystkich worktree połączonych z tym samym repozytorium (dokumentacja doprecyzowała to w Git 2.55). Plik nie jest śledzony, więc niczego się nie commituje.",
     "source_url": "https://github.com/git/git/blob/master/Documentation/gitignore.adoc",
     "added_on": "2026-11-28"
+  },
+  {
+    "id": "git-mid-037",
+    "topic": "history-and-recovery",
+    "kind": "single_choice",
+    "prompt": "Na main zmiany trafiają tylko przez merge commity PR-ów, a autorzy co jakiś czas mergują main do swoich gałęzi feature. Chcesz zobaczyć historię main tak, jak rosła: same merge’e PR-ów, bez pojedynczych commitów z gałęzi i bez merge’ów main → feature. Które polecenie?",
+    "options": [
+      "git log --first-parent main",
+      "git log --merges main",
+      "git log --no-merges main",
+      "git log --oneline main"
+    ],
+    "correct": 0,
+    "explanation": "--first-parent przy każdym merge commicie idzie tylko za pierwszym rodzicem, czyli za gałęzią, do której mergowano. Pomija więc commity wniesione przez merge, w tym merge’e main → feature wewnątrz gałęzi. --merges pokazuje wszystkie merge commity osiągalne z main, także te z gałęzi feature. --no-merges robi odwrotnie: ukrywa merge’e i zostawia pojedyncze commity.",
+    "source_url": "https://github.com/git/git/blob/master/Documentation/rev-list-options.adoc",
+    "added_on": "2026-12-16"
   }
 ]

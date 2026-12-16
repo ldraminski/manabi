@@ -672,6 +672,30 @@
     "added_on": "2026-12-14"
   },
   {
+    "id": "angular-junior-021",
+    "technology": "angular",
+    "level": "junior",
+    "topic": "signals-and-templates",
+    "kind": "single_choice",
+    "added_on": "2026-12-16"
+  },
+  {
+    "id": "angular-junior-022",
+    "technology": "angular",
+    "level": "junior",
+    "topic": "signals-and-templates",
+    "kind": "single_choice",
+    "added_on": "2026-12-16"
+  },
+  {
+    "id": "angular-junior-023",
+    "technology": "angular",
+    "level": "junior",
+    "topic": "components",
+    "kind": "single_choice",
+    "added_on": "2026-12-16"
+  },
+  {
     "id": "angular-mid-001",
     "technology": "angular",
     "level": "mid",
@@ -990,6 +1014,14 @@
     "topic": "signal-forms",
     "kind": "single_choice",
     "added_on": "2026-12-15"
+  },
+  {
+    "id": "angular-mid-041",
+    "technology": "angular",
+    "level": "mid",
+    "topic": "components-in-depth",
+    "kind": "single_choice",
+    "added_on": "2026-12-16"
   },
   {
     "id": "angular-senior-001",
@@ -2792,6 +2824,14 @@
     "added_on": "2026-11-28"
   },
   {
+    "id": "git-mid-037",
+    "technology": "git",
+    "level": "mid",
+    "topic": "history-and-recovery",
+    "kind": "single_choice",
+    "added_on": "2026-12-16"
+  },
+  {
     "id": "git-senior-001",
     "technology": "git",
     "level": "senior",
@@ -2950,6 +2990,14 @@
     "topic": "advanced-tools",
     "kind": "single_choice",
     "added_on": "2026-12-12"
+  },
+  {
+    "id": "git-senior-021",
+    "technology": "git",
+    "level": "senior",
+    "topic": "advanced-tools",
+    "kind": "single_choice",
+    "added_on": "2026-12-16"
   },
   {
     "id": "html-junior-001",
@@ -3702,6 +3750,14 @@
     "topic": "scope-and-functions",
     "kind": "single_choice",
     "added_on": "2026-12-09"
+  },
+  {
+    "id": "javascript-junior-028",
+    "technology": "javascript",
+    "level": "junior",
+    "topic": "arrays",
+    "kind": "single_choice",
+    "added_on": "2026-12-16"
   },
   {
     "id": "javascript-mid-001",
@@ -6592,6 +6648,14 @@
     "added_on": "2026-12-07"
   },
   {
+    "id": "react-mid-034",
+    "technology": "react",
+    "level": "mid",
+    "topic": "rendering-in-depth",
+    "kind": "single_choice",
+    "added_on": "2026-12-16"
+  },
+  {
     "id": "react-senior-001",
     "technology": "react",
     "level": "senior",
@@ -7096,6 +7160,14 @@
     "added_on": "2026-12-12"
   },
   {
+    "id": "rest-api-mid-021",
+    "technology": "rest-api",
+    "level": "mid",
+    "topic": "api-design-in-depth",
+    "kind": "single_choice",
+    "added_on": "2026-12-16"
+  },
+  {
     "id": "rest-api-senior-001",
     "technology": "rest-api",
     "level": "senior",
@@ -7422,6 +7494,22 @@
     "topic": "unit-tests",
     "kind": "single_choice",
     "added_on": "2026-12-09"
+  },
+  {
+    "id": "testing-junior-021",
+    "technology": "testing",
+    "level": "junior",
+    "topic": "unit-tests",
+    "kind": "single_choice",
+    "added_on": "2026-12-16"
+  },
+  {
+    "id": "testing-junior-022",
+    "technology": "testing",
+    "level": "junior",
+    "topic": "unit-tests",
+    "kind": "single_choice",
+    "added_on": "2026-12-16"
   },
   {
     "id": "testing-mid-001",
@@ -8254,6 +8342,38 @@
     "topic": "advanced-types",
     "kind": "single_choice",
     "added_on": "2026-12-13"
+  },
+  {
+    "id": "typescript-mid-026",
+    "technology": "typescript",
+    "level": "mid",
+    "topic": "tooling",
+    "kind": "single_choice",
+    "added_on": "2026-12-16"
+  },
+  {
+    "id": "typescript-mid-027",
+    "technology": "typescript",
+    "level": "mid",
+    "topic": "tooling",
+    "kind": "single_choice",
+    "added_on": "2026-12-16"
+  },
+  {
+    "id": "typescript-mid-028",
+    "technology": "typescript",
+    "level": "mid",
+    "topic": "tooling",
+    "kind": "single_choice",
+    "added_on": "2026-12-16"
+  },
+  {
+    "id": "typescript-mid-029",
+    "technology": "typescript",
+    "level": "mid",
+    "topic": "tooling",
+    "kind": "single_choice",
+    "added_on": "2026-12-16"
   },
   {
     "id": "typescript-senior-001",

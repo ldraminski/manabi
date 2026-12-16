@@ -326,5 +326,21 @@
     "explanation": "Zakres jest poprawny składniowo, ale zaczyna się za końcem pliku, więc nie da się go obsłużyć. Serwer odpowiada 416 i podaje w Content-Range gwiazdkę oraz aktualną długość zasobu (bytes */800), żeby klient wiedział, ile bajtów jest dostępnych. Przeglądarka zwykle uznaje wtedy pobieranie za niewznawialne albo pobiera cały plik bez Range.",
     "source_url": "https://github.com/mdn/content/blob/main/files/en-us/web/http/reference/status/416/index.md",
     "added_on": "2026-12-12"
+  },
+  {
+    "id": "rest-api-mid-021",
+    "topic": "api-design-in-depth",
+    "kind": "single_choice",
+    "prompt": "POST /tasks uruchamia zadanie emailDogOwners. Serwer nie pozwala, żeby dwa takie zadania działały równocześnie, a jedno już trwa. Który status najlepiej opisuje odrzucenie drugiego żądania?",
+    "options": [
+      "409 Conflict",
+      "400 Bad Request",
+      "429 Too Many Requests",
+      "403 Forbidden"
+    ],
+    "correct": 0,
+    "explanation": "409 Conflict oznacza, że żądanie jest sprzeczne z bieżącym stanem zasobu — tu z już trwającym zadaniem. Treść odpowiedzi powinna wyjaśnić konflikt, żeby klient mógł zdecydować, co dalej. 400 dotyczy błędnego żądania, a to jest poprawne. 429 służy do limitowania liczby żądań w czasie, a 403 oznacza brak uprawnień.",
+    "source_url": "https://github.com/mdn/content/blob/main/files/en-us/web/http/reference/status/409/index.md",
+    "added_on": "2026-12-16"
   }
 ]

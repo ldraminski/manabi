@@ -313,5 +313,21 @@
     "explanation": "Przy amend i rebase Git może skopiować notatki ze starego commita na nowy. notes.rewrite.<command> domyślnie ma wartość true, ale notes.rewriteRef nie ma wartości domyślnej — trzeba go ustawić (np. na refs/notes/commits), żeby przepisywanie notatek w ogóle działało. --update-refs przesuwa gałęzie wskazujące na przepisywane commity, nie notatki.",
     "source_url": "https://github.com/git/git/blob/master/Documentation/config/notes.adoc",
     "added_on": "2026-12-12"
+  },
+  {
+    "id": "git-senior-021",
+    "topic": "advanced-tools",
+    "kind": "single_choice",
+    "prompt": "Stara gałąź legacy ma zostać oznaczona jako scalona z main (żeby pojawiła się w historii), ale żadna jej zmiana nie może trafić do kodu — drzewo po merge’u ma być identyczne jak na main. Które polecenie to robi?",
+    "options": [
+      "git merge -s ours legacy",
+      "git merge -X ours legacy",
+      "git merge --squash legacy",
+      "git merge --no-ff legacy"
+    ],
+    "correct": 0,
+    "explanation": "Strategia ours (-s ours) w ogóle nie patrzy na zawartość drugiej gałęzi: tworzy merge commit, którego drzewo jest takie jak bieżący HEAD. Służy właśnie do „zamknięcia” starej historii gałęzi bocznej. Opcja -X ours strategii ort działa inaczej: tylko w konfliktujących fragmentach wybiera naszą stronę, a niekonfliktujące zmiany z legacy i tak trafiają do wyniku. --squash wprowadza zmiany bez merge commita, a --no-ff to zwykły merge.",
+    "source_url": "https://github.com/git/git/blob/master/Documentation/merge-strategies.adoc",
+    "added_on": "2026-12-16"
   }
 ]
