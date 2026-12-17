@@ -333,5 +333,39 @@
     "explanation": "Specyfikacja HTML traktuje fragment #top (oraz pusty #) specjalnie: gdy nie ma elementu o takim id, przeglądarka przewija na początek dokumentu. Inne fragmenty przewijają do elementu o pasującym id.",
     "source_url": "https://github.com/mdn/content/blob/main/files/en-us/web/html/reference/elements/a/index.md",
     "added_on": "2026-12-09"
+  },
+  {
+    "id": "html-junior-022",
+    "topic": "semantics-and-forms",
+    "kind": "single_choice",
+    "prompt": "Użytkownik próbuje wpisać w to pole 6 znaków. Co się stanie?",
+    "code": "<input type=\"text\" name=\"pin\" maxlength=\"4\">",
+    "options": [
+      "Przeglądarka nie pozwoli wpisać więcej niż 4 znaki",
+      "Wpisze 6 znaków, a przy wysyłaniu formularza wartość zostanie obcięta do 4",
+      "Wpisze 6 znaków, a pole zostanie oznaczone jako niepoprawne i zablokuje wysłanie formularza",
+      "Nic — maxlength to tylko podpowiedź dla czytników ekranu i nie ogranicza wpisywania"
+    ],
+    "correct": 0,
+    "explanation": "maxlength określa maksymalną długość tekstu, jaki użytkownik może wpisać w <input> lub <textarea>, a przeglądarka zwykle po prostu blokuje wpisywanie kolejnych znaków. Długość liczona jest w jednostkach UTF-16, co zwykle — choć nie zawsze — odpowiada liczbie znaków. Gdyby wartość była dłuższa, pole nie przeszłoby walidacji (validity.tooLong miałoby wartość true).",
+    "source_url": "https://github.com/mdn/content/blob/main/files/en-us/web/html/reference/attributes/maxlength/index.md",
+    "added_on": "2026-12-17"
+  },
+  {
+    "id": "html-junior-023",
+    "topic": "semantics-and-forms",
+    "kind": "single_choice",
+    "prompt": "Użytkownik wybiera „Poznań” i wysyła formularz. Jaka wartość pola city trafi do serwera?",
+    "code": "<select name=\"city\">\n  <option>Poznań</option>\n  <option value=\"waw\">Warszawa</option>\n</select>",
+    "options": [
+      "Poznań — bez atrybutu value wysyłany jest tekst opcji",
+      "Pusty napis, bo opcja nie ma atrybutu value",
+      "0 — indeks wybranej opcji",
+      "Pole city w ogóle nie zostanie wysłane"
+    ],
+    "correct": 0,
+    "explanation": "Atrybut value w <option> określa wartość wysyłaną z formularzem. Jeśli go brakuje, wartością jest treść tekstowa elementu <option>. Dlatego wybór „Poznań” wyśle city=Poznań, a wybór „Warszawa” — city=waw.",
+    "source_url": "https://github.com/mdn/content/blob/main/files/en-us/web/html/reference/elements/option/index.md",
+    "added_on": "2026-12-17"
   }
 ]

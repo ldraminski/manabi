@@ -356,5 +356,38 @@
     "explanation": "Vue pozwala dodać do v-on modyfikator klawisza: @keyup.enter wywoła handler tylko dla klawisza Enter. Jako modyfikatora można użyć dowolnej nazwy z KeyboardEvent.key zapisanej w kebab-case (np. .page-down). Nie ma zdarzenia enter, a modyfikator .native i kody liczbowe klawiszy nie działają w Vue 3.",
     "source_url": "https://github.com/vuejs/docs/blob/main/src/guide/essentials/event-handling.md",
     "added_on": "2026-12-14"
+  },
+  {
+    "id": "vue-junior-023",
+    "topic": "reactivity-and-templates",
+    "kind": "single_choice",
+    "prompt": "Co wyrenderuje ten szablon?",
+    "code": "<span v-for=\"n in 3\">{{ n }}</span>",
+    "options": [
+      "1 2 3",
+      "0 1 2",
+      "0 1 2 3",
+      "Błąd — v-for wymaga tablicy lub obiektu"
+    ],
+    "correct": 0,
+    "explanation": "v-for może przyjąć liczbę całkowitą — wtedy powtarza szablon tyle razy, przechodząc przez zakres 1…n. n zaczyna się od 1, a nie od 0, więc powstaną trzy elementy span z liczbami 1, 2 i 3.",
+    "source_url": "https://github.com/vuejs/docs/blob/main/src/guide/essentials/list.md",
+    "added_on": "2026-12-17"
+  },
+  {
+    "id": "vue-junior-024",
+    "topic": "reactivity-and-templates",
+    "kind": "single_choice",
+    "prompt": "Chcesz pokazywać i ukrywać dwa elementy naraz, więc owijasz je w <template v-show=\"open\">. Co z tego wyjdzie?",
+    "options": [
+      "To nie zadziała zgodnie z oczekiwaniem — v-show nie obsługuje <template>; użyj v-if na <template> albo prawdziwego elementu jako wrappera",
+      "Działa — Vue ustawi display: none na obu elementach w środku",
+      "Działa — v-show na <template> zachowuje się jak v-if",
+      "Vue zamieni <template> na <div> i ukryje go przez display: none"
+    ],
+    "correct": 0,
+    "explanation": "v-show przełącza właściwość CSS display na elemencie, a <template> nie jest renderowany do DOM, więc nie ma czego ukryć. Dokumentacja wprost mówi, że v-show nie obsługuje <template> ani nie działa z v-else. Do grupowania elementów służy v-if na <template> albo zwykły element-wrapper z v-show.",
+    "source_url": "https://github.com/vuejs/docs/blob/main/src/guide/essentials/conditional.md",
+    "added_on": "2026-12-17"
   }
 ]

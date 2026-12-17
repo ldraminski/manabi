@@ -348,5 +348,38 @@
     "explanation": ":has() wybiera element, jeśli przekazany selektor względny pasuje do co najmniej jednego elementu w jego obrębie — pozwala więc ostylować rodzica na podstawie dzieci. .card img i .card > img wybierają sam obrazek, a nie kartę. img + .card wybiera kartę stojącą tuż po obrazku.",
     "source_url": "https://github.com/mdn/content/blob/main/files/en-us/web/css/reference/selectors/_colon_has/index.md",
     "added_on": "2026-12-14"
+  },
+  {
+    "id": "css-junior-023",
+    "topic": "box-and-layout",
+    "kind": "single_choice",
+    "prompt": "Długi tytuł zawija się do kilku linii i nie pojawia się wielokropek. Czego brakuje?",
+    "code": ".title {\n  width: 200px;\n  text-overflow: ellipsis;\n}",
+    "options": [
+      "overflow: hidden i white-space: nowrap",
+      "display: inline",
+      "max-width zamiast width — text-overflow nie działa ze stałą szerokością",
+      "word-break: break-all"
+    ],
+    "correct": 0,
+    "explanation": "text-overflow tylko określa, jak zasygnalizować ukrytą, przepełnioną treść — samo nie wymusza przepełnienia. Tekst musi wychodzić poza blok w kierunku linii (white-space: nowrap zatrzymuje zawijanie), a nadmiar musi być ukryty (overflow: hidden). Właściwość działa na kontenerach blokowych, więc display: inline nie pomoże.",
+    "source_url": "https://github.com/mdn/content/blob/main/files/en-us/web/css/reference/properties/text-overflow/index.md",
+    "added_on": "2026-12-17"
+  },
+  {
+    "id": "css-junior-024",
+    "topic": "cascade",
+    "kind": "single_choice",
+    "prompt": "Karta ma .card { background-color: black; opacity: 0.5; } i tekst w środku też jest blady. Jak sprawić, żeby półprzezroczyste było tylko tło?",
+    "options": [
+      "Ustawić tło z kanałem alfa, np. background-color: rgb(0 0 0 / 50%), i usunąć opacity",
+      "Dodać elementom wewnątrz opacity: 1, bo opacity jest dziedziczone",
+      "Zamienić opacity na filter: opacity(0.5)",
+      "Dopisać !important do opacity"
+    ],
+    "correct": 0,
+    "explanation": "opacity działa na cały element razem z zawartością. Nie jest dziedziczone, ale dzieci są rysowane w ramach półprzezroczystego rodzica, więc opacity: 1 na dziecku nic nie zmieni. filter: opacity() też działa na cały element. Żeby zmienić tylko tło, używa się koloru z kanałem alfa w background.",
+    "source_url": "https://github.com/mdn/content/blob/main/files/en-us/web/css/reference/properties/opacity/index.md",
+    "added_on": "2026-12-17"
   }
 ]

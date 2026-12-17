@@ -337,5 +337,38 @@
     "explanation": "redirect() domyślnie zwraca kod 307 (przekierowanie tymczasowe). Dla stałego przeniesienia służy permanentRedirect(), który zwraca 308. Next.js używa 307/308 zamiast 302/301, bo przy nich przeglądarka zachowuje metodę żądania (np. POST). useRouter to hook kliencki, a notFound() pokazuje stronę 404.",
     "source_url": "https://github.com/vercel/next.js/blob/canary/docs/01-app/03-api-reference/04-functions/redirect.mdx",
     "added_on": "2026-12-14"
+  },
+  {
+    "id": "nextjs-junior-022",
+    "topic": "app-router",
+    "kind": "single_choice",
+    "prompt": "Komponent nawigacji w App Routerze ma podświetlać aktywny link, więc wywołuje usePathname() z next/navigation. Plik nie ma dyrektywy 'use client'. Co trzeba zrobić?",
+    "options": [
+      "Dodać 'use client' — usePathname to hook dla komponentów klienckich, a Server Component nie odczyta w ten sposób bieżącego adresu",
+      "Nic — usePathname działa tak samo w Server Components i Client Components",
+      "Zaimportować usePathname z next/router zamiast z next/navigation",
+      "Wywołać await usePathname(), bo w Server Components hooki są asynchroniczne"
+    ],
+    "correct": 0,
+    "explanation": "Dokumentacja opisuje usePathname jako hook dla Client Components i zaznacza, że celowo wymaga komponentu klienckiego. Odczyt bieżącego URL-a w Server Component nie jest wspierany, bo dzięki temu layouty mogą zachowywać stan między nawigacjami. Komponent kliencki z usePathname i tak zostanie wyrenderowany do HTML przy pierwszym wczytaniu strony. next/router to API starego Pages Routera.",
+    "source_url": "https://github.com/vercel/next.js/blob/canary/docs/01-app/03-api-reference/04-functions/use-pathname.mdx",
+    "added_on": "2026-12-17"
+  },
+  {
+    "id": "nextjs-junior-023",
+    "topic": "app-router",
+    "kind": "single_choice",
+    "prompt": "Jaki tytuł będzie miała strona /about?",
+    "code": "// app/layout.tsx\nexport const metadata = {\n  title: {\n    template: '%s | Acme',\n    default: 'Acme',\n  },\n}\n\n// app/about/page.tsx\nexport const metadata = {\n  title: 'O nas',\n}",
+    "options": [
+      "O nas | Acme",
+      "O nas",
+      "Acme",
+      "%s | Acme"
+    ],
+    "correct": 0,
+    "explanation": "title.template z layoutu dodaje przedrostek lub przyrostek do tytułów zdefiniowanych w segmentach potomnych — %s zostaje zastąpione tytułem strony, więc wynik to „O nas | Acme”. title.default jest wymagane przy szablonie i używane, gdy segment potomny nie ustawia tytułu. Szablon nie działa na tytuł strony z tego samego segmentu co layout.",
+    "source_url": "https://github.com/vercel/next.js/blob/canary/docs/01-app/03-api-reference/04-functions/generate-metadata.mdx",
+    "added_on": "2026-12-17"
   }
 ]

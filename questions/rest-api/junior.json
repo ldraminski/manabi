@@ -326,5 +326,21 @@
     "explanation": "400 oznacza błąd po stronie klienta, typowo źle sformatowane żądanie. Ponowienie bez zmian znów się nie uda. 500 sugerowałoby błąd serwera, choć to klient wysłał niepoprawne dane.",
     "source_url": "https://github.com/mdn/content/blob/main/files/en-us/web/http/reference/status/400/index.md",
     "added_on": "2026-12-09"
+  },
+  {
+    "id": "rest-api-junior-022",
+    "topic": "http-basics",
+    "kind": "single_choice",
+    "prompt": "POST /orders utworzył zamówienie i serwer odpowiada 201 Created. Gdzie standardowo podać adres nowego zasobu, np. /orders/42?",
+    "options": [
+      "W nagłówku Location",
+      "W nagłówku Content-Location",
+      "W nagłówku Referer",
+      "W nagłówku Link, bo Location jest tylko dla przekierowań 3xx"
+    ],
+    "correct": 0,
+    "explanation": "Nagłówek Location ma znaczenie przy przekierowaniach 3xx i przy 201 Created. Przy utworzeniu zasobu wskazuje adres nowego zasobu, żeby klient mógł od razu go pobrać. Content-Location to co innego — dotyczy zwróconej reprezentacji (np. po negocjacji treści), a Referer jest nagłówkiem żądania, nie odpowiedzi.",
+    "source_url": "https://github.com/mdn/content/blob/main/files/en-us/web/http/reference/headers/location/index.md",
+    "added_on": "2026-12-17"
   }
 ]

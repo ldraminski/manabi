@@ -1872,6 +1872,22 @@
     "added_on": "2026-12-14"
   },
   {
+    "id": "css-junior-023",
+    "technology": "css",
+    "level": "junior",
+    "topic": "box-and-layout",
+    "kind": "single_choice",
+    "added_on": "2026-12-17"
+  },
+  {
+    "id": "css-junior-024",
+    "technology": "css",
+    "level": "junior",
+    "topic": "cascade",
+    "kind": "single_choice",
+    "added_on": "2026-12-17"
+  },
+  {
     "id": "css-mid-001",
     "technology": "css",
     "level": "mid",
@@ -2536,6 +2552,14 @@
     "added_on": "2026-12-09"
   },
   {
+    "id": "git-junior-022",
+    "technology": "git",
+    "level": "junior",
+    "topic": "daily-workflow",
+    "kind": "single_choice",
+    "added_on": "2026-12-17"
+  },
+  {
     "id": "git-mid-001",
     "technology": "git",
     "level": "mid",
@@ -3166,6 +3190,22 @@
     "topic": "semantics-and-forms",
     "kind": "single_choice",
     "added_on": "2026-12-09"
+  },
+  {
+    "id": "html-junior-022",
+    "technology": "html",
+    "level": "junior",
+    "topic": "semantics-and-forms",
+    "kind": "single_choice",
+    "added_on": "2026-12-17"
+  },
+  {
+    "id": "html-junior-023",
+    "technology": "html",
+    "level": "junior",
+    "topic": "semantics-and-forms",
+    "kind": "single_choice",
+    "added_on": "2026-12-17"
   },
   {
     "id": "html-mid-001",
@@ -4486,6 +4526,22 @@
     "topic": "app-router",
     "kind": "single_choice",
     "added_on": "2026-12-14"
+  },
+  {
+    "id": "nextjs-junior-022",
+    "technology": "nextjs",
+    "level": "junior",
+    "topic": "app-router",
+    "kind": "single_choice",
+    "added_on": "2026-12-17"
+  },
+  {
+    "id": "nextjs-junior-023",
+    "technology": "nextjs",
+    "level": "junior",
+    "topic": "app-router",
+    "kind": "single_choice",
+    "added_on": "2026-12-17"
   },
   {
     "id": "nextjs-mid-001",
@@ -6384,6 +6440,22 @@
     "added_on": "2026-12-14"
   },
   {
+    "id": "react-junior-022",
+    "technology": "react",
+    "level": "junior",
+    "topic": "state-and-props",
+    "kind": "single_choice",
+    "added_on": "2026-12-17"
+  },
+  {
+    "id": "react-junior-023",
+    "technology": "react",
+    "level": "junior",
+    "topic": "state-and-props",
+    "kind": "single_choice",
+    "added_on": "2026-12-17"
+  },
+  {
     "id": "react-mid-001",
     "technology": "react",
     "level": "mid",
@@ -6998,6 +7070,14 @@
     "topic": "http-basics",
     "kind": "single_choice",
     "added_on": "2026-12-09"
+  },
+  {
+    "id": "rest-api-junior-022",
+    "technology": "rest-api",
+    "level": "junior",
+    "topic": "http-basics",
+    "kind": "single_choice",
+    "added_on": "2026-12-17"
   },
   {
     "id": "rest-api-mid-001",
@@ -8702,6 +8782,22 @@
     "topic": "components",
     "kind": "single_choice",
     "added_on": "2026-12-14"
+  },
+  {
+    "id": "vue-junior-023",
+    "technology": "vue",
+    "level": "junior",
+    "topic": "reactivity-and-templates",
+    "kind": "single_choice",
+    "added_on": "2026-12-17"
+  },
+  {
+    "id": "vue-junior-024",
+    "technology": "vue",
+    "level": "junior",
+    "topic": "reactivity-and-templates",
+    "kind": "single_choice",
+    "added_on": "2026-12-17"
   },
   {
     "id": "vue-mid-001",

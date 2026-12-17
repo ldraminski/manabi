@@ -329,5 +329,21 @@
     "explanation": "Według Pro Git git push domyślnie nie przesyła tagów na serwer. Tag wypychasz jawnie: git push origin v1.0, a wszystkie naraz przez git push origin --tags.",
     "source_url": "https://github.com/progit/progit2/blob/main/book/02-git-basics/sections/tagging.asc",
     "added_on": "2026-12-09"
+  },
+  {
+    "id": "git-junior-022",
+    "topic": "daily-workflow",
+    "kind": "single_choice",
+    "prompt": "Masz niezacommitowane zmiany w app.js, a ten plik różni się też między twoją gałęzią a main. Wykonujesz git switch main. Co się stanie?",
+    "options": [
+      "Git odmówi przełączenia, żeby nie nadpisać twoich zmian — trzeba je zacommitować, schować przez git stash albo świadomie użyć opcji takiej jak --merge",
+      "Git przełączy gałąź i porzuci twoje zmiany w app.js",
+      "Git przełączy gałąź i automatycznie zrobi commit z twoimi zmianami na starej gałęzi",
+      "Git przełączy gałąź, a zmiany zostaną na starej gałęzi i wrócą, gdy na nią wrócisz"
+    ],
+    "correct": 0,
+    "explanation": "Gdy lokalne zmiany dotyczą plików, które różnią się między bieżącą a docelową gałęzią, git switch domyślnie odmawia przełączenia, żeby nie stracić tych zmian. Opcja --merge próbuje przenieść zmiany na nową gałąź (z ewentualnym konfliktem), a --discard-changes je porzuca. Git nigdy sam nie robi commita ani nie przypina zmian do gałęzi — zmiany w katalogu roboczym nie należą do żadnej gałęzi.",
+    "source_url": "https://github.com/git/git/blob/master/Documentation/git-switch.adoc",
+    "added_on": "2026-12-17"
   }
 ]

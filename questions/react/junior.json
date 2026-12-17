@@ -325,5 +325,39 @@
     "explanation": "Przekazując value, wymuszasz, by pole zawsze miało tę wartość. Bez onChange, który synchronicznie aktualizuje stan, React po każdym naciśnięciu klawisza przywraca value z name. React zgłosi też błąd w konsoli. Dodaj onChange={e => setName(e.target.value)} albo, jeśli pole ma być niekontrolowane, użyj samego defaultValue.",
     "source_url": "https://github.com/reactjs/react.dev/blob/main/src/content/reference/react-dom/components/input.md",
     "added_on": "2026-12-14"
+  },
+  {
+    "id": "react-junior-022",
+    "topic": "state-and-props",
+    "kind": "single_choice",
+    "prompt": "Użytkownik nabił licznik w Counter do 3, a potem zaznaczył checkbox, który zmienia isFancy na true. Co pokaże licznik?",
+    "code": "{isFancy ? (\n  <Counter isFancy={true} />\n) : (\n  <Counter isFancy={false} />\n)}",
+    "options": [
+      "3 — to ten sam komponent na tej samej pozycji w drzewie, więc React zachowuje jego stan",
+      "0 — to dwa różne elementy JSX w dwóch gałęziach warunku, więc React tworzy nowy Counter",
+      "0 — zmiana propsa zawsze resetuje stan komponentu",
+      "3, ale tylko w produkcji; w StrictMode stan zostanie wyzerowany"
+    ],
+    "correct": 0,
+    "explanation": "React zachowuje stan komponentu, dopóki ten sam typ komponentu jest renderowany na tej samej pozycji w drzewie. Nie widzi, w którym miejscu kodu stoi warunek — widzi tylko zwrócone drzewo, a w obu gałęziach pierwszym dzieckiem jest <Counter />. Zmiana propsa isFancy tylko odświeża komponent. Żeby wymusić reset, trzeba zmienić typ komponentu na tej pozycji albo nadać mu inny key.",
+    "source_url": "https://github.com/reactjs/react.dev/blob/main/src/content/learn/preserving-and-resetting-state.md",
+    "added_on": "2026-12-17"
+  },
+  {
+    "id": "react-junior-023",
+    "topic": "state-and-props",
+    "kind": "single_choice",
+    "prompt": "Po wpisaniu tekstu w pole i kliknięciu przycisku pole się czyści. Dlaczego?",
+    "code": "export default function Form() {\n  const [counter, setCounter] = useState(0);\n\n  function TextField() {\n    const [text, setText] = useState('');\n    return <input value={text} onChange={e => setText(e.target.value)} />;\n  }\n\n  return (\n    <>\n      <TextField />\n      <button onClick={() => setCounter(counter + 1)}>\n        Kliknięto {counter} razy\n      </button>\n    </>\n  );\n}",
+    "options": [
+      "Każdy render Form tworzy nową funkcję TextField, więc React widzi na tej pozycji inny komponent i resetuje jego stan",
+      "setCounter resetuje stan całego komponentu Form razem z jego dziećmi",
+      "Brakuje key na <TextField />, więc React nie potrafi go dopasować między renderami",
+      "useState('') przy każdym renderze ponownie ustawia wartość początkową"
+    ],
+    "correct": 0,
+    "explanation": "Funkcja TextField jest zdefiniowana wewnątrz Form, więc przy każdym renderze Form powstaje nowa, inna funkcja. Dla Reacta to inny typ komponentu na tej samej pozycji, dlatego usuwa stary i tworzy nowy — ze świeżym stanem. Dokumentacja zaleca deklarować komponenty na najwyższym poziomie pliku, nigdy wewnątrz innych komponentów. Wartość początkowa useState jest używana tylko przy pierwszym renderze danego komponentu.",
+    "source_url": "https://github.com/reactjs/react.dev/blob/main/src/content/learn/preserving-and-resetting-state.md",
+    "added_on": "2026-12-17"
   }
 ]
