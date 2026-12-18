@@ -303,5 +303,22 @@
     "explanation": "Metody o tej samej nazwie w scalanych interfejsach stają się przeciążeniami, a grupy z późniejszej deklaracji trafiają na początek listy. Scalony typ to format(value: unknown): void, a potem format(value: string): string. Przy wywołaniu wybierane jest pierwsze pasujące przeciążenie, a \"abc\" pasuje do unknown, więc r ma typ void. Wyjątkiem są sygnatury z parametrem typu pojedynczego literału string — te przesuwają się na górę.",
     "source_url": "https://github.com/microsoft/TypeScript-Website/blob/v2/packages/documentation/copy/en/reference/Declaration%20Merging.md",
     "added_on": "2026-12-13"
+  },
+  {
+    "id": "typescript-senior-020",
+    "topic": "advanced-types",
+    "kind": "single_choice",
+    "prompt": "Autor biblioteki chce, żeby colors było jedynym źródłem prawdy dla defaultColor. Co zgłosi TypeScript 5.4+ dla tego wywołania?",
+    "code": "function createStreetLight<C extends string>(\n  colors: C[],\n  defaultColor?: NoInfer<C>,\n) {}\n\ncreateStreetLight([\"red\", \"yellow\", \"green\"], \"blue\");",
+    "options": [
+      "Nic — C zostanie wywnioskowane jako \"red\" | \"yellow\" | \"green\" | \"blue\"",
+      "Błąd przy \"blue\" — NoInfer wyklucza defaultColor z wnioskowania, więc C pochodzi tylko z colors",
+      "Błąd przy tablicy colors, bo NoInfer wymaga jawnego argumentu typu przy wywołaniu",
+      "Nic — C zostanie poszerzone do string"
+    ],
+    "correct": 1,
+    "explanation": "Bez NoInfer \"blue\" też jest kandydatem do wnioskowania i C staje się unią czterech literałów, więc błędne wywołanie przechodzi. NoInfer<C> mówi kompilatorowi, żeby nie szukał kandydatów w tym miejscu: C wnioskuje się tylko z colors, a \"blue\" nie pasuje do \"red\" | \"yellow\" | \"green\". Wcześniej obchodzono to drugim parametrem typu D extends C, użytym tylko raz w sygnaturze.",
+    "source_url": "https://github.com/microsoft/TypeScript-Website/blob/v2/packages/documentation/copy/en/release-notes/TypeScript%205.4.md",
+    "added_on": "2026-12-18"
   }
 ]

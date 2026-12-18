@@ -562,5 +562,21 @@
     "explanation": "Indeks jako key wiąże stan i element DOM z pozycją, a nie z konkretnym elementem danych. Gdy elementy są wstawiane, usuwane lub przestawiane, pozycje się przesuwają i React dopasowuje stan do złych elementów — to prowadzi do trudnych do znalezienia błędów. Indeks to także domyślny key, gdy żadnego nie podasz. Jest bezpieczny tylko dla listy, której kolejność i skład się nie zmieniają, np. wersów wiersza.",
     "source_url": "https://github.com/reactjs/react.dev/blob/main/src/content/learn/rendering-lists.md",
     "added_on": "2026-12-16"
+  },
+  {
+    "id": "react-mid-035",
+    "topic": "rendering-in-depth",
+    "kind": "single_choice",
+    "prompt": "Lista produktów nie ma pola id. Dlaczego nie użyć useId do wygenerowania kluczy?",
+    "options": [
+      "useId zwraca inne ID przy każdym renderze, więc klucze ciągle by się zmieniały",
+      "useId to hook — daje jedno ID na wywołanie w komponencie i nie można go wołać w pętli; dokumentacja mówi, że klucze mają pochodzić z danych",
+      "useId działa tylko w komponentach renderowanych na serwerze",
+      "Można — useId to zalecany sposób na klucze, gdy dane nie mają id"
+    ],
+    "correct": 1,
+    "explanation": "Dokumentacja Reacta wprost zabrania używania useId do kluczy w liście: klucze powinny pochodzić z danych (np. identyfikator z bazy albo wygenerowany przy tworzeniu elementu). useId jest hookiem, więc obowiązują go zasady hooków — nie wolno go wołać w pętli ani w callbacku map. ID z useId jest stabilne, póki komponent jest zamontowany; służy do łączenia elementów przez atrybuty dostępności.",
+    "source_url": "https://github.com/reactjs/react.dev/blob/main/src/content/reference/react/useId.md",
+    "added_on": "2026-12-18"
   }
 ]

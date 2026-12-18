@@ -1097,5 +1097,21 @@
     "explanation": "Funkcja obsługująca handshake serwera ustawiała authorized na true, gdy certyfikat klienta był poprawny, ale przy kolejnym handshake'u (renegocjacji TLS 1.2) nie przywracała false po nieudanej weryfikacji. Klient mógł więc po renegocjacji przedstawić tożsamość z niezaufanego CA i nadal mieć authorized: true. Poprawka resetuje authorized przy renegocjacji; dodatkowo DEP0213 zaleca w ogóle unikać renegocjacji.",
     "source_url": "https://nodejs.org/en/blog/vulnerability/december-2026-security-releases",
     "added_on": "2026-12-11"
+  },
+  {
+    "id": "nodejs-senior-069",
+    "topic": "upgrades-and-security",
+    "kind": "single_choice",
+    "prompt": "Aplikacja na Node.js 26.15.0 stoi za nginx. Komunikat o CVE-2026-143945 (JSON.parse()) mówi, że zgłoszony exploit RCE nie zadziałał przez nginx. Jaka decyzja jest właściwa?",
+    "options": [
+      "Odłożyć aktualizację na po świętach — nginx blokuje atak",
+      "Zaktualizować do 26.15.1 i zrestartować wszystkie procesy, także długo działające usługi i kontenery ze starszych obrazów; za nginx proces nadal można wywrócić, a inne sposoby wykorzystania błędu mogą istnieć",
+      "Cofnąć się do Node.js 24, bo 26.15.1 tylko łagodzi problem, a nie go usuwa",
+      "Ustawić w nginx limit głębokości zagnieżdżenia JSON i zostać na 26.15.0"
+    ],
+    "correct": 1,
+    "explanation": "Warunki z komunikatu opisują tylko otrzymany exploit i nie są gwarancją. Aplikacje, które ich nie spełniają, w tym te za nginx, nadal mogą zostać wywrócone (DoS), a uszkodzenie pamięci może dać się wykorzystać inaczej. Projekt pisze wprost, że aktualizacja jest jedyną poprawką, i zaleca restart każdego procesu Node.js po aktualizacji. Wersja 26.15.1 zawiera backport poprawki V8, więc w pełni usuwa błąd.",
+    "source_url": "https://nodejs.org/en/blog/vulnerability/december-2026-json-parse-vulnerability",
+    "added_on": "2026-12-18"
   }
 ]

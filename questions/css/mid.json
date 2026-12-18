@@ -681,5 +681,22 @@
     "explanation": "Pseudoelementy nie mogą występować w argumencie :has() ani być dla niego punktem zaczepienia — wiele z nich istnieje warunkowo, zależnie od stylów przodków, więc ich odpytywanie mogłoby tworzyć cykle. :has() nie może też być zagnieżdżony w innym :has(). Pozostałe przykłady używają poprawnych selektorów względnych (>, +, potomek z pseudoklasą).",
     "source_url": "https://github.com/mdn/content/blob/main/files/en-us/web/css/reference/selectors/_colon_has/index.md",
     "added_on": "2026-12-14"
+  },
+  {
+    "id": "css-mid-042",
+    "topic": "cascade-in-depth",
+    "kind": "single_choice",
+    "prompt": "Jaką wysokość linii (line-height) dostanie h1 wewnątrz .box?",
+    "code": ".box {\n  font-size: 15px;\n  line-height: 1.1em;\n}\n\n.box h1 {\n  font-size: 30px;\n}",
+    "options": [
+      "33px",
+      "16.5px",
+      "1.1 × wysokość .box",
+      "normal, bo line-height nie jest dziedziczone"
+    ],
+    "correct": 1,
+    "explanation": "Wartość w em jest przeliczana na długość na elemencie, na którym ją ustawiono: 15px × 1.1 = 16.5px. h1 dziedziczy już tę gotową długość, więc tekst 30px ma za małą wysokość linii. Liczba bez jednostki (line-height: 1.1) jest dziedziczona jako mnożnik i każdy element liczy ją od swojego font-size — dla h1 wyszłoby 33px. Dlatego MDN zaleca wartości bez jednostki.",
+    "source_url": "https://github.com/mdn/content/blob/main/files/en-us/web/css/reference/properties/line-height/index.md",
+    "added_on": "2026-12-18"
   }
 ]

@@ -381,5 +381,22 @@
     "explanation": "opacity działa na cały element razem z zawartością. Nie jest dziedziczone, ale dzieci są rysowane w ramach półprzezroczystego rodzica, więc opacity: 1 na dziecku nic nie zmieni. filter: opacity() też działa na cały element. Żeby zmienić tylko tło, używa się koloru z kanałem alfa w background.",
     "source_url": "https://github.com/mdn/content/blob/main/files/en-us/web/css/reference/properties/opacity/index.md",
     "added_on": "2026-12-17"
+  },
+  {
+    "id": "css-junior-025",
+    "topic": "box-and-layout",
+    "kind": "single_choice",
+    "prompt": "Czerwona kropka przed .badge się nie pokazuje. Dlaczego?",
+    "code": ".badge::before {\n  display: inline-block;\n  width: 8px;\n  height: 8px;\n  background: red;\n}",
+    "options": [
+      "Brakuje właściwości content — bez niej ::before nie jest renderowany",
+      "::before nie przyjmuje width i height",
+      "Trzeba pisać :before z jednym dwukropkiem",
+      "Pseudo-elementy są widoczne tylko z position: absolute"
+    ],
+    "correct": 0,
+    "explanation": "Jeśli content nie jest ustawione, ma niepoprawną wartość albo normal/none, pseudo-element ::before nie jest generowany — zachowuje się jak display: none. Wystarczy content: \"\". Zapis z jednym dwukropkiem to tylko starsza składnia z CSS2, którą przeglądarki nadal akceptują.",
+    "source_url": "https://github.com/mdn/content/blob/main/files/en-us/web/css/reference/selectors/_doublecolon_before/index.md",
+    "added_on": "2026-12-18"
   }
 ]

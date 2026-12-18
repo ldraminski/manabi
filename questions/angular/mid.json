@@ -674,5 +674,22 @@
     "explanation": "Domyślnie pipe’y są pure: Angular wywołuje transform ponownie tylko wtedy, gdy zmieni się wartość prymitywna albo referencja obiektu lub tablicy. Mutacja przez push zostawia tę samą referencję, więc pipe nie jest wywoływany. Rozwiązania: nowa tablica (najlepiej niemutowalne aktualizacje) albo pure: false, ale pipe nieczysty uruchamia się przy każdej detekcji zmian, co może być kosztowne.",
     "source_url": "https://github.com/angular/angular/blob/main/adev/src/content/guide/templates/pipes.md",
     "added_on": "2026-12-16"
+  },
+  {
+    "id": "angular-mid-042",
+    "topic": "signals-in-depth",
+    "kind": "single_choice",
+    "prompt": "Co się stanie po utworzeniu tego komponentu?",
+    "code": "export class UsersPage {\n  private http = inject(HttpClient);\n  users = toSignal(this.http.get<User[]>('/api/users'), {\n    requireSync: true,\n  });\n}",
+    "options": [
+      "users() zwraca undefined do czasu odpowiedzi serwera",
+      "toSignal rzuci błąd runtime, bo żądanie HTTP nie emituje wartości synchronicznie przy subskrypcji",
+      "Angular wstrzyma renderowanie komponentu do czasu odpowiedzi",
+      "Błąd kompilacji TypeScriptu, bo requireSync wymaga podania initialValue"
+    ],
+    "correct": 1,
+    "explanation": "requireSync: true to asercja, że Observable wyemituje wartość od razu przy subskrypcji (np. BehaviorSubject). Dzięki temu typ sygnału nie zawiera undefined i nie trzeba initialValue. HttpClient emituje asynchronicznie, więc toSignal rzuca błąd „called with requireSync but Observable did not emit synchronously”. Od Angulara 22.4.0-next.2 toSignal przed rzuceniem błędu anuluje subskrypcję, nawet przy manualCleanup.",
+    "source_url": "https://github.com/angular/angular/blob/main/packages/core/rxjs-interop/src/to_signal.ts",
+    "added_on": "2026-12-18"
   }
 ]

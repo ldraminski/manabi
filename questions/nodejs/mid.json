@@ -1303,5 +1303,37 @@
     "explanation": "sendingHeaders jest emitowane synchronicznie, dokładnie raz, tuż przed serializacją linii statusu i nagłówków — niezależnie od tego, czy wysyła je writeHead(), pierwszy write(), end() czy flushHeaders(). Zmiany nagłówków i statusu muszą nastąpić w synchronicznej części listenera; praca po await wykonuje się, gdy nagłówki są już wysłane.",
     "source_url": "https://nodejs.org/docs/v27.0.0-alpha.0.3.0/api/http.html",
     "added_on": "2026-12-15"
+  },
+  {
+    "id": "nodejs-mid-081",
+    "topic": "upgrades-and-security",
+    "kind": "single_choice",
+    "prompt": "Serwis na Node.js 26.15.0 parsuje body żądań przez JSON.parse() w bloku try/catch. Czy to chroni go przed krytyczną podatnością CVE-2026-143945 z grudnia 2026?",
+    "options": [
+      "Tak — SyntaxError zostaje złapany, więc proces działa dalej poprawnie",
+      "Nie — JSON.parse() rzuca SyntaxError zgodnie z oczekiwaniem, ale pamięć procesu zostaje uszkodzona; try/catch nie pomaga, trzeba zaktualizować Node.js do 26.15.1",
+      "Tak, o ile body parsuje parser JSON frameworka, a nie bezpośrednio JSON.parse()",
+      "Nie, ale wystarczy wyłączyć obsługę zagnieżdżonych obiektów w JSON.parse() opcją reviver"
+    ],
+    "correct": 1,
+    "explanation": "Przy odrzucaniu niektórych głęboko zagnieżdżonych, błędnych dokumentów parser JSON w V8 14.6 (bundlowanym z Node.js 26) zostawia wewnętrzny stan w niespójnym stanie. Wywołanie rzuca SyntaxError, ale proces działa dalej z uszkodzoną pamięcią. Komunikat wprost mówi, że try/catch ani parser body z frameworka nie pomagają — jedyną poprawką jest aktualizacja do 26.15.1.",
+    "source_url": "https://nodejs.org/en/blog/vulnerability/december-2026-json-parse-vulnerability",
+    "added_on": "2026-12-18"
+  },
+  {
+    "id": "nodejs-mid-082",
+    "topic": "upgrades-and-security",
+    "kind": "single_choice",
+    "prompt": "Których linii Node.js dotyczy krytyczna podatność w JSON.parse() (CVE-2026-143945) ogłoszona w grudniu 2026?",
+    "options": [
+      "Wszystkich wspieranych: 22, 24 i 26",
+      "Node.js 26 do 26.15.0 oraz alf 27 do 27.0.0-alpha.0.3.0; 22 i 24 mają starszy V8 bez tego kodu",
+      "Tylko 24 i 26 — w 22 parser JSON jest napisany w C++ poza V8",
+      "Tylko alf 27, bo V8 14.6 nie trafił jeszcze do wydań stabilnych"
+    ],
+    "correct": 1,
+    "explanation": "Błąd jest w parserze JSON V8 14.6, bundlowanym z Node.js 26. Poprawka jest w 26.15.1 i 27.0.0-alpha.0.4.0. Node.js 24 i 22 korzystają ze starszych wersji V8, które nie zawierają problematycznego kodu, więc na tych liniach nie trzeba nic robić.",
+    "source_url": "https://nodejs.org/en/blog/vulnerability/december-2026-json-parse-vulnerability",
+    "added_on": "2026-12-18"
   }
 ]

@@ -1024,6 +1024,14 @@
     "added_on": "2026-12-16"
   },
   {
+    "id": "angular-mid-042",
+    "technology": "angular",
+    "level": "mid",
+    "topic": "signals-in-depth",
+    "kind": "single_choice",
+    "added_on": "2026-12-18"
+  },
+  {
     "id": "angular-senior-001",
     "technology": "angular",
     "level": "senior",
@@ -1888,6 +1896,14 @@
     "added_on": "2026-12-17"
   },
   {
+    "id": "css-junior-025",
+    "technology": "css",
+    "level": "junior",
+    "topic": "box-and-layout",
+    "kind": "single_choice",
+    "added_on": "2026-12-18"
+  },
+  {
     "id": "css-mid-001",
     "technology": "css",
     "level": "mid",
@@ -2214,6 +2230,14 @@
     "topic": "cascade-in-depth",
     "kind": "single_choice",
     "added_on": "2026-12-14"
+  },
+  {
+    "id": "css-mid-042",
+    "technology": "css",
+    "level": "mid",
+    "topic": "cascade-in-depth",
+    "kind": "single_choice",
+    "added_on": "2026-12-18"
   },
   {
     "id": "css-senior-001",
@@ -3208,6 +3232,14 @@
     "added_on": "2026-12-17"
   },
   {
+    "id": "html-junior-024",
+    "technology": "html",
+    "level": "junior",
+    "topic": "semantics-and-forms",
+    "kind": "single_choice",
+    "added_on": "2026-12-18"
+  },
+  {
     "id": "html-mid-001",
     "technology": "html",
     "level": "mid",
@@ -3798,6 +3830,22 @@
     "topic": "arrays",
     "kind": "single_choice",
     "added_on": "2026-12-16"
+  },
+  {
+    "id": "javascript-junior-029",
+    "technology": "javascript",
+    "level": "junior",
+    "topic": "arrays",
+    "kind": "single_choice",
+    "added_on": "2026-12-18"
+  },
+  {
+    "id": "javascript-junior-030",
+    "technology": "javascript",
+    "level": "junior",
+    "topic": "types-and-equality",
+    "kind": "single_choice",
+    "added_on": "2026-12-18"
   },
   {
     "id": "javascript-mid-001",
@@ -5728,6 +5776,22 @@
     "added_on": "2026-12-15"
   },
   {
+    "id": "nodejs-mid-081",
+    "technology": "nodejs",
+    "level": "mid",
+    "topic": "upgrades-and-security",
+    "kind": "single_choice",
+    "added_on": "2026-12-18"
+  },
+  {
+    "id": "nodejs-mid-082",
+    "technology": "nodejs",
+    "level": "mid",
+    "topic": "upgrades-and-security",
+    "kind": "single_choice",
+    "added_on": "2026-12-18"
+  },
+  {
     "id": "nodejs-senior-001",
     "technology": "nodejs",
     "level": "senior",
@@ -6272,6 +6336,14 @@
     "added_on": "2026-12-11"
   },
   {
+    "id": "nodejs-senior-069",
+    "technology": "nodejs",
+    "level": "senior",
+    "topic": "upgrades-and-security",
+    "kind": "single_choice",
+    "added_on": "2026-12-18"
+  },
+  {
     "id": "react-junior-001",
     "technology": "react",
     "level": "junior",
@@ -6726,6 +6798,14 @@
     "topic": "rendering-in-depth",
     "kind": "single_choice",
     "added_on": "2026-12-16"
+  },
+  {
+    "id": "react-mid-035",
+    "technology": "react",
+    "level": "mid",
+    "topic": "rendering-in-depth",
+    "kind": "single_choice",
+    "added_on": "2026-12-18"
   },
   {
     "id": "react-senior-001",
@@ -8608,6 +8688,14 @@
     "added_on": "2026-12-13"
   },
   {
+    "id": "typescript-senior-020",
+    "technology": "typescript",
+    "level": "senior",
+    "topic": "advanced-types",
+    "kind": "single_choice",
+    "added_on": "2026-12-18"
+  },
+  {
     "id": "vue-junior-001",
     "technology": "vue",
     "level": "junior",
@@ -8798,6 +8886,14 @@
     "topic": "reactivity-and-templates",
     "kind": "single_choice",
     "added_on": "2026-12-17"
+  },
+  {
+    "id": "vue-junior-025",
+    "technology": "vue",
+    "level": "junior",
+    "topic": "reactivity-and-templates",
+    "kind": "single_choice",
+    "added_on": "2026-12-18"
   },
   {
     "id": "vue-mid-001",

@@ -367,5 +367,22 @@
     "explanation": "Atrybut value w <option> określa wartość wysyłaną z formularzem. Jeśli go brakuje, wartością jest treść tekstowa elementu <option>. Dlatego wybór „Poznań” wyśle city=Poznań, a wybór „Warszawa” — city=waw.",
     "source_url": "https://github.com/mdn/content/blob/main/files/en-us/web/html/reference/elements/option/index.md",
     "added_on": "2026-12-17"
+  },
+  {
+    "id": "html-junior-024",
+    "topic": "semantics-and-forms",
+    "kind": "single_choice",
+    "prompt": "Co wypisze ten kod?",
+    "code": "<input id=\"qty\" type=\"number\" value=\"2\">\n<script>\n  const qty = document.querySelector(\"#qty\");\n  console.log(qty.value + 1);\n</script>",
+    "options": [
+      "3",
+      "\"21\" (napis)",
+      "NaN",
+      "TypeError, bo value pola number jest tylko do odczytu"
+    ],
+    "correct": 1,
+    "explanation": "Właściwość value elementu input zawsze zwraca napis, także dla type=\"number\", więc + skleja \"2\" i 1 w \"21\". Liczbę daje valueAsNumber (NaN, gdy pole jest puste lub wartości nie da się zamienić na liczbę) albo jawna konwersja Number(qty.value).",
+    "source_url": "https://github.com/mdn/content/blob/main/files/en-us/web/api/htmlinputelement/value/index.md",
+    "added_on": "2026-12-18"
   }
 ]

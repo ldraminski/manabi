@@ -442,5 +442,39 @@
     "explanation": "W nawiasach kwadratowych -1 jest traktowane jak zwykła nazwa właściwości \"-1\", której tablica nie ma, więc wynik to undefined. Metoda at() obsługuje indeksy ujemne i liczy je od końca: at(-1) to ostatni element. To krótszy zapis niż scores[scores.length - 1].",
     "source_url": "https://github.com/mdn/content/blob/main/files/en-us/web/javascript/reference/global_objects/array/at/index.md",
     "added_on": "2026-12-16"
+  },
+  {
+    "id": "javascript-junior-029",
+    "topic": "arrays",
+    "kind": "single_choice",
+    "prompt": "Co wypisze ten kod?",
+    "code": "const grid = Array(3).fill([]);\ngrid[0].push(\"x\");\nconsole.log(grid);",
+    "options": [
+      "[[\"x\"], [], []]",
+      "[[\"x\"], [\"x\"], [\"x\"]]",
+      "[\"x\", [], []]",
+      "TypeError, bo fill nie przyjmuje tablic"
+    ],
+    "correct": 1,
+    "explanation": "fill() wstawia do każdego miejsca dokładnie tę samą wartość. Jeśli to obiekt (tablica też), wszystkie elementy wskazują na jeden i ten sam obiekt, więc push przez grid[0] widać w każdym. Osobne tablice daje np. Array.from({ length: 3 }, () => []).",
+    "source_url": "https://github.com/mdn/content/blob/main/files/en-us/web/javascript/reference/global_objects/array/fill/index.md",
+    "added_on": "2026-12-18"
+  },
+  {
+    "id": "javascript-junior-030",
+    "topic": "types-and-equality",
+    "kind": "single_choice",
+    "prompt": "Co wypisze ten kod?",
+    "code": "console.log(Number(\"\"), Number(\"  \"), Number(\"12px\"));",
+    "options": [
+      "0 0 NaN",
+      "NaN NaN NaN",
+      "0 0 12",
+      "NaN NaN 12"
+    ],
+    "correct": 0,
+    "explanation": "Number() parsuje cały napis jak literał liczbowy: pusty napis albo same białe znaki dają 0, a każdy nieliczbowy znak (tu „px”) kończy się NaN. Odczytanie liczby z początku napisu to zachowanie parseInt/parseFloat, nie Number.",
+    "source_url": "https://github.com/mdn/content/blob/main/files/en-us/web/javascript/reference/global_objects/number/index.md",
+    "added_on": "2026-12-18"
   }
 ]

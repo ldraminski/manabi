@@ -389,5 +389,22 @@
     "explanation": "v-show przełącza właściwość CSS display na elemencie, a <template> nie jest renderowany do DOM, więc nie ma czego ukryć. Dokumentacja wprost mówi, że v-show nie obsługuje <template> ani nie działa z v-else. Do grupowania elementów służy v-if na <template> albo zwykły element-wrapper z v-show.",
     "source_url": "https://github.com/vuejs/docs/blob/main/src/guide/essentials/conditional.md",
     "added_on": "2026-12-17"
+  },
+  {
+    "id": "vue-junior-025",
+    "topic": "reactivity-and-templates",
+    "kind": "single_choice",
+    "prompt": "Co się stanie z tym szablonem w Vue 3?",
+    "code": "<li v-for=\"todo in todos\" v-if=\"!todo.isComplete\">\n  {{ todo.name }}\n</li>",
+    "options": [
+      "Wyrenderują się tylko nieukończone zadania",
+      "Błąd: v-if ma wyższy priorytet niż v-for, więc w warunku nie ma jeszcze zmiennej todo",
+      "Vue zignoruje v-if, bo na elemencie z v-for nie wolno używać innych dyrektyw",
+      "Wyrenderują się wszystkie zadania, a v-if zadziała dopiero po pierwszej zmianie todos"
+    ],
+    "correct": 1,
+    "explanation": "Gdy v-if i v-for są na tym samym elemencie, v-if jest wykonywane pierwsze i nie ma dostępu do zmiennych z zakresu v-for. Poprawnie: przenieść v-for na owijający <template v-for=\"todo in todos\">, a v-if zostawić na <li>, albo przefiltrować listę w computed.",
+    "source_url": "https://github.com/vuejs/docs/blob/main/src/guide/essentials/list.md",
+    "added_on": "2026-12-18"
   }
 ]
