@@ -398,5 +398,21 @@
     "explanation": "Jeśli content nie jest ustawione, ma niepoprawną wartość albo normal/none, pseudo-element ::before nie jest generowany — zachowuje się jak display: none. Wystarczy content: \"\". Zapis z jednym dwukropkiem to tylko starsza składnia z CSS2, którą przeglądarki nadal akceptują.",
     "source_url": "https://github.com/mdn/content/blob/main/files/en-us/web/css/reference/selectors/_doublecolon_before/index.md",
     "added_on": "2026-12-18"
+  },
+  {
+    "id": "css-junior-026",
+    "topic": "box-and-layout",
+    "kind": "single_choice",
+    "prompt": "Blok <div class=\"content\"> ma width: 600px i ma stać poziomo na środku rodzica. Który zapis to zrobi bez zmian w rodzicu?",
+    "options": [
+      "margin: 0 auto;",
+      "text-align: center;",
+      "vertical-align: middle;",
+      "margin: auto 0;"
+    ],
+    "correct": 0,
+    "explanation": "Wartość auto dla lewego i prawego marginesu dzieli wolne miejsce w poziomie po równo, więc blok o ustalonej szerokości staje na środku rodzica — margin: 0 auto ustawia 0 w pionie i auto w poziomie. text-align: center wyśrodkowuje zawartość liniową (tekst) wewnątrz elementu, a nie sam blok. margin: auto 0 dałby auto tylko w pionie. Alternatywą jest display: flex z justify-content: center, ale to wymaga zmian w rodzicu.",
+    "source_url": "https://github.com/mdn/content/blob/main/files/en-us/web/css/reference/properties/margin/index.md",
+    "added_on": "2026-12-19"
   }
 ]

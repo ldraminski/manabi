@@ -355,5 +355,22 @@
     "explanation": "test.only uruchamia w danym pliku tylko oznaczone testy — przydatne lokalnie. Vitest wykrywa, że działa w CI, i zgłasza błąd, jeśli któryś test ma only, żeby zapomniane only nie wyłączyło po cichu reszty testów. To zachowanie zmienia opcja allowOnly.",
     "source_url": "https://github.com/vitest-dev/vitest/blob/main/docs/api/test.md",
     "added_on": "2026-12-16"
+  },
+  {
+    "id": "testing-junior-023",
+    "topic": "unit-tests",
+    "kind": "single_choice",
+    "prompt": "Czy ta asercja w Vitest przejdzie?",
+    "code": "const buySpy = vi.spyOn(market, 'buy');\nmarket.buy('apples', 10);\nmarket.buy('apples', 20);\n\nexpect(buySpy).toHaveBeenCalledWith('apples', 10);",
+    "options": [
+      "Przejdzie — toHaveBeenCalledWith sprawdza, czy funkcja była wywołana z tymi argumentami przynajmniej raz",
+      "Nie przejdzie, bo ostatnie wywołanie miało argumenty ('apples', 20)",
+      "Nie przejdzie, bo funkcja była wywołana dwa razy, a nie raz",
+      "Nie przejdzie, bo toHaveBeenCalledWith działa tylko z vi.fn(), a nie z vi.spyOn()"
+    ],
+    "correct": 0,
+    "explanation": "toHaveBeenCalledWith sprawdza, czy szpieg był wywołany co najmniej raz z podanymi argumentami — nie musi to być ostatnie ani jedyne wywołanie. Do sprawdzenia ostatniego wywołania służy toHaveBeenLastCalledWith, a liczby wywołań — toHaveBeenCalledTimes. Asercja działa z każdym szpiegiem, także z vi.spyOn.",
+    "source_url": "https://github.com/vitest-dev/vitest/blob/main/docs/api/expect.md",
+    "added_on": "2026-12-19"
   }
 ]

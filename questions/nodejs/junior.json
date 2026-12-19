@@ -349,5 +349,22 @@
     "explanation": "Dokumentacja node --run wprost wymienia uruchamianie skryptów pre i post jako funkcję innych narzędzi run, którą Node.js celowo pomija (podobnie jak zmienne środowiskowe specyficzne dla menedżera pakietów). Jeśli projekt polega na prestart, trzeba go wywołać jawnie albo zostać przy npm run.",
     "source_url": "https://nodejs.org/api/cli.html#--run",
     "added_on": "2026-12-15"
+  },
+  {
+    "id": "nodejs-junior-023",
+    "topic": "runtime-basics",
+    "kind": "single_choice",
+    "prompt": "Co zwróci to wywołanie (system Linux/macOS)?",
+    "code": "import path from 'node:path';\n\npath.resolve('/foo', '/bar', 'baz');",
+    "options": [
+      "'/bar/baz'",
+      "'/foo/bar/baz'",
+      "'/foo/baz'",
+      "Ścieżkę zaczynającą się od bieżącego katalogu roboczego, np. '/home/me/app/foo/bar/baz'"
+    ],
+    "correct": 0,
+    "explanation": "path.resolve() przetwarza segmenty od prawej do lewej i dokleja kolejne z przodu, aż powstanie ścieżka bezwzględna. 'baz' jest względny, ale '/bar' + '/' + 'baz' już jest bezwzględny, więc '/foo' zostaje pominięte i wynik to '/bar/baz'. Bieżący katalog roboczy jest używany tylko wtedy, gdy żaden segment nie daje ścieżki bezwzględnej. path.join('/foo', '/bar', 'baz') po prostu połączyłby segmenty w '/foo/bar/baz'.",
+    "source_url": "https://github.com/nodejs/node/blob/main/doc/api/path.md",
+    "added_on": "2026-12-19"
   }
 ]

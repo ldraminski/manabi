@@ -376,5 +376,21 @@
     "explanation": "Pipe’y używane w szablonie komponentu trzeba dodać do jego imports, tak jak inne komponenty i dyrektywy. Wbudowane pipe’y, takie jak CurrencyPipe czy DatePipe, są w @angular/common. providers i inject() służą do wstrzykiwania zależności i nie rejestrują pipe’a w szablonie.",
     "source_url": "https://github.com/angular/angular/blob/main/adev/src/content/guide/templates/pipes.md",
     "added_on": "2026-12-16"
+  },
+  {
+    "id": "angular-junior-024",
+    "topic": "components",
+    "kind": "single_choice",
+    "prompt": "Który hook cyklu życia komponentu uruchamia się dokładnie raz, po tym jak Angular ustawi początkowe wartości wszystkich inputów?",
+    "options": [
+      "ngOnInit",
+      "constructor",
+      "ngOnChanges",
+      "ngDoCheck"
+    ],
+    "correct": 0,
+    "explanation": "ngOnInit działa raz, po zainicjalizowaniu wszystkich inputów komponentu, a przed inicjalizacją jego szablonu. ngOnChanges też dostaje wartości inputów (przy inicjalizacji pierwsze wywołanie jest przed ngOnInit), ale uruchamia się przy każdej zmianie inputów. ngDoCheck działa przy każdym sprawdzaniu zmian. Konstruktor to zwykły konstruktor klasy — działa, zanim Angular ustawi inputy.",
+    "source_url": "https://github.com/angular/angular/blob/main/adev/src/content/guide/components/lifecycle.md",
+    "added_on": "2026-12-19"
   }
 ]

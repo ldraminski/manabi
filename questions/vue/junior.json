@@ -406,5 +406,22 @@
     "explanation": "Gdy v-if i v-for są na tym samym elemencie, v-if jest wykonywane pierwsze i nie ma dostępu do zmiennych z zakresu v-for. Poprawnie: przenieść v-for na owijający <template v-for=\"todo in todos\">, a v-if zostawić na <li>, albo przefiltrować listę w computed.",
     "source_url": "https://github.com/vuejs/docs/blob/main/src/guide/essentials/list.md",
     "added_on": "2026-12-18"
+  },
+  {
+    "id": "vue-junior-026",
+    "topic": "reactivity-and-templates",
+    "kind": "single_choice",
+    "prompt": "Co zmienia modyfikator .once w tym zapisie?",
+    "code": "<button @click.once=\"subscribe\">Zapisz się</button>",
+    "options": [
+      "Handler subscribe wywoła się najwyżej raz — kolejne kliknięcia go nie uruchomią",
+      "Przycisk zostanie wyłączony (disabled) po pierwszym kliknięciu",
+      "Kliknięcia szybsze niż co sekundę zostaną zignorowane",
+      "Handler wywoła się tylko przy pierwszym renderze komponentu"
+    ],
+    "correct": 0,
+    "explanation": "Modyfikatory .capture, .once i .passive odpowiadają opcjom natywnego addEventListener. Z .once zdarzenie click uruchomi handler najwyżej raz. Przycisk nie dostaje atrybutu disabled — wygląda i reaguje na kliknięcia tak samo, tylko handler już się nie wykona.",
+    "source_url": "https://github.com/vuejs/docs/blob/main/src/guide/essentials/event-handling.md",
+    "added_on": "2026-12-19"
   }
 ]

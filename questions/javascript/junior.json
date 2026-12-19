@@ -476,5 +476,88 @@
     "explanation": "Number() parsuje cały napis jak literał liczbowy: pusty napis albo same białe znaki dają 0, a każdy nieliczbowy znak (tu „px”) kończy się NaN. Odczytanie liczby z początku napisu to zachowanie parseInt/parseFloat, nie Number.",
     "source_url": "https://github.com/mdn/content/blob/main/files/en-us/web/javascript/reference/global_objects/number/index.md",
     "added_on": "2026-12-18"
+  },
+  {
+    "id": "javascript-junior-031",
+    "topic": "browser",
+    "kind": "single_choice",
+    "prompt": "Adres strony to https://example.com/?tag=js&tag=css. Co zwróci params.get(\"tag\")?",
+    "code": "const params = new URLSearchParams(location.search);\nparams.get(\"tag\");",
+    "options": [
+      "\"js\"",
+      "\"css\"",
+      "[\"js\", \"css\"]",
+      "\"js,css\""
+    ],
+    "correct": 0,
+    "explanation": "URLSearchParams.get() zwraca pierwszą wartość powiązaną z danym parametrem (albo null, gdy parametru nie ma). Żeby dostać wszystkie wartości powtórzonego parametru jako tablicę, użyj params.getAll(\"tag\").",
+    "source_url": "https://github.com/mdn/content/blob/main/files/en-us/web/api/urlsearchparams/get/index.md",
+    "added_on": "2026-12-19"
+  },
+  {
+    "id": "javascript-junior-032",
+    "topic": "async",
+    "kind": "single_choice",
+    "prompt": "Pierwsza obietnica odrzuca się po 100 ms, druga spełnia po 500 ms. Co stanie się z wynikiem Promise.race?",
+    "code": "const result = Promise.race([\n  new Promise((_, reject) => setTimeout(() => reject(new Error(\"timeout\")), 100)),\n  new Promise(resolve => setTimeout(() => resolve(\"dane\"), 500)),\n]);",
+    "options": [
+      "Zostanie odrzucony błędem „timeout”, bo race przyjmuje stan pierwszej rozstrzygniętej obietnicy",
+      "Spełni się wartością \"dane\", bo race czeka na pierwszą spełnioną obietnicę",
+      "Spełni się tablicą z wynikami obu obietnic",
+      "Zostanie odrzucony dopiero po 500 ms, gdy rozstrzygną się obie"
+    ],
+    "correct": 0,
+    "explanation": "Promise.race rozstrzyga się tak samo jak pierwsza obietnica, która się rozstrzygnie — spełnia się, gdy ta się spełni, i odrzuca, gdy ta zostanie odrzucona. Na pierwszą spełnioną obietnicę (ignorując odrzucenia) czeka Promise.any. Dlatego race nadaje się do limitu czasu dla fetch.",
+    "source_url": "https://github.com/mdn/content/blob/main/files/en-us/web/javascript/reference/global_objects/promise/race/index.md",
+    "added_on": "2026-12-19"
+  },
+  {
+    "id": "javascript-junior-033",
+    "topic": "browser",
+    "kind": "single_choice",
+    "prompt": "Listener kliknięcia jest podpięty do <ul>. Użytkownik klika <li> wewnątrz tej listy. Co wskazują event.target i event.currentTarget w handlerze?",
+    "options": [
+      "target to kliknięty <li>, currentTarget to <ul>, do którego podpięto listener",
+      "target to <ul>, currentTarget to kliknięty <li>",
+      "Oba wskazują <ul>, bo tam jest listener",
+      "Oba wskazują kliknięty <li>"
+    ],
+    "correct": 0,
+    "explanation": "event.target to element, na którym zdarzenie wystąpiło, a event.currentTarget to element, do którego podpięto obsługujący je handler. Zdarzenie z <li> wypływa (bubbling) do <ul>, więc w handlerze się różnią. Na tym opiera się delegowanie zdarzeń. Uwaga: currentTarget jest dostępny tylko w trakcie obsługi — poza handlerem ma wartość null.",
+    "source_url": "https://github.com/mdn/content/blob/main/files/en-us/web/api/event/currenttarget/index.md",
+    "added_on": "2026-12-19"
+  },
+  {
+    "id": "javascript-junior-034",
+    "topic": "types-and-equality",
+    "kind": "single_choice",
+    "prompt": "Co zwrócą te dwa wywołania?",
+    "code": "isNaN(\"abc\");\nNumber.isNaN(\"abc\");",
+    "options": [
+      "true i false",
+      "true i true",
+      "false i false",
+      "false i true"
+    ],
+    "correct": 0,
+    "explanation": "Globalne isNaN() najpierw zamienia argument na liczbę — \"abc\" daje NaN, więc wynik to true. Number.isNaN() niczego nie konwertuje: zwraca true tylko dla wartości typu number równej NaN, a dla napisu zwraca false. Dlatego Number.isNaN jest pewniejszy przy sprawdzaniu, czy obliczenie dało NaN.",
+    "source_url": "https://github.com/mdn/content/blob/main/files/en-us/web/javascript/reference/global_objects/number/isnan/index.md",
+    "added_on": "2026-12-19"
+  },
+  {
+    "id": "javascript-junior-035",
+    "topic": "browser",
+    "kind": "single_choice",
+    "prompt": "Strona zapisuje szkic formularza przez sessionStorage.setItem(\"draft\", ...). Użytkownik otwiera ten sam adres w nowej karcie (wpisując go ręcznie). Czy zobaczy tam szkic?",
+    "options": [
+      "Nie — sessionStorage jest osobny dla każdej karty, a nowa karta zaczyna nową sesję strony",
+      "Tak — sessionStorage jest wspólny dla wszystkich kart z tego samego originu",
+      "Tak, ale tylko do zamknięcia przeglądarki",
+      "Nie, bo sessionStorage jest czyszczony przy każdym przeładowaniu strony"
+    ],
+    "correct": 0,
+    "explanation": "localStorage jest dzielony tylko po originie, a sessionStorage — po originie i karcie. Otwarcie strony w nowej karcie tworzy nową sesję strony z pustym (lub skopiowanym z karty otwierającej, jeśli jest opener) magazynem. Dane w sessionStorage przetrwają przeładowanie strony, a znikają po zamknięciu karty.",
+    "source_url": "https://github.com/mdn/content/blob/main/files/en-us/web/api/window/sessionstorage/index.md",
+    "added_on": "2026-12-19"
   }
 ]
