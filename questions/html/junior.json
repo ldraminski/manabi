@@ -384,5 +384,22 @@
     "explanation": "Właściwość value elementu input zawsze zwraca napis, także dla type=\"number\", więc + skleja \"2\" i 1 w \"21\". Liczbę daje valueAsNumber (NaN, gdy pole jest puste lub wartości nie da się zamienić na liczbę) albo jawna konwersja Number(qty.value).",
     "source_url": "https://github.com/mdn/content/blob/main/files/en-us/web/api/htmlinputelement/value/index.md",
     "added_on": "2026-12-18"
+  },
+  {
+    "id": "html-junior-025",
+    "topic": "semantics-and-forms",
+    "kind": "single_choice",
+    "prompt": "Użytkownik zaznacza JS i TS i wysyła formularz metodą GET. Jak będą wyglądały dane w adresie?",
+    "code": "<select name=\"skills\" multiple>\n  <option value=\"js\">JS</option>\n  <option value=\"ts\">TS</option>\n  <option value=\"css\">CSS</option>\n</select>",
+    "options": [
+      "skills=js&skills=ts",
+      "skills=js,ts",
+      "skills[]=js&skills[]=ts",
+      "skills=ts — wysyłana jest tylko ostatnia zaznaczona opcja"
+    ],
+    "correct": 0,
+    "explanation": "Każda zaznaczona opcja jest wysyłana jako osobna para nazwa=wartość z tą samą nazwą. Po stronie serwera trzeba odczytać wszystkie wartości, np. URLSearchParams.getAll('skills'). Nawiasy [] pojawią się tylko wtedy, gdy sam wpiszesz name=\"skills[]\" (konwencja np. PHP).",
+    "source_url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/select",
+    "added_on": "2026-12-20"
   }
 ]

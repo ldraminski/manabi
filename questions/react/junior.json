@@ -359,5 +359,21 @@
     "explanation": "Funkcja TextField jest zdefiniowana wewnątrz Form, więc przy każdym renderze Form powstaje nowa, inna funkcja. Dla Reacta to inny typ komponentu na tej samej pozycji, dlatego usuwa stary i tworzy nowy — ze świeżym stanem. Dokumentacja zaleca deklarować komponenty na najwyższym poziomie pliku, nigdy wewnątrz innych komponentów. Wartość początkowa useState jest używana tylko przy pierwszym renderze danego komponentu.",
     "source_url": "https://github.com/reactjs/react.dev/blob/main/src/content/learn/preserving-and-resetting-state.md",
     "added_on": "2026-12-17"
+  },
+  {
+    "id": "react-junior-024",
+    "topic": "state-and-props",
+    "kind": "single_choice",
+    "prompt": "Co będzie w person po kliknięciu?",
+    "code": "const [person, setPerson] = useState({ firstName: 'Ala', lastName: 'Nowak' });\n\nfunction handleClick() {\n  setPerson({ firstName: 'Ola' });\n}",
+    "options": [
+      "{ firstName: 'Ola' } — lastName zniknie",
+      "{ firstName: 'Ola', lastName: 'Nowak' } — React scali obiekty",
+      "Nic się nie zmieni, bo React uzna oba obiekty za równe"
+    ],
+    "correct": 0,
+    "explanation": "Setter z useState zastępuje stan podaną wartością, nie scala jej z poprzednią. Żeby zmienić jedno pole, skopiuj resztę: setPerson({ ...person, firstName: 'Ola' }).",
+    "source_url": "https://react.dev/learn/updating-objects-in-state",
+    "added_on": "2026-12-20"
   }
 ]

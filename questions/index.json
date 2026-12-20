@@ -704,6 +704,14 @@
     "added_on": "2026-12-19"
   },
   {
+    "id": "angular-junior-025",
+    "technology": "angular",
+    "level": "junior",
+    "topic": "components",
+    "kind": "single_choice",
+    "added_on": "2026-12-20"
+  },
+  {
     "id": "angular-mid-001",
     "technology": "angular",
     "level": "mid",
@@ -1920,6 +1928,22 @@
     "added_on": "2026-12-19"
   },
   {
+    "id": "css-junior-027",
+    "technology": "css",
+    "level": "junior",
+    "topic": "cascade",
+    "kind": "single_choice",
+    "added_on": "2026-12-20"
+  },
+  {
+    "id": "css-junior-028",
+    "technology": "css",
+    "level": "junior",
+    "topic": "cascade",
+    "kind": "single_choice",
+    "added_on": "2026-12-20"
+  },
+  {
     "id": "css-mid-001",
     "technology": "css",
     "level": "mid",
@@ -2608,6 +2632,14 @@
     "added_on": "2026-12-19"
   },
   {
+    "id": "git-junior-024",
+    "technology": "git",
+    "level": "junior",
+    "topic": "daily-workflow",
+    "kind": "single_choice",
+    "added_on": "2026-12-20"
+  },
+  {
     "id": "git-mid-001",
     "technology": "git",
     "level": "mid",
@@ -3264,6 +3296,14 @@
     "added_on": "2026-12-18"
   },
   {
+    "id": "html-junior-025",
+    "technology": "html",
+    "level": "junior",
+    "topic": "semantics-and-forms",
+    "kind": "single_choice",
+    "added_on": "2026-12-20"
+  },
+  {
     "id": "html-mid-001",
     "technology": "html",
     "level": "mid",
@@ -3910,6 +3950,38 @@
     "topic": "browser",
     "kind": "single_choice",
     "added_on": "2026-12-19"
+  },
+  {
+    "id": "javascript-junior-036",
+    "technology": "javascript",
+    "level": "junior",
+    "topic": "modern-syntax",
+    "kind": "single_choice",
+    "added_on": "2026-12-20"
+  },
+  {
+    "id": "javascript-junior-037",
+    "technology": "javascript",
+    "level": "junior",
+    "topic": "arrays",
+    "kind": "single_choice",
+    "added_on": "2026-12-20"
+  },
+  {
+    "id": "javascript-junior-038",
+    "technology": "javascript",
+    "level": "junior",
+    "topic": "arrays",
+    "kind": "single_choice",
+    "added_on": "2026-12-20"
+  },
+  {
+    "id": "javascript-junior-039",
+    "technology": "javascript",
+    "level": "junior",
+    "topic": "arrays",
+    "kind": "single_choice",
+    "added_on": "2026-12-20"
   },
   {
     "id": "javascript-mid-001",
@@ -4656,6 +4728,14 @@
     "added_on": "2026-12-17"
   },
   {
+    "id": "nextjs-junior-024",
+    "technology": "nextjs",
+    "level": "junior",
+    "topic": "app-router",
+    "kind": "single_choice",
+    "added_on": "2026-12-20"
+  },
+  {
     "id": "nextjs-mid-001",
     "technology": "nextjs",
     "level": "mid",
@@ -5206,6 +5286,22 @@
     "topic": "runtime-basics",
     "kind": "single_choice",
     "added_on": "2026-12-19"
+  },
+  {
+    "id": "nodejs-junior-024",
+    "technology": "nodejs",
+    "level": "junior",
+    "topic": "cli-and-tooling",
+    "kind": "single_choice",
+    "added_on": "2026-12-20"
+  },
+  {
+    "id": "nodejs-junior-025",
+    "technology": "nodejs",
+    "level": "junior",
+    "topic": "modules-and-http",
+    "kind": "single_choice",
+    "added_on": "2026-12-20"
   },
   {
     "id": "nodejs-mid-001",
@@ -6600,6 +6696,14 @@
     "added_on": "2026-12-17"
   },
   {
+    "id": "react-junior-024",
+    "technology": "react",
+    "level": "junior",
+    "topic": "state-and-props",
+    "kind": "single_choice",
+    "added_on": "2026-12-20"
+  },
+  {
     "id": "react-mid-001",
     "technology": "react",
     "level": "mid",
@@ -7408,6 +7512,14 @@
     "added_on": "2026-12-16"
   },
   {
+    "id": "rest-api-mid-022",
+    "technology": "rest-api",
+    "level": "mid",
+    "topic": "http-in-depth",
+    "kind": "single_choice",
+    "added_on": "2026-12-20"
+  },
+  {
     "id": "rest-api-senior-001",
     "technology": "rest-api",
     "level": "senior",
@@ -7758,6 +7870,14 @@
     "topic": "unit-tests",
     "kind": "single_choice",
     "added_on": "2026-12-19"
+  },
+  {
+    "id": "testing-junior-024",
+    "technology": "testing",
+    "level": "junior",
+    "topic": "unit-tests",
+    "kind": "single_choice",
+    "added_on": "2026-12-20"
   },
   {
     "id": "testing-mid-001",
@@ -8392,6 +8512,22 @@
     "added_on": "2026-12-09"
   },
   {
+    "id": "typescript-junior-022",
+    "technology": "typescript",
+    "level": "junior",
+    "topic": "generics-and-operators",
+    "kind": "single_choice",
+    "added_on": "2026-12-20"
+  },
+  {
+    "id": "typescript-junior-023",
+    "technology": "typescript",
+    "level": "junior",
+    "topic": "types",
+    "kind": "single_choice",
+    "added_on": "2026-12-20"
+  },
+  {
     "id": "typescript-mid-001",
     "technology": "typescript",
     "level": "mid",
@@ -8990,6 +9126,14 @@
     "topic": "reactivity-and-templates",
     "kind": "single_choice",
     "added_on": "2026-12-19"
+  },
+  {
+    "id": "vue-junior-027",
+    "technology": "vue",
+    "level": "junior",
+    "topic": "reactivity-and-templates",
+    "kind": "single_choice",
+    "added_on": "2026-12-20"
   },
   {
     "id": "vue-mid-001",

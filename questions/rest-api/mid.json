@@ -342,5 +342,21 @@
     "explanation": "409 Conflict oznacza, że żądanie jest sprzeczne z bieżącym stanem zasobu — tu z już trwającym zadaniem. Treść odpowiedzi powinna wyjaśnić konflikt, żeby klient mógł zdecydować, co dalej. 400 dotyczy błędnego żądania, a to jest poprawne. 429 służy do limitowania liczby żądań w czasie, a 403 oznacza brak uprawnień.",
     "source_url": "https://github.com/mdn/content/blob/main/files/en-us/web/http/reference/status/409/index.md",
     "added_on": "2026-12-16"
+  },
+  {
+    "id": "rest-api-mid-022",
+    "topic": "http-in-depth",
+    "kind": "single_choice",
+    "prompt": "Endpoint POST /api/v1/orders przeniesiono na stałe pod /api/v2/orders. Przy kodzie 301 część klientów ponawia żądanie jako GET bez body. Jaki kod zwracać, żeby metoda i body na pewno się nie zmieniły?",
+    "options": [
+      "308 Permanent Redirect",
+      "302 Found",
+      "303 See Other",
+      "301 z nagłówkiem Retry-After"
+    ],
+    "correct": 0,
+    "explanation": "Przy 308 klient nie może zmienić metody ani body w przekierowanym żądaniu. Przy 301 klient może z powodów historycznych zamienić POST na GET, a 303 wprost każe wykonać GET. Tymczasowym odpowiednikiem 308 jest 307.",
+    "source_url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/308",
+    "added_on": "2026-12-20"
   }
 ]

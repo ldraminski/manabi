@@ -414,5 +414,38 @@
     "explanation": "Wartość auto dla lewego i prawego marginesu dzieli wolne miejsce w poziomie po równo, więc blok o ustalonej szerokości staje na środku rodzica — margin: 0 auto ustawia 0 w pionie i auto w poziomie. text-align: center wyśrodkowuje zawartość liniową (tekst) wewnątrz elementu, a nie sam blok. margin: auto 0 dałby auto tylko w pionie. Alternatywą jest display: flex z justify-content: center, ale to wymaga zmian w rodzicu.",
     "source_url": "https://github.com/mdn/content/blob/main/files/en-us/web/css/reference/properties/margin/index.md",
     "added_on": "2026-12-19"
+  },
+  {
+    "id": "css-junior-027",
+    "topic": "cascade",
+    "kind": "single_choice",
+    "prompt": "Lista ma pięć elementów <li>. Które z nich dostaną szare tło?",
+    "code": "li:nth-child(2n+1) {\n  background: #eee;\n}",
+    "options": [
+      "1., 3. i 5.",
+      "2. i 4.",
+      "Tylko 3. i 5., bo n zaczyna się od 1",
+      "Tylko 1."
+    ],
+    "correct": 0,
+    "explanation": "n przyjmuje wartości 0, 1, 2…, a elementy są numerowane od 1, więc 2n+1 daje 1, 3, 5. To samo oznacza li:nth-child(odd). Parzyste wybierasz przez 2n albo even.",
+    "source_url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/:nth-child",
+    "added_on": "2026-12-20"
+  },
+  {
+    "id": "css-junior-028",
+    "topic": "cascade",
+    "kind": "single_choice",
+    "prompt": "Który selektor pogrubi tylko „Pierwszy akapit”?",
+    "code": "<article>\n  <h2>Nagłówek</h2>\n  <p>Pierwszy akapit</p>\n  <p>Drugi akapit</p>\n</article>",
+    "options": [
+      "article p:first-child",
+      "article p:first-of-type",
+      "article p:nth-child(1)"
+    ],
+    "correct": 1,
+    "explanation": ":first-child pasuje tylko wtedy, gdy element jest pierwszym dzieckiem rodzica, a tu pierwszym dzieckiem jest h2, więc p:first-child i p:nth-child(1) nie pasują do niczego. :first-of-type wybiera pierwszy element danego typu wśród rodzeństwa.",
+    "source_url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/:first-of-type",
+    "added_on": "2026-12-20"
   }
 ]

@@ -334,5 +334,39 @@
     "explanation": "Członkowie liczbowego enuma bez inicjalizatorów dostają kolejne liczby od 0: Todo = 0, InProgress = 1, Done = 2. Napisy dostajesz tylko w enumie tekstowym, gdzie każdą wartość podajesz sam.",
     "source_url": "https://github.com/microsoft/TypeScript-Website/blob/v2/packages/documentation/copy/en/reference/Enums.md",
     "added_on": "2026-12-09"
+  },
+  {
+    "id": "typescript-junior-022",
+    "topic": "generics-and-operators",
+    "kind": "single_choice",
+    "prompt": "Chcesz uzyskać typ obiektu zwracanego przez createUser. Dlaczego ten zapis to błąd i jak go poprawić?",
+    "code": "function createUser() {\n  return { id: 1, name: 'Ala' };\n}\n\ntype User = ReturnType<createUser>;",
+    "options": [
+      "createUser to wartość, a nie typ — trzeba napisać ReturnType<typeof createUser>",
+      "ReturnType działa tylko z funkcjami async",
+      "Trzeba wywołać funkcję: ReturnType<createUser()>",
+      "Funkcja musi mieć jawnie zadeklarowany typ zwracany"
+    ],
+    "correct": 0,
+    "explanation": "ReturnType oczekuje typu funkcji, a createUser jest wartością. Operator typeof w pozycji typu zamienia wartość na jej typ, więc ReturnType<typeof createUser> daje { id: number; name: string }.",
+    "source_url": "https://www.typescriptlang.org/docs/handbook/2/typeof-types.html",
+    "added_on": "2026-12-20"
+  },
+  {
+    "id": "typescript-junior-023",
+    "topic": "types",
+    "kind": "single_choice",
+    "prompt": "Kod się kompiluje. Co się stanie w działającej aplikacji, jeśli na stronie nie ma elementu #chart?",
+    "code": "const canvas = document.getElementById('chart') as HTMLCanvasElement;\nconst ctx = canvas.getContext('2d');",
+    "options": [
+      "canvas będzie null, a wywołanie getContext rzuci TypeError",
+      "Wyjątek rzuci już asercja as HTMLCanvasElement",
+      "as utworzy pusty element canvas, więc ctx będzie poprawny",
+      "getContext zwróci undefined bez błędu"
+    ],
+    "correct": 0,
+    "explanation": "Asercja typu jest usuwana przy kompilacji i nie sprawdza niczego w runtime. getElementById zwróci null, a odwołanie null.getContext rzuci TypeError. Jeśli element może nie istnieć, sprawdź wynik (if (!canvas) …) zamiast używać as.",
+    "source_url": "https://www.typescriptlang.org/docs/handbook/2/everyday-types.html",
+    "added_on": "2026-12-20"
   }
 ]

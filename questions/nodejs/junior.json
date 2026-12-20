@@ -366,5 +366,37 @@
     "explanation": "path.resolve() przetwarza segmenty od prawej do lewej i dokleja kolejne z przodu, aż powstanie ścieżka bezwzględna. 'baz' jest względny, ale '/bar' + '/' + 'baz' już jest bezwzględny, więc '/foo' zostaje pominięte i wynik to '/bar/baz'. Bieżący katalog roboczy jest używany tylko wtedy, gdy żaden segment nie daje ścieżki bezwzględnej. path.join('/foo', '/bar', 'baz') po prostu połączyłby segmenty w '/foo/bar/baz'.",
     "source_url": "https://github.com/nodejs/node/blob/main/doc/api/path.md",
     "added_on": "2026-12-19"
+  },
+  {
+    "id": "nodejs-junior-024",
+    "topic": "cli-and-tooling",
+    "kind": "single_choice",
+    "prompt": "Na CI uruchamiasz npm ci. Ktoś zmienił w package.json zależność na \"^2.0.0\", ale nie zaktualizował package-lock.json, w którym nadal jest wersja 1.x. Co się stanie?",
+    "options": [
+      "npm ci zakończy się błędem i nie zmieni package-lock.json",
+      "npm ci zaktualizuje package-lock.json i zainstaluje nową wersję",
+      "npm ci po cichu zainstaluje wersje z package-lock.json",
+      "npm ci zainstaluje wersję z package.json, ale nie zapisze jej w lockfile’u"
+    ],
+    "correct": 0,
+    "explanation": "Gdy package.json i package-lock.json się nie zgadzają, npm ci kończy się błędem zamiast aktualizować lockfile. Nigdy nie zapisuje package.json ani package-lock.json, wymaga istniejącego lockfile’a i usuwa node_modules przed instalacją.",
+    "source_url": "https://docs.npmjs.com/cli/commands/npm-ci",
+    "added_on": "2026-12-20"
+  },
+  {
+    "id": "nodejs-junior-025",
+    "topic": "modules-and-http",
+    "kind": "single_choice",
+    "prompt": "Chcesz użyć wbudowanego w Node.js modułu SQLite w pliku CommonJS. Który zapis załaduje moduł wbudowany?",
+    "options": [
+      "require('node:sqlite')",
+      "require('sqlite')",
+      "require('@node/sqlite')",
+      "require('builtin:sqlite')"
+    ],
+    "correct": 0,
+    "explanation": "Część nowszych modułów wbudowanych (m.in. node:sqlite i node:test) da się załadować tylko z prefiksem node:, żeby nie kolidowały z istniejącymi pakietami npm o tej samej nazwie. require('sqlite') szuka pakietu sqlite w node_modules.",
+    "source_url": "https://nodejs.org/api/modules.html#built-in-modules-with-mandatory-node-prefix",
+    "added_on": "2026-12-20"
   }
 ]

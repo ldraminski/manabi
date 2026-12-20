@@ -559,5 +559,73 @@
     "explanation": "localStorage jest dzielony tylko po originie, a sessionStorage — po originie i karcie. Otwarcie strony w nowej karcie tworzy nową sesję strony z pustym (lub skopiowanym z karty otwierającej, jeśli jest opener) magazynem. Dane w sessionStorage przetrwają przeładowanie strony, a znikają po zamknięciu karty.",
     "source_url": "https://github.com/mdn/content/blob/main/files/en-us/web/api/window/sessionstorage/index.md",
     "added_on": "2026-12-19"
+  },
+  {
+    "id": "javascript-junior-036",
+    "topic": "modern-syntax",
+    "kind": "single_choice",
+    "prompt": "Co wypisze ten kod?",
+    "code": "const settings = { theme: 'dark', fontSize: 0, lang: null };\nsettings.fontSize ??= 16;\nsettings.lang ??= 'pl';\nconsole.log(settings.fontSize, settings.lang);",
+    "options": [
+      "0 pl",
+      "16 pl",
+      "0 null",
+      "16 null"
+    ],
+    "correct": 0,
+    "explanation": "Operator ??= przypisuje wartość tylko wtedy, gdy lewa strona to null albo undefined. fontSize ma wartość 0, więc zostaje bez zmian, a lang (null) dostaje 'pl'. Operator ||= nadpisałby też 0, bo traktuje każdą wartość falsy jako brak.",
+    "source_url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Nullish_coalescing_assignment",
+    "added_on": "2026-12-20"
+  },
+  {
+    "id": "javascript-junior-037",
+    "topic": "arrays",
+    "kind": "single_choice",
+    "prompt": "Co wypisze ten kod?",
+    "code": "const nested = [1, [2, [3, [4]]]];\nconsole.log(nested.flat());",
+    "options": [
+      "[1, 2, [3, [4]]]",
+      "[1, 2, 3, 4]",
+      "[1, [2, [3, [4]]]]",
+      "[[1], [2], [3], [4]]"
+    ],
+    "correct": 0,
+    "explanation": "flat() bez argumentu spłaszcza tylko jeden poziom zagnieżdżenia (domyślne depth to 1) i zwraca nową tablicę. Żeby spłaszczyć wszystko, wywołaj nested.flat(Infinity).",
+    "source_url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/flat",
+    "added_on": "2026-12-20"
+  },
+  {
+    "id": "javascript-junior-038",
+    "topic": "arrays",
+    "kind": "single_choice",
+    "prompt": "Co wypisze ten kod?",
+    "code": "const letters = ['a', 'b', 'c', 'd'];\nconst result = letters.splice(1, 2);\nconsole.log(result, letters);",
+    "options": [
+      "['b', 'c'] ['a', 'd']",
+      "['a', 'd'] ['a', 'b', 'c', 'd']",
+      "['b', 'c'] ['a', 'b', 'c', 'd']",
+      "['a', 'd'] ['a', 'd']"
+    ],
+    "correct": 0,
+    "explanation": "splice(1, 2) usuwa dwa elementy od indeksu 1, zmieniając oryginalną tablicę, i zwraca tablicę usuniętych elementów. Jeśli nie chcesz mutacji, użyj slice() albo toSpliced().",
+    "source_url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/splice",
+    "added_on": "2026-12-20"
+  },
+  {
+    "id": "javascript-junior-039",
+    "topic": "arrays",
+    "kind": "single_choice",
+    "prompt": "Koszyk jest pusty. Co wypisze ten kod?",
+    "code": "const cart = [];\nconst allInStock = cart.every((item) => item.inStock);\nconsole.log(allInStock);",
+    "options": [
+      "true",
+      "false",
+      "undefined",
+      "TypeError, bo tablica nie ma elementów"
+    ],
+    "correct": 0,
+    "explanation": "every() dla pustej tablicy zwraca true i w ogóle nie wywołuje callbacku („wszystkie z zera elementów” spełniają warunek). Jeśli pusty koszyk ma blokować zamówienie, sprawdź osobno cart.length > 0.",
+    "source_url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/every",
+    "added_on": "2026-12-20"
   }
 ]

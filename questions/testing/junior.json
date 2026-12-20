@@ -372,5 +372,22 @@
     "explanation": "toHaveBeenCalledWith sprawdza, czy szpieg był wywołany co najmniej raz z podanymi argumentami — nie musi to być ostatnie ani jedyne wywołanie. Do sprawdzenia ostatniego wywołania służy toHaveBeenLastCalledWith, a liczby wywołań — toHaveBeenCalledTimes. Asercja działa z każdym szpiegiem, także z vi.spyOn.",
     "source_url": "https://github.com/vitest-dev/vitest/blob/main/docs/api/expect.md",
     "added_on": "2026-12-19"
+  },
+  {
+    "id": "testing-junior-024",
+    "topic": "unit-tests",
+    "kind": "single_choice",
+    "prompt": "Co wypisze ten kod w Vitest?",
+    "code": "const getPrice = vi.fn()\n  .mockReturnValue(100)\n  .mockReturnValueOnce(80)\n  .mockReturnValueOnce(90);\n\nconsole.log(getPrice(), getPrice(), getPrice(), getPrice());",
+    "options": [
+      "80 90 100 100",
+      "100 80 90 100",
+      "80 90 undefined undefined",
+      "100 100 100 100"
+    ],
+    "correct": 0,
+    "explanation": "Wartości z mockReturnValueOnce są zużywane po kolei w następnych wywołaniach. Gdy się skończą, mock wraca do wartości domyślnej z mockReturnValue, niezależnie od kolejności wywołań w łańcuchu.",
+    "source_url": "https://vitest.dev/api/mock.html#mockreturnvalueonce",
+    "added_on": "2026-12-20"
   }
 ]

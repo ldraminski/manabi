@@ -370,5 +370,21 @@
     "explanation": "title.template z layoutu dodaje przedrostek lub przyrostek do tytułów zdefiniowanych w segmentach potomnych — %s zostaje zastąpione tytułem strony, więc wynik to „O nas | Acme”. title.default jest wymagane przy szablonie i używane, gdy segment potomny nie ustawia tytułu. Szablon nie działa na tytuł strony z tego samego segmentu co layout.",
     "source_url": "https://github.com/vercel/next.js/blob/canary/docs/01-app/03-api-reference/04-functions/generate-metadata.mdx",
     "added_on": "2026-12-17"
+  },
+  {
+    "id": "nextjs-junior-024",
+    "topic": "app-router",
+    "kind": "single_choice",
+    "prompt": "Ładujesz czcionkę przez import { Inter } from 'next/font/google'. Skąd przeglądarka użytkownika pobierze plik czcionki?",
+    "options": [
+      "Z domeny Twojej aplikacji — Next.js serwuje czcionkę jako statyczny plik",
+      "Z fonts.googleapis.com przy każdym wejściu na stronę",
+      "Z CDN-u Vercela, niezależnie od tego, gdzie hostujesz aplikację",
+      "Z dysku użytkownika, a gdy jej tam nie ma, użyje czcionki systemowej"
+    ],
+    "correct": 0,
+    "explanation": "next/font automatycznie hostuje czcionki Google u Ciebie: trafiają do statycznych plików i są serwowane z tej samej domeny co aplikacja, więc przeglądarka nie wysyła żadnych żądań do Google.",
+    "source_url": "https://nextjs.org/docs/app/getting-started/fonts",
+    "added_on": "2026-12-20"
   }
 ]

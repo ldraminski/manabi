@@ -361,5 +361,21 @@
     "explanation": "git fetch pobiera obiekty i referencje ze zdalnego repozytorium i aktualizuje gałęzie zdalnego śledzenia (np. origin/main). Nie rusza bieżącej gałęzi ani plików roboczych. Włączenie zmian do lokalnej gałęzi to osobny krok: git merge / git rebase, albo git pull, który robi fetch i integrację za jednym razem.",
     "source_url": "https://github.com/git/git/blob/master/Documentation/git-fetch.adoc",
     "added_on": "2026-12-19"
+  },
+  {
+    "id": "git-junior-024",
+    "topic": "daily-workflow",
+    "kind": "single_choice",
+    "prompt": "Jesteś na gałęzi fix-loign i widzisz literówkę w nazwie. Jak zmienić nazwę tej gałęzi na fix-login?",
+    "options": [
+      "git branch -m fix-login",
+      "git checkout -b fix-login",
+      "git rename fix-loign fix-login",
+      "git branch -d fix-loign fix-login"
+    ],
+    "correct": 0,
+    "explanation": "git branch -m <nowa> zmienia nazwę bieżącej gałęzi (razem z jej konfiguracją i reflogiem); można też podać starą nazwę: git branch -m fix-loign fix-login. checkout -b utworzyłby nową gałąź, a stara by została.",
+    "source_url": "https://git-scm.com/docs/git-branch",
+    "added_on": "2026-12-20"
   }
 ]

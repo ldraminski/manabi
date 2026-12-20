@@ -392,5 +392,22 @@
     "explanation": "ngOnInit działa raz, po zainicjalizowaniu wszystkich inputów komponentu, a przed inicjalizacją jego szablonu. ngOnChanges też dostaje wartości inputów (przy inicjalizacji pierwsze wywołanie jest przed ngOnInit), ale uruchamia się przy każdej zmianie inputów. ngDoCheck działa przy każdym sprawdzaniu zmian. Konstruktor to zwykły konstruktor klasy — działa, zanim Angular ustawi inputy.",
     "source_url": "https://github.com/angular/angular/blob/main/adev/src/content/guide/components/lifecycle.md",
     "added_on": "2026-12-19"
+  },
+  {
+    "id": "angular-junior-025",
+    "topic": "components",
+    "kind": "single_choice",
+    "prompt": "Komponent uruchamia setInterval w konstruktorze. Jak zatrzymać interwał, gdy komponent zniknie ze strony (np. schowa go @if)?",
+    "code": "export class Clock {\n  constructor() {\n    const id = setInterval(() => this.tick(), 1000);\n    // ???\n  }\n}",
+    "options": [
+      "inject(DestroyRef).onDestroy(() => clearInterval(id))",
+      "Nic nie trzeba robić — Angular sam czyści timery komponentu",
+      "Wywołać clearInterval(id) w ngOnInit",
+      "Wywołać clearInterval(id) w ngAfterViewInit"
+    ],
+    "correct": 0,
+    "explanation": "Angular niszczy komponent, gdy znika ze strony (np. przez @if albo nawigację), ale nie zatrzymuje uruchomionych przez niego timerów. Callback zarejestrowany w DestroyRef.onDestroy (albo metoda ngOnDestroy) wykona się raz tuż przed zniszczeniem. ngOnInit i ngAfterViewInit uruchamiają się na początku życia komponentu.",
+    "source_url": "https://angular.dev/guide/components/lifecycle",
+    "added_on": "2026-12-20"
   }
 ]

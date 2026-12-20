@@ -423,5 +423,22 @@
     "explanation": "Modyfikatory .capture, .once i .passive odpowiadają opcjom natywnego addEventListener. Z .once zdarzenie click uruchomi handler najwyżej raz. Przycisk nie dostaje atrybutu disabled — wygląda i reaguje na kliknięcia tak samo, tylko handler już się nie wykona.",
     "source_url": "https://github.com/vuejs/docs/blob/main/src/guide/essentials/event-handling.md",
     "added_on": "2026-12-19"
+  },
+  {
+    "id": "vue-junior-027",
+    "topic": "reactivity-and-templates",
+    "kind": "single_choice",
+    "prompt": "Co wyrenderuje ten szablon?",
+    "code": "<script setup>\nconst user = { name: 'Ala', city: 'Kraków' }\n</script>\n\n<template>\n  <li v-for=\"(value, key, index) in user\">\n    {{ index }}. {{ key }}: {{ value }}\n  </li>\n</template>",
+    "options": [
+      "„0. name: Ala” i „1. city: Kraków”",
+      "„0. Ala: name” i „1. Kraków: city”",
+      "Nic — v-for działa tylko z tablicami",
+      "„name. 0: Ala” i „city. 1: Kraków”"
+    ],
+    "correct": 0,
+    "explanation": "v-for po obiekcie przyjmuje kolejno wartość, klucz i indeks. Kolejność iteracji odpowiada wynikowi Object.values() na tym obiekcie.",
+    "source_url": "https://vuejs.org/guide/essentials/list.html#v-for-with-an-object",
+    "added_on": "2026-12-20"
   }
 ]
