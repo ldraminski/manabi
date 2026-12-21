@@ -375,5 +375,38 @@
     "explanation": "Setter z useState zastępuje stan podaną wartością, nie scala jej z poprzednią. Żeby zmienić jedno pole, skopiuj resztę: setPerson({ ...person, firstName: 'Ola' }).",
     "source_url": "https://react.dev/learn/updating-objects-in-state",
     "added_on": "2026-12-20"
+  },
+  {
+    "id": "react-junior-025",
+    "topic": "rendering",
+    "kind": "single_choice",
+    "prompt": "React używa w JSX nazw właściwości DOM zamiast nazw atrybutów HTML. Jak nazywa się prop, który na <label> odpowiada atrybutowi for?",
+    "options": [
+      "htmlFor",
+      "forHtml",
+      "forId",
+      "labelFor"
+    ],
+    "correct": 0,
+    "explanation": "React używa nazw właściwości DOM: htmlFor zamiast for (tak jak className zamiast class). Zapis <label htmlFor=\"email\"> wiąże etykietę z polem o id=\"email\", a w DOM trafi zwykły atrybut for.",
+    "source_url": "https://react.dev/reference/react-dom/components/common",
+    "added_on": "2026-12-21"
+  },
+  {
+    "id": "react-junior-026",
+    "topic": "state-and-props",
+    "kind": "single_choice",
+    "prompt": "Jak komponent Card ma wyświetlić to, co rodzic umieścił między jego tagami?",
+    "code": "<Card>\n  <h2>Promocja</h2>\n  <p>-20% na wszystko</p>\n</Card>",
+    "options": [
+      "Wywołać useContext(Card)",
+      "Odczytać props.content",
+      "Nie da się — treść trzeba przekazać przez prop np. body={...}",
+      "Odebrać prop children i wyrenderować {children}"
+    ],
+    "correct": 3,
+    "explanation": "Treść zagnieżdżona w tagu komponentu trafia do niego jako prop o nazwie children. Card może ją wyrenderować np. w wrapperze: function Card({ children }) { return <div className=\"card\">{children}</div>; }.",
+    "source_url": "https://react.dev/learn/passing-props-to-a-component#passing-jsx-as-children",
+    "added_on": "2026-12-21"
   }
 ]

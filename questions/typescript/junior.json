@@ -368,5 +368,39 @@
     "explanation": "Asercja typu jest usuwana przy kompilacji i nie sprawdza niczego w runtime. getElementById zwróci null, a odwołanie null.getContext rzuci TypeError. Jeśli element może nie istnieć, sprawdź wynik (if (!canvas) …) zamiast używać as.",
     "source_url": "https://www.typescriptlang.org/docs/handbook/2/everyday-types.html",
     "added_on": "2026-12-20"
+  },
+  {
+    "id": "typescript-junior-024",
+    "topic": "types",
+    "kind": "single_choice",
+    "prompt": "Co zgłosi kompilator dla tego kodu?",
+    "code": "type Lang = 'pl' | 'en' | 'de';\n\nconst labels: Record<Lang, string> = {\n  pl: 'Zapisz',\n  en: 'Save',\n};",
+    "options": [
+      "Nic, Record pozwala pominąć klucze",
+      "Błąd: brakuje właściwości 'de'",
+      "Błąd: Record przyjmuje tylko typ string jako klucze",
+      "Ostrzeżenie tylko przy włączonym strict"
+    ],
+    "correct": 1,
+    "explanation": "Record<Lang, string> to typ obiektu, w którym każdy klucz z Lang jest wymaganą właściwością typu string. Brak 'de' to błąd kompilacji. Jeśli klucze mają być opcjonalne, użyj Partial<Record<Lang, string>>.",
+    "source_url": "https://www.typescriptlang.org/docs/handbook/utility-types.html#recordkeys-type",
+    "added_on": "2026-12-21"
+  },
+  {
+    "id": "typescript-junior-025",
+    "topic": "types",
+    "kind": "single_choice",
+    "prompt": "Jakie typy ma parametr x wewnątrz każdej z funkcji?",
+    "code": "function a(x?: number) { /* ... */ }\nfunction b(x = 10) { /* ... */ }",
+    "options": [
+      "W obu: number",
+      "W obu: number | undefined",
+      "W a: number | undefined, w b: number",
+      "W a: number, w b: number | undefined"
+    ],
+    "correct": 2,
+    "explanation": "Parametr opcjonalny może nie zostać przekazany, więc w ciele funkcji ma typ number | undefined i trzeba go zawęzić. Przy wartości domyślnej brakujący argument (lub undefined) zostaje zastąpiony przez 10, więc x ma typ number.",
+    "source_url": "https://www.typescriptlang.org/docs/handbook/2/functions.html#optional-parameters",
+    "added_on": "2026-12-21"
   }
 ]

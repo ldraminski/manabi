@@ -627,5 +627,90 @@
     "explanation": "every() dla pustej tablicy zwraca true i w ogóle nie wywołuje callbacku („wszystkie z zera elementów” spełniają warunek). Jeśli pusty koszyk ma blokować zamówienie, sprawdź osobno cart.length > 0.",
     "source_url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/every",
     "added_on": "2026-12-20"
+  },
+  {
+    "id": "javascript-junior-040",
+    "topic": "arrays",
+    "kind": "single_choice",
+    "prompt": "Co wypisze ten kod?",
+    "code": "const temps = [12, 25, 8, 31, 19];\nconsole.log(temps.findLast((t) => t > 20));\nconsole.log(temps.findLast((t) => t > 40));",
+    "options": [
+      "25 i undefined",
+      "31 i undefined",
+      "31 i -1",
+      "3 i -1"
+    ],
+    "correct": 1,
+    "explanation": "findLast() przegląda tablicę od końca i zwraca pierwszy element, dla którego callback zwróci wartość truthy — tu 31. Gdy żaden element nie pasuje, zwraca undefined. -1 zwraca findLastIndex(), który podaje indeks, a nie wartość.",
+    "source_url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/findLast",
+    "added_on": "2026-12-21"
+  },
+  {
+    "id": "javascript-junior-041",
+    "topic": "strings",
+    "kind": "single_choice",
+    "prompt": "Co wypisze ten kod?",
+    "code": "const date = '2026-12-21';\nconsole.log(date.replace('-', '/'));",
+    "options": [
+      "'2026/12/21'",
+      "'2026-12-21', bo replace() nie zmienia napisu",
+      "'2026/12-21'",
+      "Błąd: replace() wymaga wyrażenia regularnego"
+    ],
+    "correct": 2,
+    "explanation": "Gdy wzorzec w replace() jest zwykłym napisem, podmieniane jest tylko pierwsze wystąpienie. Żeby podmienić wszystkie, użyj replaceAll('-', '/') albo wyrażenia regularnego z flagą g. Oryginalny napis się nie zmienia — replace() zwraca nowy.",
+    "source_url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/replace",
+    "added_on": "2026-12-21"
+  },
+  {
+    "id": "javascript-junior-042",
+    "topic": "strings",
+    "kind": "single_choice",
+    "prompt": "Numer zamówienia ma mieć zawsze 5 cyfr z zerami na początku (np. 00042). Co wypisze ten kod?",
+    "code": "const id = 42;\nconsole.log(String(id).padStart(5, '0'));",
+    "options": [
+      "'00042'",
+      "'42000'",
+      "'0000042'",
+      "'42'"
+    ],
+    "correct": 0,
+    "explanation": "padStart(długość, wypełnienie) dokleja wypełnienie na początku napisu, aż wynik osiągnie podaną długość. \"42\" ma 2 znaki, więc dochodzą 3 zera. Dopełnienie z prawej strony robi padEnd().",
+    "source_url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/padStart",
+    "added_on": "2026-12-21"
+  },
+  {
+    "id": "javascript-junior-043",
+    "topic": "strings",
+    "kind": "single_choice",
+    "prompt": "Pole tagów w formularzu jest puste. Co wypisze ten kod?",
+    "code": "const input = '';\nconst tags = input.split(',');\nconsole.log(tags.length);",
+    "options": [
+      "0",
+      "undefined",
+      "Błąd: nie można dzielić pustego napisu",
+      "1"
+    ],
+    "correct": 3,
+    "explanation": "Dla pustego napisu i niepustego separatora split() zwraca [\"\"] — tablicę z jednym pustym napisem, więc length to 1. Pustą tablicę trzeba obsłużyć osobno, np. input === '' ? [] : input.split(',').",
+    "source_url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/split",
+    "added_on": "2026-12-21"
+  },
+  {
+    "id": "javascript-junior-044",
+    "topic": "types-and-equality",
+    "kind": "single_choice",
+    "prompt": "Jak sprawdzić, czy zmienna value jest tablicą?",
+    "code": "const value = [1, 2, 3];",
+    "options": [
+      "typeof value === 'array'",
+      "typeof value === 'list'",
+      "Array.isArray(value)",
+      "value instanceof Object"
+    ],
+    "correct": 2,
+    "explanation": "typeof dla tablicy zwraca 'object' — tak samo jak dla zwykłego obiektu (i null), więc nie odróżni tablicy. Do tego służy Array.isArray(). instanceof Object jest true także dla zwykłych obiektów.",
+    "source_url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/typeof",
+    "added_on": "2026-12-21"
   }
 ]

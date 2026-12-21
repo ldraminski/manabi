@@ -824,5 +824,12 @@
     "title": "Przejścia widoków",
     "description": "View Transitions między dokumentami: @view-transition, view-transition-name i render blocking",
     "icon": "layout"
+  },
+  {
+    "technology": "javascript",
+    "slug": "strings",
+    "title": "Napisy",
+    "description": "replace i replaceAll, split, padStart",
+    "icon": "type"
   }
 ]

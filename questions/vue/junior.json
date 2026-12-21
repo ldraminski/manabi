@@ -440,5 +440,22 @@
     "explanation": "v-for po obiekcie przyjmuje kolejno wartość, klucz i indeks. Kolejność iteracji odpowiada wynikowi Object.values() na tym obiekcie.",
     "source_url": "https://vuejs.org/guide/essentials/list.html#v-for-with-an-object",
     "added_on": "2026-12-20"
+  },
+  {
+    "id": "vue-junior-028",
+    "topic": "reactivity-and-templates",
+    "kind": "single_choice",
+    "prompt": "Co się stanie po wykonaniu ostatniej linii?",
+    "code": "const firstName = ref('Ala')\nconst lastName = ref('Nowak')\nconst fullName = computed(() => `${firstName.value} ${lastName.value}`)\n\nfullName.value = 'Ola Kowalska'",
+    "options": [
+      "fullName przyjmie nową wartość do następnej zmiany firstName",
+      "firstName i lastName zmienią się na Ola i Kowalska",
+      "fullName się nie zmieni — computed bez settera jest tylko do odczytu (w trybie deweloperskim Vue wypisze ostrzeżenie)",
+      "Błąd składni przy kompilacji szablonu"
+    ],
+    "correct": 2,
+    "explanation": "Computed jest domyślnie tylko do odczytu (getter-only). Przypisanie nic nie zmienia, a w trybie deweloperskim Vue wypisuje ostrzeżenie. Jeśli przypisanie ma rozbijać wartość na firstName i lastName, trzeba zdefiniować writable computed z get i set.",
+    "source_url": "https://vuejs.org/guide/essentials/computed.html#writable-computed",
+    "added_on": "2026-12-21"
   }
 ]

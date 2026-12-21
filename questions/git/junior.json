@@ -377,5 +377,38 @@
     "explanation": "git branch -m <nowa> zmienia nazwę bieżącej gałęzi (razem z jej konfiguracją i reflogiem); można też podać starą nazwę: git branch -m fix-loign fix-login. checkout -b utworzyłby nową gałąź, a stara by została.",
     "source_url": "https://git-scm.com/docs/git-branch",
     "added_on": "2026-12-20"
+  },
+  {
+    "id": "git-junior-025",
+    "topic": "undoing",
+    "kind": "single_choice",
+    "prompt": "Zrobiłeś commit (jeszcze niewypchnięty) i zauważyłeś, że zapomniałeś dodać plik styles.css. Opis commita jest w porządku. Jak dołączyć plik do tego samego commita?",
+    "code": "git add styles.css\n# ???",
+    "options": [
+      "git commit -m \"styles\"",
+      "git reset --hard HEAD",
+      "git push --force",
+      "git commit --amend --no-edit"
+    ],
+    "correct": 3,
+    "explanation": "git commit --amend zastępuje ostatni commit nowym, zawierającym aktualny indeks, a --no-edit zachowuje dotychczasowy opis bez otwierania edytora. Ponieważ powstaje nowy commit, nie rób tego z commitami już wypchniętymi na wspólną gałąź.",
+    "source_url": "https://git-scm.com/docs/git-commit",
+    "added_on": "2026-12-21"
+  },
+  {
+    "id": "git-junior-026",
+    "topic": "daily-workflow",
+    "kind": "single_choice",
+    "prompt": "Chcesz sprawdzić, który commit i który autor ostatnio zmienili każdą linię pliku app.js. Którego polecenia użyjesz?",
+    "options": [
+      "git blame app.js",
+      "git status app.js",
+      "git diff app.js",
+      "git show app.js"
+    ],
+    "correct": 0,
+    "explanation": "git blame wypisuje dla każdej linii pliku commit, autora i datę ostatniej zmiany. Opcją -L można ograniczyć wynik do wybranego zakresu linii.",
+    "source_url": "https://git-scm.com/docs/git-blame",
+    "added_on": "2026-12-21"
   }
 ]

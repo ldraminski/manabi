@@ -398,5 +398,21 @@
     "explanation": "Część nowszych modułów wbudowanych (m.in. node:sqlite i node:test) da się załadować tylko z prefiksem node:, żeby nie kolidowały z istniejącymi pakietami npm o tej samej nazwie. require('sqlite') szuka pakietu sqlite w node_modules.",
     "source_url": "https://nodejs.org/api/modules.html#built-in-modules-with-mandatory-node-prefix",
     "added_on": "2026-12-20"
+  },
+  {
+    "id": "nodejs-junior-026",
+    "topic": "cli-and-tooling",
+    "kind": "single_choice",
+    "prompt": "Na serwerze produkcyjnym instalujesz zależności poleceniem npm install --omit=dev. Co zostanie pominięte?",
+    "options": [
+      "Pakiety z dependencies",
+      "Pakiety z devDependencies (np. vitest, eslint)",
+      "Plik package-lock.json",
+      "Skrypty z sekcji scripts"
+    ],
+    "correct": 1,
+    "explanation": "--omit=dev nie instaluje na dysku pakietów z devDependencies. Są one nadal uwzględniane w package-lock.json, tylko nie trafiają do node_modules. Dlatego narzędzia potrzebne tylko w developmencie i testach dodaje się przez npm install -D.",
+    "source_url": "https://docs.npmjs.com/cli/v11/commands/npm-install",
+    "added_on": "2026-12-21"
   }
 ]

@@ -447,5 +447,39 @@
     "explanation": ":first-child pasuje tylko wtedy, gdy element jest pierwszym dzieckiem rodzica, a tu pierwszym dzieckiem jest h2, więc p:first-child i p:nth-child(1) nie pasują do niczego. :first-of-type wybiera pierwszy element danego typu wśród rodzeństwa.",
     "source_url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/:first-of-type",
     "added_on": "2026-12-20"
+  },
+  {
+    "id": "css-junior-029",
+    "topic": "box-and-layout",
+    "kind": "single_choice",
+    "prompt": "Element <span> dostał width: 200px i height: 50px, ale jego rozmiar się nie zmienia. Dlaczego?",
+    "code": ".tag {\n  width: 200px;\n  height: 50px;\n  background: gold;\n}",
+    "options": [
+      "Brakuje box-sizing: border-box",
+      "<span> ma domyślnie display: inline, a elementy inline ignorują width i height",
+      "width działa tylko w jednostkach %",
+      "Trzeba dodać position: relative"
+    ],
+    "correct": 1,
+    "explanation": "Zwykły element inline (np. <span>, <a>) ma rozmiar wyznaczony przez treść i nie respektuje width ani height. Pomoże display: inline-block (zostaje w linii tekstu, ale przyjmuje wymiary) albo display: block.",
+    "source_url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Styling_basics/Box_model",
+    "added_on": "2026-12-21"
+  },
+  {
+    "id": "css-junior-030",
+    "topic": "box-and-layout",
+    "kind": "single_choice",
+    "prompt": "Karta ma domyślne width: auto i height: auto oraz box-sizing: border-box. Po najechaniu chcesz pokazać obramowanie o grubości 3px, ale tak, żeby elementy pod kartą nie przesunęły się ani o piksel. Co wybrać?",
+    "code": ".card:hover {\n  /* ??? */\n}",
+    "options": [
+      "border: 3px solid blue",
+      "padding: 3px; border: 3px solid blue",
+      "margin: -3px",
+      "outline: 3px solid blue"
+    ],
+    "correct": 3,
+    "explanation": "Outline jest rysowany na zewnątrz ramki i nie zajmuje miejsca, więc nie wpływa na układ strony. Border dokłada 3px z każdej strony — przy height: auto karta robi się wyższa (box-sizing tego nie zmieni, bo wysokość nie jest ustalona) i przesuwa elementy poniżej.",
+    "source_url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/outline",
+    "added_on": "2026-12-21"
   }
 ]

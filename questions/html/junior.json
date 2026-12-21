@@ -401,5 +401,22 @@
     "explanation": "Każda zaznaczona opcja jest wysyłana jako osobna para nazwa=wartość z tą samą nazwą. Po stronie serwera trzeba odczytać wszystkie wartości, np. URLSearchParams.getAll('skills'). Nawiasy [] pojawią się tylko wtedy, gdy sam wpiszesz name=\"skills[]\" (konwencja np. PHP).",
     "source_url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/select",
     "added_on": "2026-12-20"
+  },
+  {
+    "id": "html-junior-026",
+    "topic": "semantics-and-forms",
+    "kind": "single_choice",
+    "prompt": "Użytkownik zmienia imię na „Ola” i klika przycisk „Wyczyść”. Co będzie w polu?",
+    "code": "<form>\n  <input name=\"name\" value=\"Ala\">\n  <input type=\"reset\" value=\"Wyczyść\">\n</form>",
+    "options": [
+      "„Ala” — wartość początkowa z atrybutu value",
+      "Puste pole",
+      "„Ola”, bo reset działa tylko na pola z required",
+      "Formularz zostanie wysłany z wartością „Ola”"
+    ],
+    "correct": 0,
+    "explanation": "Przycisk typu reset przywraca wszystkie pola formularza do wartości początkowych, czyli tych z atrybutów w HTML — nie czyści ich do pustych. Nie wysyła też formularza.",
+    "source_url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input/reset",
+    "added_on": "2026-12-21"
   }
 ]

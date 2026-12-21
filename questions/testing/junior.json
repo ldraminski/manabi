@@ -389,5 +389,22 @@
     "explanation": "Wartości z mockReturnValueOnce są zużywane po kolei w następnych wywołaniach. Gdy się skończą, mock wraca do wartości domyślnej z mockReturnValue, niezależnie od kolejności wywołań w łańcuchu.",
     "source_url": "https://vitest.dev/api/mock.html#mockreturnvalueonce",
     "added_on": "2026-12-20"
+  },
+  {
+    "id": "testing-junior-025",
+    "topic": "unit-tests",
+    "kind": "single_choice",
+    "prompt": "Co wypisze ten test w Vitest?",
+    "code": "const cart = {\n  total: () => 42,\n}\n\nconst spy = vi.spyOn(cart, 'total')\nconsole.log(cart.total())\nconsole.log(spy.mock.calls.length)",
+    "options": [
+      "undefined i 1",
+      "42 i 0",
+      "42 i 1",
+      "undefined i 0"
+    ],
+    "correct": 2,
+    "explanation": "Szpieg utworzony przez vi.spyOn bez własnej implementacji wywołuje oryginalną metodę, więc zwraca 42, a jednocześnie zapisuje wywołania. Żeby podmienić wynik, dopisz np. .mockReturnValue(10) albo .mockImplementation(...).",
+    "source_url": "https://vitest.dev/api/vi.html#vi-spyon",
+    "added_on": "2026-12-21"
   }
 ]

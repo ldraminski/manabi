@@ -386,5 +386,21 @@
     "explanation": "next/font automatycznie hostuje czcionki Google u Ciebie: trafiają do statycznych plików i są serwowane z tej samej domeny co aplikacja, więc przeglądarka nie wysyła żadnych żądań do Google.",
     "source_url": "https://nextjs.org/docs/app/getting-started/fonts",
     "added_on": "2026-12-20"
+  },
+  {
+    "id": "nextjs-junior-025",
+    "topic": "app-router",
+    "kind": "single_choice",
+    "prompt": "Masz plik app/docs/[...slug]/page.tsx. Które adresy obsłuży ta strona?",
+    "options": [
+      "/docs/a i /docs/a/b, ale nie samo /docs",
+      "Tylko /docs/a — jeden segment",
+      "/docs, /docs/a i /docs/a/b",
+      "Tylko /docs"
+    ],
+    "correct": 0,
+    "explanation": "Segment catch-all [...slug] łapie jeden lub więcej kolejnych segmentów, a slug jest tablicą (np. ['a', 'b']). Samego /docs nie obsłuży — do tego służy opcjonalny catch-all [[...slug]], dla którego slug na /docs ma wartość undefined.",
+    "source_url": "https://nextjs.org/docs/app/api-reference/file-conventions/dynamic-routes",
+    "added_on": "2026-12-21"
   }
 ]

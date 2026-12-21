@@ -409,5 +409,21 @@
     "explanation": "Angular niszczy komponent, gdy znika ze strony (np. przez @if albo nawigację), ale nie zatrzymuje uruchomionych przez niego timerów. Callback zarejestrowany w DestroyRef.onDestroy (albo metoda ngOnDestroy) wykona się raz tuż przed zniszczeniem. ngOnInit i ngAfterViewInit uruchamiają się na początku życia komponentu.",
     "source_url": "https://angular.dev/guide/components/lifecycle",
     "added_on": "2026-12-20"
+  },
+  {
+    "id": "angular-junior-026",
+    "topic": "signals-and-templates",
+    "kind": "single_choice",
+    "prompt": "Chcesz w bloku @if użyć wyniku długiego wyrażenia pod krótką nazwą. Który zapis jest poprawny?",
+    "options": [
+      "@if (let startDate = user.profile.settings.startDate) { {{ startDate }} }",
+      "@if (user.profile.settings.startDate; as startDate) { {{ startDate }} }",
+      "@if (user.profile.settings.startDate as startDate) { {{ startDate }} }",
+      "@if (user.profile.settings.startDate) { {{ $value }} }"
+    ],
+    "correct": 1,
+    "explanation": "Blok @if pozwala zapisać wynik warunku pod nazwą po średniku: @if (wyrażenie; as nazwa). Zmienna jest dostępna wewnątrz bloku.",
+    "source_url": "https://angular.dev/guide/templates/control-flow",
+    "added_on": "2026-12-21"
   }
 ]
