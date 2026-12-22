@@ -402,5 +402,21 @@
     "explanation": "Segment catch-all [...slug] łapie jeden lub więcej kolejnych segmentów, a slug jest tablicą (np. ['a', 'b']). Samego /docs nie obsłuży — do tego służy opcjonalny catch-all [[...slug]], dla którego slug na /docs ma wartość undefined.",
     "source_url": "https://nextjs.org/docs/app/api-reference/file-conventions/dynamic-routes",
     "added_on": "2026-12-21"
+  },
+  {
+    "id": "nextjs-junior-026",
+    "topic": "app-router",
+    "kind": "single_choice",
+    "prompt": "W projekcie z App Routerem jest plik app/blog/_components/page.tsx, a w app/blog nie ma tras dynamicznych (np. [slug]). Co zobaczy użytkownik pod adresem /blog/_components?",
+    "options": [
+      "Stronę 404 — folder zaczynający się od _ jest wyłączony z routingu razem z podfolderami",
+      "Treść page.tsx z tego folderu",
+      "Treść page.tsx, ale pod adresem /blog/components",
+      "Build się nie uda, bo w prywatnym folderze nie wolno mieć page.tsx"
+    ],
+    "correct": 0,
+    "explanation": "Folder z podkreśleniem na początku nazwy (_folderName) to prywatny folder: Next.js nie bierze go ani jego podfolderów pod uwagę przy routingu. Dobrze nadaje się na komponenty i pomocnicze pliki obok tras. Jeśli adres naprawdę ma zaczynać się od podkreślenia, nazwij folder %5FfolderName.",
+    "source_url": "https://nextjs.org/docs/app/getting-started/project-structure#private-folders",
+    "added_on": "2026-12-22"
   }
 ]

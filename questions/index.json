@@ -720,6 +720,14 @@
     "added_on": "2026-12-21"
   },
   {
+    "id": "angular-junior-027",
+    "technology": "angular",
+    "level": "junior",
+    "topic": "components",
+    "kind": "single_choice",
+    "added_on": "2026-12-22"
+  },
+  {
     "id": "angular-mid-001",
     "technology": "angular",
     "level": "mid",
@@ -1968,6 +1976,22 @@
     "added_on": "2026-12-21"
   },
   {
+    "id": "css-junior-031",
+    "technology": "css",
+    "level": "junior",
+    "topic": "box-and-layout",
+    "kind": "single_choice",
+    "added_on": "2026-12-22"
+  },
+  {
+    "id": "css-junior-032",
+    "technology": "css",
+    "level": "junior",
+    "topic": "box-and-layout",
+    "kind": "single_choice",
+    "added_on": "2026-12-22"
+  },
+  {
     "id": "css-mid-001",
     "technology": "css",
     "level": "mid",
@@ -2680,6 +2704,22 @@
     "added_on": "2026-12-21"
   },
   {
+    "id": "git-junior-027",
+    "technology": "git",
+    "level": "junior",
+    "topic": "daily-workflow",
+    "kind": "single_choice",
+    "added_on": "2026-12-22"
+  },
+  {
+    "id": "git-junior-028",
+    "technology": "git",
+    "level": "junior",
+    "topic": "undoing",
+    "kind": "single_choice",
+    "added_on": "2026-12-22"
+  },
+  {
     "id": "git-mid-001",
     "technology": "git",
     "level": "mid",
@@ -3350,6 +3390,14 @@
     "topic": "semantics-and-forms",
     "kind": "single_choice",
     "added_on": "2026-12-21"
+  },
+  {
+    "id": "html-junior-027",
+    "technology": "html",
+    "level": "junior",
+    "topic": "semantics-and-forms",
+    "kind": "single_choice",
+    "added_on": "2026-12-22"
   },
   {
     "id": "html-mid-001",
@@ -4070,6 +4118,38 @@
     "topic": "types-and-equality",
     "kind": "single_choice",
     "added_on": "2026-12-21"
+  },
+  {
+    "id": "javascript-junior-045",
+    "technology": "javascript",
+    "level": "junior",
+    "topic": "types-and-equality",
+    "kind": "single_choice",
+    "added_on": "2026-12-22"
+  },
+  {
+    "id": "javascript-junior-046",
+    "technology": "javascript",
+    "level": "junior",
+    "topic": "objects-and-data",
+    "kind": "single_choice",
+    "added_on": "2026-12-22"
+  },
+  {
+    "id": "javascript-junior-047",
+    "technology": "javascript",
+    "level": "junior",
+    "topic": "arrays",
+    "kind": "single_choice",
+    "added_on": "2026-12-22"
+  },
+  {
+    "id": "javascript-junior-048",
+    "technology": "javascript",
+    "level": "junior",
+    "topic": "objects-and-data",
+    "kind": "single_choice",
+    "added_on": "2026-12-22"
   },
   {
     "id": "javascript-mid-001",
@@ -4832,6 +4912,14 @@
     "added_on": "2026-12-21"
   },
   {
+    "id": "nextjs-junior-026",
+    "technology": "nextjs",
+    "level": "junior",
+    "topic": "app-router",
+    "kind": "single_choice",
+    "added_on": "2026-12-22"
+  },
+  {
     "id": "nextjs-mid-001",
     "technology": "nextjs",
     "level": "mid",
@@ -5406,6 +5494,14 @@
     "topic": "cli-and-tooling",
     "kind": "single_choice",
     "added_on": "2026-12-21"
+  },
+  {
+    "id": "nodejs-junior-027",
+    "technology": "nodejs",
+    "level": "junior",
+    "topic": "cli-and-tooling",
+    "kind": "single_choice",
+    "added_on": "2026-12-22"
   },
   {
     "id": "nodejs-mid-001",
@@ -6824,6 +6920,22 @@
     "added_on": "2026-12-21"
   },
   {
+    "id": "react-junior-027",
+    "technology": "react",
+    "level": "junior",
+    "topic": "state-and-props",
+    "kind": "single_choice",
+    "added_on": "2026-12-22"
+  },
+  {
+    "id": "react-junior-028",
+    "technology": "react",
+    "level": "junior",
+    "topic": "rendering",
+    "kind": "single_choice",
+    "added_on": "2026-12-22"
+  },
+  {
     "id": "react-mid-001",
     "technology": "react",
     "level": "mid",
@@ -7464,6 +7576,14 @@
     "added_on": "2026-12-17"
   },
   {
+    "id": "rest-api-junior-023",
+    "technology": "rest-api",
+    "level": "junior",
+    "topic": "http-basics",
+    "kind": "single_choice",
+    "added_on": "2026-12-22"
+  },
+  {
     "id": "rest-api-mid-001",
     "technology": "rest-api",
     "level": "mid",
@@ -8006,6 +8126,14 @@
     "topic": "unit-tests",
     "kind": "single_choice",
     "added_on": "2026-12-21"
+  },
+  {
+    "id": "testing-junior-026",
+    "technology": "testing",
+    "level": "junior",
+    "topic": "unit-tests",
+    "kind": "single_choice",
+    "added_on": "2026-12-22"
   },
   {
     "id": "testing-mid-001",
@@ -8672,6 +8800,22 @@
     "added_on": "2026-12-21"
   },
   {
+    "id": "typescript-junior-026",
+    "technology": "typescript",
+    "level": "junior",
+    "topic": "types",
+    "kind": "single_choice",
+    "added_on": "2026-12-22"
+  },
+  {
+    "id": "typescript-junior-027",
+    "technology": "typescript",
+    "level": "junior",
+    "topic": "generics-and-operators",
+    "kind": "single_choice",
+    "added_on": "2026-12-22"
+  },
+  {
     "id": "typescript-mid-001",
     "technology": "typescript",
     "level": "mid",
@@ -9286,6 +9430,14 @@
     "topic": "reactivity-and-templates",
     "kind": "single_choice",
     "added_on": "2026-12-21"
+  },
+  {
+    "id": "vue-junior-029",
+    "technology": "vue",
+    "level": "junior",
+    "topic": "components",
+    "kind": "single_choice",
+    "added_on": "2026-12-22"
   },
   {
     "id": "vue-mid-001",

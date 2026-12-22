@@ -406,5 +406,22 @@
     "explanation": "Szpieg utworzony przez vi.spyOn bez własnej implementacji wywołuje oryginalną metodę, więc zwraca 42, a jednocześnie zapisuje wywołania. Żeby podmienić wynik, dopisz np. .mockReturnValue(10) albo .mockImplementation(...).",
     "source_url": "https://vitest.dev/api/vi.html#vi-spyon",
     "added_on": "2026-12-21"
+  },
+  {
+    "id": "testing-junior-026",
+    "topic": "unit-tests",
+    "kind": "single_choice",
+    "prompt": "Ile razy w konsoli pojawi się A, a ile razy B?",
+    "code": "describe('koszyk', () => {\n  beforeAll(() => console.log('A'));\n  beforeEach(() => console.log('B'));\n\n  test('dodaje produkt', () => {});\n  test('usuwa produkt', () => {});\n  test('liczy sumę', () => {});\n});",
+    "options": [
+      "A — 1 raz, B — 3 razy",
+      "A — 3 razy, B — 1 raz",
+      "A — 3 razy, B — 3 razy",
+      "A — 1 raz, B — 1 raz"
+    ],
+    "correct": 0,
+    "explanation": "beforeAll uruchamia się raz, przed wszystkimi testami w danym bloku describe. beforeEach uruchamia się przed każdym testem, więc przy trzech testach — trzy razy.",
+    "source_url": "https://github.com/vitest-dev/vitest/blob/main/docs/api/hooks.md",
+    "added_on": "2026-12-22"
   }
 ]

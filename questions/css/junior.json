@@ -481,5 +481,39 @@
     "explanation": "Outline jest rysowany na zewnątrz ramki i nie zajmuje miejsca, więc nie wpływa na układ strony. Border dokłada 3px z każdej strony — przy height: auto karta robi się wyższa (box-sizing tego nie zmieni, bo wysokość nie jest ustalona) i przesuwa elementy poniżej.",
     "source_url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/outline",
     "added_on": "2026-12-21"
+  },
+  {
+    "id": "css-junior-031",
+    "topic": "box-and-layout",
+    "kind": "single_choice",
+    "prompt": "Pusty element <div class=\"video\"> nie ma ustawionej wysokości. Jaką wysokość dostanie?",
+    "code": ".video {\n  width: 320px;\n  aspect-ratio: 16 / 9;\n}",
+    "options": [
+      "180px",
+      "320px",
+      "0 — pusty element z height: auto nie ma wysokości",
+      "569px"
+    ],
+    "correct": 0,
+    "explanation": "aspect-ratio ustala preferowany stosunek szerokości do wysokości. Szerokość jest podana (320px), a wysokość jest auto, więc przeglądarka wylicza ją z proporcji: 320 / 16 × 9 = 180px.",
+    "source_url": "https://developer.mozilla.org/en-US/docs/Web/CSS/aspect-ratio",
+    "added_on": "2026-12-22"
+  },
+  {
+    "id": "css-junior-032",
+    "topic": "box-and-layout",
+    "kind": "single_choice",
+    "prompt": "Kontener ma 300px szerokości, bez paddingu i odstępów. Oba elementy są puste. Jak szerokie będą .a i .b?",
+    "code": ".row { display: flex; width: 300px; }\n.a { flex: 1; }\n.b { flex: 2; }",
+    "options": [
+      ".a — 100px, .b — 200px",
+      "Oba po 150px",
+      ".a — szerokość treści, .b — reszta",
+      ".a — 200px, .b — 100px"
+    ],
+    "correct": 0,
+    "explanation": "Zapis flex z jedną liczbą rozwija się do flex: <liczba> 1 0%, czyli flex-basis wynosi 0. Cała wolna przestrzeń (300px) jest dzielona w proporcji flex-grow 1 : 2, więc .a dostaje 100px, a .b 200px.",
+    "source_url": "https://developer.mozilla.org/en-US/docs/Web/CSS/flex",
+    "added_on": "2026-12-22"
   }
 ]

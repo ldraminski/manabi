@@ -425,5 +425,22 @@
     "explanation": "Blok @if pozwala zapisać wynik warunku pod nazwą po średniku: @if (wyrażenie; as nazwa). Zmienna jest dostępna wewnątrz bloku.",
     "source_url": "https://angular.dev/guide/templates/control-flow",
     "added_on": "2026-12-21"
+  },
+  {
+    "id": "angular-junior-027",
+    "topic": "components",
+    "kind": "single_choice",
+    "prompt": "Użytkownik raz klika przycisk, który wywołuje increment() w CustomSlider. Jaką wartość będzie miał volume() w MediaControls?",
+    "code": "// CustomSlider\nvalue = model(0);\nincrement() {\n  this.value.update((v) => v + 10);\n}\n\n// MediaControls\nvolume = signal(0);\n// szablon: <custom-slider [(value)]=\"volume\" />",
+    "options": [
+      "10",
+      "0 — model() zmienia tylko lokalną wartość w CustomSlider",
+      "Angular rzuci błąd, bo inputy są tylko do odczytu",
+      "10, ale dopiero po ręcznym obsłużeniu (valueChange) w rodzicu"
+    ],
+    "correct": 0,
+    "explanation": "model() to input, do którego komponent może sam zapisywać przez set() lub update(). Przy dwukierunkowym wiązaniu [(value)] nowa wartość wraca do sygnału volume w rodzicu, więc oba trzymają 10. Angular sam tworzy do tego output valueChange — nie trzeba go obsługiwać ręcznie.",
+    "source_url": "https://angular.dev/guide/components/inputs#model-inputs",
+    "added_on": "2026-12-22"
   }
 ]

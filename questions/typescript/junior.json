@@ -402,5 +402,39 @@
     "explanation": "Parametr opcjonalny może nie zostać przekazany, więc w ciele funkcji ma typ number | undefined i trzeba go zawęzić. Przy wartości domyślnej brakujący argument (lub undefined) zostaje zastąpiony przez 10, więc x ma typ number.",
     "source_url": "https://www.typescriptlang.org/docs/handbook/2/functions.html#optional-parameters",
     "added_on": "2026-12-21"
+  },
+  {
+    "id": "typescript-junior-026",
+    "topic": "types",
+    "kind": "single_choice",
+    "prompt": "Co zgłosi kompilator dla tego kodu?",
+    "code": "function addTag(tags: readonly string[]) {\n  tags.push('nowy');\n}",
+    "options": [
+      "Błąd: właściwość push nie istnieje w typie readonly string[]",
+      "Nic — kod się skompiluje, ale push rzuci błąd w działającej aplikacji",
+      "Nic — readonly blokuje tylko przypisanie nowej tablicy do tags",
+      "Nic — TypeScript sam zrobi kopię tablicy przed push"
+    ],
+    "correct": 0,
+    "explanation": "readonly string[] to skrót od ReadonlyArray<string>. Ten typ nie ma metod zmieniających tablicę (push, pop, splice itd.), więc kompilator zgłasza błąd. W działającym kodzie to zwykła tablica — ochrona jest tylko na etapie sprawdzania typów. Zamiast zmieniać argument, zwróć nową tablicę: [...tags, 'nowy'].",
+    "source_url": "https://www.typescriptlang.org/docs/handbook/2/objects.html#the-readonlyarray-type",
+    "added_on": "2026-12-22"
+  },
+  {
+    "id": "typescript-junior-027",
+    "topic": "generics-and-operators",
+    "kind": "single_choice",
+    "prompt": "Co zgłosi kompilator dla tego kodu?",
+    "code": "interface Settings {\n  theme?: string;\n  lang?: string;\n}\n\nconst s: Required<Settings> = { theme: 'dark' };",
+    "options": [
+      "Błąd: brakuje właściwości lang",
+      "Nic — lang dostanie wartość undefined",
+      "Nic — Required działa dopiero w działającej aplikacji",
+      "Błąd: theme nie może mieć wartości dark"
+    ],
+    "correct": 0,
+    "explanation": "Required<T> tworzy typ, w którym wszystkie pola T są wymagane — to odwrotność Partial<T>. Obiekt bez lang nie pasuje do Required<Settings>, więc kompilator zgłasza brak tej właściwości.",
+    "source_url": "https://www.typescriptlang.org/docs/handbook/utility-types.html#requiredtype",
+    "added_on": "2026-12-22"
   }
 ]

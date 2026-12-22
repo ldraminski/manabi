@@ -418,5 +418,22 @@
     "explanation": "Przycisk typu reset przywraca wszystkie pola formularza do wartości początkowych, czyli tych z atrybutów w HTML — nie czyści ich do pustych. Nie wysyła też formularza.",
     "source_url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input/reset",
     "added_on": "2026-12-21"
+  },
+  {
+    "id": "html-junior-027",
+    "topic": "semantics-and-forms",
+    "kind": "single_choice",
+    "prompt": "Użytkownik wpisuje w pole „Gdańsk”, którego nie ma na liście, i wysyła formularz. Co się stanie?",
+    "code": "<input list=\"cities\" name=\"city\">\n<datalist id=\"cities\">\n  <option value=\"Poznań\"></option>\n  <option value=\"Kraków\"></option>\n</datalist>",
+    "options": [
+      "Formularz się wyśle z city=Gdańsk",
+      "Przeglądarka zablokuje wysłanie, bo wartości nie ma na liście",
+      "Przeglądarka podmieni wartość na pierwszą podpowiedź (Poznań)",
+      "Pole zostanie wyczyszczone przed wysłaniem"
+    ],
+    "correct": 0,
+    "explanation": "<datalist> to tylko lista podpowiedzi dla pola powiązanego atrybutem list. Pole nadal przyjmuje każdą wartość, która przechodzi walidację, nawet spoza listy. Jeśli wartość musi pochodzić z listy, użyj <select> albo sprawdzaj ją sam.",
+    "source_url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/datalist",
+    "added_on": "2026-12-22"
   }
 ]

@@ -712,5 +712,73 @@
     "explanation": "typeof dla tablicy zwraca 'object' — tak samo jak dla zwykłego obiektu (i null), więc nie odróżni tablicy. Do tego służy Array.isArray(). instanceof Object jest true także dla zwykłych obiektów.",
     "source_url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/typeof",
     "added_on": "2026-12-21"
+  },
+  {
+    "id": "javascript-junior-045",
+    "topic": "types-and-equality",
+    "kind": "single_choice",
+    "prompt": "Co wypisze ten kod?",
+    "code": "const price = (0.5).toFixed(2);\nconsole.log(price + 1);",
+    "options": [
+      "1.5",
+      "0.501",
+      "1.50",
+      "NaN"
+    ],
+    "correct": 1,
+    "explanation": "toFixed() zwraca napis, nie liczbę: (0.5).toFixed(2) to \"0.50\". Operator + z napisem skleja tekst, więc wynik to \"0.501\". Jeśli chcesz dalej liczyć, zamień wynik na liczbę (Number(price)) albo formatuj dopiero na końcu, przy wyświetlaniu.",
+    "source_url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number/toFixed",
+    "added_on": "2026-12-22"
+  },
+  {
+    "id": "javascript-junior-046",
+    "topic": "objects-and-data",
+    "kind": "single_choice",
+    "prompt": "Co wypisze ten kod?",
+    "code": "const sizes = { m: 'M', 10: 'dziesięć', s: 'S', 2: 'dwa' };\nconsole.log(Object.keys(sizes));",
+    "options": [
+      "['m', '10', 's', '2']",
+      "['2', '10', 'm', 's']",
+      "['10', '2', 'm', 's']",
+      "['m', 's', '2', '10']"
+    ],
+    "correct": 1,
+    "explanation": "Object.keys() zwraca klucze w tej samej kolejności co for...in: najpierw klucze będące nieujemnymi liczbami całkowitymi, rosnąco według wartości (2, potem 10), a potem pozostałe klucze tekstowe w kolejności dodania (m, potem s). Wszystkie klucze są zwracane jako napisy.",
+    "source_url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/for...in",
+    "added_on": "2026-12-22"
+  },
+  {
+    "id": "javascript-junior-047",
+    "topic": "arrays",
+    "kind": "single_choice",
+    "prompt": "Co wypisze ten kod?",
+    "code": "const items = ['a', 'b', 'c'];\nconst ref = items;\nitems.length = 0;\nconsole.log(ref, ref.length);",
+    "options": [
+      "['a', 'b', 'c'] 3",
+      "[] 0",
+      "['a', 'b', 'c'] 0",
+      "TypeError — length jest tylko do odczytu"
+    ],
+    "correct": 1,
+    "explanation": "Ustawienie length na mniejszą wartość obcina tablicę — elementy poza nową długością są usuwane. items i ref wskazują na tę samą tablicę, więc ref też jest pusta. Jeśli inne miejsca w kodzie mają zachować stare dane, przypisz nową tablicę (items = []) zamiast zerować length.",
+    "source_url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/length",
+    "added_on": "2026-12-22"
+  },
+  {
+    "id": "javascript-junior-048",
+    "topic": "objects-and-data",
+    "kind": "single_choice",
+    "prompt": "Co wypisze ten kod?",
+    "code": "const user = {\n  name: 'Ala',\n  age: undefined,\n  greet() { return 'cześć'; },\n};\nconsole.log(JSON.stringify(user));",
+    "options": [
+      "{\"name\":\"Ala\"}",
+      "{\"name\":\"Ala\",\"age\":null}",
+      "{\"name\":\"Ala\",\"age\":undefined,\"greet\":{}}",
+      "TypeError — funkcji nie da się zserializować"
+    ],
+    "correct": 0,
+    "explanation": "undefined, funkcje i symbole nie są poprawnymi wartościami JSON. Gdy JSON.stringify() trafi na nie we właściwościach obiektu, pomija te właściwości (w tablicy zamieniłby je na null). Dlatego age i greet znikają z wyniku.",
+    "source_url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/JSON/stringify",
+    "added_on": "2026-12-22"
   }
 ]

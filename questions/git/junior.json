@@ -410,5 +410,37 @@
     "explanation": "git blame wypisuje dla każdej linii pliku commit, autora i datę ostatniej zmiany. Opcją -L można ograniczyć wynik do wybranego zakresu linii.",
     "source_url": "https://git-scm.com/docs/git-blame",
     "added_on": "2026-12-21"
+  },
+  {
+    "id": "git-junior-027",
+    "topic": "daily-workflow",
+    "kind": "single_choice",
+    "prompt": "Chcesz sprawdzić, pod jakimi adresami URL są skonfigurowane zdalne repozytoria. Którego polecenia użyjesz?",
+    "options": [
+      "git remote -v",
+      "git remote",
+      "git status",
+      "git log --remotes"
+    ],
+    "correct": 0,
+    "explanation": "Samo git remote wypisuje tylko nazwy zdalnych repozytoriów (np. origin). Opcja -v (--verbose) dopisuje przy każdej nazwie jej adres URL, osobno dla fetch i push.",
+    "source_url": "https://git-scm.com/docs/git-remote",
+    "added_on": "2026-12-22"
+  },
+  {
+    "id": "git-junior-028",
+    "topic": "undoing",
+    "kind": "single_choice",
+    "prompt": "git stash pop zakończył się konfliktem w app.js. Co dzieje się z tym wpisem w stashu?",
+    "options": [
+      "Zostaje na liście — po rozwiązaniu konfliktu usuń go ręcznie przez git stash drop",
+      "Jest usuwany, tak jak przy udanym pop",
+      "Git cofa całe pop i przywraca pliki sprzed polecenia",
+      "Jest przenoszony do nowej gałęzi stash/conflict"
+    ],
+    "correct": 0,
+    "explanation": "pop to apply plus usunięcie wpisu ze stasha, ale gdy nałożenie zmian kończy się konfliktem, wpis nie jest usuwany. Po ręcznym rozwiązaniu konfliktu trzeba wywołać git stash drop, inaczej wpis zostanie na liście.",
+    "source_url": "https://git-scm.com/docs/git-stash",
+    "added_on": "2026-12-22"
   }
 ]

@@ -457,5 +457,22 @@
     "explanation": "Computed jest domyślnie tylko do odczytu (getter-only). Przypisanie nic nie zmienia, a w trybie deweloperskim Vue wypisuje ostrzeżenie. Jeśli przypisanie ma rozbijać wartość na firstName i lastName, trzeba zdefiniować writable computed z get i set.",
     "source_url": "https://vuejs.org/guide/essentials/computed.html#writable-computed",
     "added_on": "2026-12-21"
+  },
+  {
+    "id": "vue-junior-029",
+    "topic": "components",
+    "kind": "single_choice",
+    "prompt": "App.vue ma poniższy styl i renderuje <ProductCard />. Szablon ProductCard to <div class=\"card\"><h2 class=\"title\">Buty</h2></div>. Czy nagłówek h2 będzie czerwony?",
+    "code": "<!-- App.vue -->\n<style scoped>\n.title {\n  color: red;\n}\n</style>",
+    "options": [
+      "Nie — style scoped działają tylko na elementy z szablonu App (oraz na główny element dziecka), a h2 nie jest głównym elementem ProductCard",
+      "Tak — scoped ogranicza style do komponentu i wszystkich jego dzieci",
+      "Tak — klasa title jest taka sama, więc reguła zawsze pasuje",
+      "Nie — style z App.vue nie działają na żaden element ProductCard, także na div.card"
+    ],
+    "correct": 0,
+    "explanation": "Z atrybutem scoped Vue dodaje elementom szablonu komponentu atrybut typu data-v-xxx i dopisuje go do selektorów, więc style nie przeciekają do komponentów potomnych. Wyjątkiem jest główny element dziecka (tu div.card), który dostaje style i rodzica, i swoje. Żeby sięgnąć głębiej, użyj :deep(.title).",
+    "source_url": "https://vuejs.org/api/sfc-css-features.html#scoped-css",
+    "added_on": "2026-12-22"
   }
 ]

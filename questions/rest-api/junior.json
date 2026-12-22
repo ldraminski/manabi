@@ -342,5 +342,21 @@
     "explanation": "Nagłówek Location ma znaczenie przy przekierowaniach 3xx i przy 201 Created. Przy utworzeniu zasobu wskazuje adres nowego zasobu, żeby klient mógł od razu go pobrać. Content-Location to co innego — dotyczy zwróconej reprezentacji (np. po negocjacji treści), a Referer jest nagłówkiem żądania, nie odpowiedzi.",
     "source_url": "https://github.com/mdn/content/blob/main/files/en-us/web/http/reference/headers/location/index.md",
     "added_on": "2026-12-17"
+  },
+  {
+    "id": "rest-api-junior-023",
+    "topic": "http-basics",
+    "kind": "single_choice",
+    "prompt": "Endpoint do wgrywania zdjęć przyjmuje pliki do 10 MB. Klient wysyła plik 50 MB. Jaki status najlepiej pasuje do odrzucenia żądania?",
+    "options": [
+      "413 Content Too Large",
+      "431 Request Header Fields Too Large",
+      "507 Insufficient Storage",
+      "500 Internal Server Error"
+    ],
+    "correct": 0,
+    "explanation": "413 Content Too Large (dawniej Payload Too Large) oznacza, że treść żądania przekracza limit ustalony przez serwer. 431 dotyczy zbyt dużych nagłówków, 507 braku miejsca po stronie serwera, a 5xx sugerowałby błąd serwera, nie klienta.",
+    "source_url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/413",
+    "added_on": "2026-12-22"
   }
 ]

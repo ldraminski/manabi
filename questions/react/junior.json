@@ -408,5 +408,38 @@
     "explanation": "Treść zagnieżdżona w tagu komponentu trafia do niego jako prop o nazwie children. Card może ją wyrenderować np. w wrapperze: function Card({ children }) { return <div className=\"card\">{children}</div>; }.",
     "source_url": "https://react.dev/learn/passing-props-to-a-component#passing-jsx-as-children",
     "added_on": "2026-12-21"
+  },
+  {
+    "id": "react-junior-027",
+    "topic": "state-and-props",
+    "kind": "single_choice",
+    "prompt": "Nad Button nie ma żadnego <ThemeContext value={...}>. Jaką klasę dostanie przycisk?",
+    "code": "const ThemeContext = createContext('light');\n\nfunction Button() {\n  const theme = useContext(ThemeContext);\n  return <button className={theme}>OK</button>;\n}\n\nexport default function App() {\n  return <Button />;\n}",
+    "options": [
+      "light",
+      "undefined — przycisk nie dostanie klasy",
+      "React rzuci błąd o brakującym providerze",
+      "null"
+    ],
+    "correct": 0,
+    "explanation": "useContext zwraca wartość z najbliższego providera powyżej w drzewie. Jeśli żadnego nie ma, zwraca wartość domyślną podaną w createContext — tu \"light\".",
+    "source_url": "https://react.dev/reference/react/useContext",
+    "added_on": "2026-12-22"
+  },
+  {
+    "id": "react-junior-028",
+    "topic": "rendering",
+    "kind": "single_choice",
+    "prompt": "Pole ma handler onChange={(e) => console.log(e.target.value)}. Użytkownik wpisuje „abc” i klika poza polem. Ile razy wywoła się handler?",
+    "options": [
+      "3 razy — po każdym wpisanym znaku",
+      "1 raz — po opuszczeniu pola, jak zdarzenie change w HTML",
+      "1 raz — dopiero po naciśnięciu Enter",
+      "Ani razu — pole nie ma atrybutu value"
+    ],
+    "correct": 0,
+    "explanation": "onChange w React uruchamia się od razu przy każdej zmianie wartości przez użytkownika, czyli przy każdym znaku. Działa jak przeglądarkowe zdarzenie input, a nie jak natywne change, które w DOM odpala się dopiero po opuszczeniu pola.",
+    "source_url": "https://react.dev/reference/react-dom/components/input",
+    "added_on": "2026-12-22"
   }
 ]
