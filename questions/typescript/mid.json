@@ -488,5 +488,22 @@
     "explanation": "Flaga wymaga, żeby pola, których typ wynika tylko z sygnatury indeksu, odczytywać przez nawiasy: settings[\"username\"]. Zapis z kropką zostaje dla pól zadeklarowanych wprost, jak speed. Dzięki temu w kodzie widać, które właściwości na pewno istnieją, a które są tylko „jakimś kluczem”. Zadeklarowane pola można czytać na oba sposoby.",
     "source_url": "https://github.com/microsoft/TypeScript-Website/blob/v2/packages/tsconfig-reference/copy/en/options/noPropertyAccessFromIndexSignature.md",
     "added_on": "2026-12-16"
+  },
+  {
+    "id": "typescript-mid-030",
+    "topic": "advanced-types",
+    "kind": "single_choice",
+    "prompt": "Jaki typ ma M?",
+    "code": "type Mapish = { [k: string]: boolean };\ntype M = keyof Mapish;",
+    "options": [
+      "string",
+      "boolean",
+      "string | number",
+      "never"
+    ],
+    "correct": 2,
+    "explanation": "Dla typu z sygnaturą indeksu string operator keyof zwraca string | number. Klucze obiektów w JavaScripcie są zawsze zamieniane na napisy, więc obj[0] to to samo co obj[\"0\"] — liczbowy klucz też jest poprawny. Dla sygnatury [n: number] keyof daje samo number.",
+    "source_url": "https://github.com/microsoft/TypeScript-Website/blob/v2/packages/documentation/copy/en/handbook-v2/Type%20Manipulation/Keyof%20Type%20Operator.md",
+    "added_on": "2026-12-23"
   }
 ]

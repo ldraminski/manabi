@@ -515,5 +515,21 @@
     "explanation": "Zapis flex z jedną liczbą rozwija się do flex: <liczba> 1 0%, czyli flex-basis wynosi 0. Cała wolna przestrzeń (300px) jest dzielona w proporcji flex-grow 1 : 2, więc .a dostaje 100px, a .b 200px.",
     "source_url": "https://developer.mozilla.org/en-US/docs/Web/CSS/flex",
     "added_on": "2026-12-22"
+  },
+  {
+    "id": "css-junior-033",
+    "topic": "box-and-layout",
+    "kind": "single_choice",
+    "prompt": "Kontener ma display: grid i place-items: center. Któremu zapisowi odpowiada ta deklaracja?",
+    "options": [
+      "align-items: center i justify-items: center",
+      "align-content: center i justify-content: center",
+      "Tylko justify-items: center",
+      "margin: auto ustawione na każdym elemencie siatki"
+    ],
+    "correct": 0,
+    "explanation": "place-items to skrót dla align-items i justify-items — wyrównuje elementy jednocześnie w osi blokowej i liniowej. Przy jednej wartości justify-items dostaje tę samą wartość co align-items. Do align-content i justify-content służy osobny skrót place-content.",
+    "source_url": "https://github.com/mdn/content/blob/main/files/en-us/web/css/reference/properties/place-items/index.md",
+    "added_on": "2026-12-23"
   }
 ]

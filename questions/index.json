@@ -728,6 +728,14 @@
     "added_on": "2026-12-22"
   },
   {
+    "id": "angular-junior-028",
+    "technology": "angular",
+    "level": "junior",
+    "topic": "signals-and-templates",
+    "kind": "single_choice",
+    "added_on": "2026-12-23"
+  },
+  {
     "id": "angular-mid-001",
     "technology": "angular",
     "level": "mid",
@@ -1062,6 +1070,14 @@
     "topic": "signals-in-depth",
     "kind": "single_choice",
     "added_on": "2026-12-18"
+  },
+  {
+    "id": "angular-mid-043",
+    "technology": "angular",
+    "level": "mid",
+    "topic": "signals-and-templates",
+    "kind": "single_choice",
+    "added_on": "2026-12-23"
   },
   {
     "id": "angular-senior-001",
@@ -1992,6 +2008,14 @@
     "added_on": "2026-12-22"
   },
   {
+    "id": "css-junior-033",
+    "technology": "css",
+    "level": "junior",
+    "topic": "box-and-layout",
+    "kind": "single_choice",
+    "added_on": "2026-12-23"
+  },
+  {
     "id": "css-mid-001",
     "technology": "css",
     "level": "mid",
@@ -2326,6 +2350,14 @@
     "topic": "cascade-in-depth",
     "kind": "single_choice",
     "added_on": "2026-12-18"
+  },
+  {
+    "id": "css-mid-043",
+    "technology": "css",
+    "level": "mid",
+    "topic": "css-functions",
+    "kind": "single_choice",
+    "added_on": "2026-12-23"
   },
   {
     "id": "css-senior-001",
@@ -2718,6 +2750,14 @@
     "topic": "undoing",
     "kind": "single_choice",
     "added_on": "2026-12-22"
+  },
+  {
+    "id": "git-junior-029",
+    "technology": "git",
+    "level": "junior",
+    "topic": "daily-workflow",
+    "kind": "single_choice",
+    "added_on": "2026-12-23"
   },
   {
     "id": "git-mid-001",
@@ -3398,6 +3438,14 @@
     "topic": "semantics-and-forms",
     "kind": "single_choice",
     "added_on": "2026-12-22"
+  },
+  {
+    "id": "html-junior-028",
+    "technology": "html",
+    "level": "junior",
+    "topic": "semantics-and-forms",
+    "kind": "single_choice",
+    "added_on": "2026-12-23"
   },
   {
     "id": "html-mid-001",
@@ -4152,6 +4200,14 @@
     "added_on": "2026-12-22"
   },
   {
+    "id": "javascript-junior-049",
+    "technology": "javascript",
+    "level": "junior",
+    "topic": "types-and-equality",
+    "kind": "single_choice",
+    "added_on": "2026-12-23"
+  },
+  {
     "id": "javascript-mid-001",
     "technology": "javascript",
     "level": "mid",
@@ -4544,6 +4600,14 @@
     "added_on": "2026-12-12"
   },
   {
+    "id": "javascript-mid-050",
+    "technology": "javascript",
+    "level": "mid",
+    "topic": "objects-and-data",
+    "kind": "single_choice",
+    "added_on": "2026-12-23"
+  },
+  {
     "id": "javascript-senior-001",
     "technology": "javascript",
     "level": "senior",
@@ -4918,6 +4982,14 @@
     "topic": "app-router",
     "kind": "single_choice",
     "added_on": "2026-12-22"
+  },
+  {
+    "id": "nextjs-junior-027",
+    "technology": "nextjs",
+    "level": "junior",
+    "topic": "app-router",
+    "kind": "single_choice",
+    "added_on": "2026-12-23"
   },
   {
     "id": "nextjs-mid-001",
@@ -5502,6 +5574,14 @@
     "topic": "cli-and-tooling",
     "kind": "single_choice",
     "added_on": "2026-12-22"
+  },
+  {
+    "id": "nodejs-junior-028",
+    "technology": "nodejs",
+    "level": "junior",
+    "topic": "cli-and-tooling",
+    "kind": "single_choice",
+    "added_on": "2026-12-23"
   },
   {
     "id": "nodejs-mid-001",
@@ -6936,6 +7016,14 @@
     "added_on": "2026-12-22"
   },
   {
+    "id": "react-junior-029",
+    "technology": "react",
+    "level": "junior",
+    "topic": "state-and-props",
+    "kind": "single_choice",
+    "added_on": "2026-12-23"
+  },
+  {
     "id": "react-mid-001",
     "technology": "react",
     "level": "mid",
@@ -7584,6 +7672,14 @@
     "added_on": "2026-12-22"
   },
   {
+    "id": "rest-api-junior-024",
+    "technology": "rest-api",
+    "level": "junior",
+    "topic": "http-basics",
+    "kind": "single_choice",
+    "added_on": "2026-12-23"
+  },
+  {
     "id": "rest-api-mid-001",
     "technology": "rest-api",
     "level": "mid",
@@ -8134,6 +8230,14 @@
     "topic": "unit-tests",
     "kind": "single_choice",
     "added_on": "2026-12-22"
+  },
+  {
+    "id": "testing-junior-027",
+    "technology": "testing",
+    "level": "junior",
+    "topic": "unit-tests",
+    "kind": "single_choice",
+    "added_on": "2026-12-23"
   },
   {
     "id": "testing-mid-001",
@@ -8816,6 +8920,14 @@
     "added_on": "2026-12-22"
   },
   {
+    "id": "typescript-junior-028",
+    "technology": "typescript",
+    "level": "junior",
+    "topic": "types",
+    "kind": "single_choice",
+    "added_on": "2026-12-23"
+  },
+  {
     "id": "typescript-mid-001",
     "technology": "typescript",
     "level": "mid",
@@ -9046,6 +9158,14 @@
     "topic": "tooling",
     "kind": "single_choice",
     "added_on": "2026-12-16"
+  },
+  {
+    "id": "typescript-mid-030",
+    "technology": "typescript",
+    "level": "mid",
+    "topic": "advanced-types",
+    "kind": "single_choice",
+    "added_on": "2026-12-23"
   },
   {
     "id": "typescript-senior-001",
@@ -9438,6 +9558,14 @@
     "topic": "components",
     "kind": "single_choice",
     "added_on": "2026-12-22"
+  },
+  {
+    "id": "vue-junior-030",
+    "technology": "vue",
+    "level": "junior",
+    "topic": "components",
+    "kind": "single_choice",
+    "added_on": "2026-12-23"
   },
   {
     "id": "vue-mid-001",

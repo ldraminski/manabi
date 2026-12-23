@@ -358,5 +358,21 @@
     "explanation": "413 Content Too Large (dawniej Payload Too Large) oznacza, że treść żądania przekracza limit ustalony przez serwer. 431 dotyczy zbyt dużych nagłówków, 507 braku miejsca po stronie serwera, a 5xx sugerowałby błąd serwera, nie klienta.",
     "source_url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/413",
     "added_on": "2026-12-22"
+  },
+  {
+    "id": "rest-api-junior-024",
+    "topic": "http-basics",
+    "kind": "single_choice",
+    "prompt": "Klient nie dostał odpowiedzi (timeout sieci) i nie wie, czy żądanie dotarło do serwera. Które żądanie, jeśli serwer trzyma się semantyki HTTP, można ponowić bez ryzyka podwójnego efektu?",
+    "options": [
+      "POST /orders",
+      "DELETE /orders/42",
+      "PATCH /orders/42",
+      "POST /payments"
+    ],
+    "correct": 1,
+    "explanation": "Metoda jest idempotentna, gdy kilka identycznych żądań ma ten sam zamierzony efekt co jedno. Idempotentne są metody bezpieczne (GET, HEAD, OPTIONS) oraz PUT i DELETE. Drugi DELETE zwróci pewnie 404 zamiast 200, ale stan serwera się nie zmieni. POST i PATCH nie mają takiej gwarancji — ponowienie POST /orders może utworzyć drugie zamówienie.",
+    "source_url": "https://github.com/mdn/content/blob/main/files/en-us/glossary/idempotent/index.md",
+    "added_on": "2026-12-23"
   }
 ]

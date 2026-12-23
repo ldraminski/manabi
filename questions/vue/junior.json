@@ -474,5 +474,21 @@
     "explanation": "Z atrybutem scoped Vue dodaje elementom szablonu komponentu atrybut typu data-v-xxx i dopisuje go do selektorów, więc style nie przeciekają do komponentów potomnych. Wyjątkiem jest główny element dziecka (tu div.card), który dostaje style i rodzica, i swoje. Żeby sięgnąć głębiej, użyj :deep(.title).",
     "source_url": "https://vuejs.org/api/sfc-css-features.html#scoped-css",
     "added_on": "2026-12-22"
+  },
+  {
+    "id": "vue-junior-030",
+    "topic": "components",
+    "kind": "single_choice",
+    "prompt": "Komponent wywołuje inject('theme', 'light'), ale żaden przodek nie wywołał provide('theme', ...). Co dostanie komponent?",
+    "options": [
+      "Błąd — komponent się nie wyrenderuje",
+      "Wartość ze zmiennej globalnej window.theme",
+      "'light' — drugi argument inject() to wartość domyślna na wypadek braku dostawcy",
+      "Pusty obiekt reaktywny, który wypełni się, gdy ktoś później wywoła provide"
+    ],
+    "correct": 2,
+    "explanation": "inject() domyślnie zakłada, że klucz dostarcza któryś przodek. Gdy go nie ma, a nie podano wartości domyślnej, Vue zgłasza ostrzeżenie w czasie działania. Drugi argument inject() to wartość domyślna, dzięki której wstrzyknięcie działa także bez dostawcy.",
+    "source_url": "https://github.com/vuejs/docs/blob/main/src/guide/components/provide-inject.md",
+    "added_on": "2026-12-23"
   }
 ]

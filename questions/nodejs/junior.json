@@ -430,5 +430,21 @@
     "explanation": "Tylda pozwala na zmiany na poziomie patcha, gdy podana jest wersja minor: ~4.17.20 oznacza >=4.17.20 <4.18.0. Wersję 4.18.0 dopuściłby zakres z daszkiem (^4.17.20), a dokładną wersję zapisuje się bez prefiksu.",
     "source_url": "https://github.com/npm/node-semver#tilde-ranges-123-12-1",
     "added_on": "2026-12-22"
+  },
+  {
+    "id": "nodejs-junior-028",
+    "topic": "cli-and-tooling",
+    "kind": "single_choice",
+    "prompt": "Instalujesz Vitest poleceniem npm install -D vitest. Gdzie npm zapisze tę zależność?",
+    "options": [
+      "W sekcji dependencies — -D oznacza tylko pobranie bez zapisu",
+      "W sekcji devDependencies w package.json",
+      "Globalnie, poza projektem",
+      "Tylko w package-lock.json, bez zmiany package.json"
+    ],
+    "correct": 1,
+    "explanation": "-D to skrót od --save-dev: paczka trafia do devDependencies. Bez flag -D, -O (optionalDependencies) itp. npm install zapisuje zależność w dependencies. Instalację globalną włącza flaga -g.",
+    "source_url": "https://github.com/npm/cli/blob/latest/docs/lib/content/commands/npm-install.md",
+    "added_on": "2026-12-23"
   }
 ]

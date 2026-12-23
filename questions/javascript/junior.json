@@ -780,5 +780,22 @@
     "explanation": "undefined, funkcje i symbole nie są poprawnymi wartościami JSON. Gdy JSON.stringify() trafi na nie we właściwościach obiektu, pomija te właściwości (w tablicy zamieniłby je na null). Dlatego age i greet znikają z wyniku.",
     "source_url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/JSON/stringify",
     "added_on": "2026-12-22"
+  },
+  {
+    "id": "javascript-junior-049",
+    "topic": "types-and-equality",
+    "kind": "single_choice",
+    "prompt": "Co wypisze ten kod?",
+    "code": "const input = '2';\n\nswitch (input) {\n  case 2:\n    console.log('liczba');\n    break;\n  case '2':\n    console.log('napis');\n    break;\n  default:\n    console.log('nic');\n}",
+    "options": [
+      "liczba",
+      "napis",
+      "liczba, a potem napis",
+      "nic"
+    ],
+    "correct": 1,
+    "explanation": "switch porównuje wartość wyrażenia z kolejnymi case operatorem ===, czyli bez konwersji typów. Napis '2' nie jest ściśle równy liczbie 2, więc pierwszy case nie pasuje. Pasuje case '2', a break kończy instrukcję.",
+    "source_url": "https://github.com/mdn/content/blob/main/files/en-us/web/javascript/reference/statements/switch/index.md",
+    "added_on": "2026-12-23"
   }
 ]

@@ -698,5 +698,22 @@
     "explanation": "Wartość w em jest przeliczana na długość na elemencie, na którym ją ustawiono: 15px × 1.1 = 16.5px. h1 dziedziczy już tę gotową długość, więc tekst 30px ma za małą wysokość linii. Liczba bez jednostki (line-height: 1.1) jest dziedziczona jako mnożnik i każdy element liczy ją od swojego font-size — dla h1 wyszłoby 33px. Dlatego MDN zaleca wartości bez jednostki.",
     "source_url": "https://github.com/mdn/content/blob/main/files/en-us/web/css/reference/properties/line-height/index.md",
     "added_on": "2026-12-18"
+  },
+  {
+    "id": "css-mid-043",
+    "topic": "css-functions",
+    "kind": "single_choice",
+    "prompt": "W jakich proporcjach ten zapis zmiesza kolory?",
+    "code": ".badge {\n  background: color-mix(in srgb, red 30%, blue);\n}",
+    "options": [
+      "30% czerwonego i 50% niebieskiego, a resztę wypełni przezroczystość",
+      "30% czerwonego i 70% niebieskiego",
+      "30% czerwonego i 100% niebieskiego, znormalizowane do ok. 23% i 77%",
+      "Zapis jest nieprawidłowy — procent trzeba podać przy obu kolorach"
+    ],
+    "correct": 1,
+    "explanation": "Gdy przy drugim kolorze brakuje procentu, color-mix() przyjmuje 100% minus procent pierwszego, czyli 70%. Bez procentów przy obu kolorach każdy dostaje 50%. Przezroczystość (mnożnik alfa) pojawia się dopiero wtedy, gdy podane procenty sumują się do mniej niż 100%, np. red 30%, blue 30%.",
+    "source_url": "https://github.com/mdn/content/blob/main/files/en-us/web/css/reference/values/color_value/color-mix/index.md",
+    "added_on": "2026-12-23"
   }
 ]

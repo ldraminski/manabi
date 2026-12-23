@@ -435,5 +435,22 @@
     "explanation": "<datalist> to tylko lista podpowiedzi dla pola powiązanego atrybutem list. Pole nadal przyjmuje każdą wartość, która przechodzi walidację, nawet spoza listy. Jeśli wartość musi pochodzić z listy, użyj <select> albo sprawdzaj ją sam.",
     "source_url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/datalist",
     "added_on": "2026-12-22"
+  },
+  {
+    "id": "html-junior-028",
+    "topic": "semantics-and-forms",
+    "kind": "single_choice",
+    "prompt": "Po co w tym kodzie atrybut datetime?",
+    "code": "<p>Spotkanie <time datetime=\"2026-12-28T18:00\">w poniedziałek o 18</time>.</p>",
+    "options": [
+      "Przeglądarka zastąpi tekst elementu datą sformatowaną w języku użytkownika",
+      "Waliduje datę — bez niego przeglądarka zgłosi błąd w konsoli",
+      "Po kliknięciu doda wydarzenie do kalendarza użytkownika",
+      "Zapisuje datę w formacie czytelnym dla maszyn (np. wyszukiwarek i kalendarzy), a tekst w środku może być dowolny dla ludzi"
+    ],
+    "correct": 3,
+    "explanation": "<time> oznacza konkretny moment lub okres, a datetime podaje go w ustalonym, maszynowo czytelnym formacie. Przeglądarka nie zmienia wyświetlanego tekstu. Bez atrybutu datetime wartością jest sam tekst elementu (i wtedy <time> nie może mieć elementów potomnych).",
+    "source_url": "https://github.com/mdn/content/blob/main/files/en-us/web/html/reference/elements/time/index.md",
+    "added_on": "2026-12-23"
   }
 ]

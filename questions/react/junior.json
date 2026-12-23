@@ -441,5 +441,22 @@
     "explanation": "onChange w React uruchamia się od razu przy każdej zmianie wartości przez użytkownika, czyli przy każdym znaku. Działa jak przeglądarkowe zdarzenie input, a nie jak natywne change, które w DOM odpala się dopiero po opuszczeniu pola.",
     "source_url": "https://react.dev/reference/react-dom/components/input",
     "added_on": "2026-12-22"
+  },
+  {
+    "id": "react-junior-029",
+    "topic": "state-and-props",
+    "kind": "single_choice",
+    "prompt": "Jaką wartość będzie miał size w komponencie Avatar wyrenderowanym jako <Avatar size={null} />?",
+    "code": "function Avatar({ size = 100 }) {\n  return <img src=\"/me.png\" alt=\"\" width={size} height={size} />;\n}",
+    "options": [
+      "null — wartość domyślna działa tylko, gdy propa nie podano albo ma wartość undefined",
+      "100, bo null jest traktowany jak brak propa",
+      "0, bo React zamienia null na 0",
+      "React zgłosi błąd, bo prop nie może mieć wartości null"
+    ],
+    "correct": 0,
+    "explanation": "Domyślna wartość w destrukturyzacji propsów zadziała tylko wtedy, gdy size nie został przekazany albo przekazano size={undefined}. Przy size={null} czy size={0} wartość domyślna nie jest używana.",
+    "source_url": "https://github.com/reactjs/react.dev/blob/main/src/content/learn/passing-props-to-a-component.md",
+    "added_on": "2026-12-23"
   }
 ]

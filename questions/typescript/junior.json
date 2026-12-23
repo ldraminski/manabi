@@ -436,5 +436,22 @@
     "explanation": "Required<T> tworzy typ, w którym wszystkie pola T są wymagane — to odwrotność Partial<T>. Obiekt bez lang nie pasuje do Required<Settings>, więc kompilator zgłasza brak tej właściwości.",
     "source_url": "https://www.typescriptlang.org/docs/handbook/utility-types.html#requiredtype",
     "added_on": "2026-12-22"
+  },
+  {
+    "id": "typescript-junior-028",
+    "topic": "types",
+    "kind": "single_choice",
+    "prompt": "Co się stanie z tym kodem?",
+    "code": "interface User {\n  name: string;\n}\n\ninterface User {\n  age: number;\n}\n\nconst user: User = { name: 'Ala', age: 30 };",
+    "options": [
+      "Błąd: Duplicate identifier 'User'",
+      "Skompiluje się — obie deklaracje interface User łączą się w jeden typ z polami name i age",
+      "Druga deklaracja zastępuje pierwszą, więc name jest nadmiarowym polem",
+      "Skompiluje się tylko wtedy, gdy druga deklaracja ma extends User"
+    ],
+    "correct": 1,
+    "explanation": "Interfejs można „otworzyć” ponownie i dopisać do niego pola — deklaracje o tej samej nazwie się łączą (declaration merging). Z aliasem type to nie działa: druga deklaracja type User = ... skończy się błędem Duplicate identifier, bo typu po utworzeniu nie da się zmienić.",
+    "source_url": "https://github.com/microsoft/TypeScript-Website/blob/v2/packages/documentation/copy/en/handbook-v2/Everyday%20Types.md",
+    "added_on": "2026-12-23"
   }
 ]

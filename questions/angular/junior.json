@@ -442,5 +442,22 @@
     "explanation": "model() to input, do którego komponent może sam zapisywać przez set() lub update(). Przy dwukierunkowym wiązaniu [(value)] nowa wartość wraca do sygnału volume w rodzicu, więc oba trzymają 10. Angular sam tworzy do tego output valueChange — nie trzeba go obsługiwać ręcznie.",
     "source_url": "https://angular.dev/guide/components/inputs#model-inputs",
     "added_on": "2026-12-22"
+  },
+  {
+    "id": "angular-junior-028",
+    "topic": "signals-and-templates",
+    "kind": "single_choice",
+    "prompt": "Jakie klasy CSS będzie miał element <ul> w DOM?",
+    "code": "@Component({\n  template: `<ul class=\"list\" [class]=\"listType()\" [class.expanded]=\"isExpanded()\">...</ul>`,\n})\nexport class Listbox {\n  listType = signal('box');\n  isExpanded = signal(true);\n}",
+    "options": [
+      "Tylko box i expanded — [class] zastępuje statyczny atrybut class",
+      "list, box i expanded",
+      "Tylko expanded — ostatnie wiązanie wygrywa",
+      "Tylko list — wiązania nie łączą się ze statyczną klasą"
+    ],
+    "correct": 1,
+    "explanation": "Angular łączy statyczne klasy, wiązanie do całego class i wiązania pojedynczych klas, więc element dostaje wszystkie trzy: list, box i expanded. Kolejność klas w wyrenderowanym elemencie nie jest gwarantowana.",
+    "source_url": "https://github.com/angular/angular/blob/main/adev/src/content/guide/templates/binding.md",
+    "added_on": "2026-12-23"
   }
 ]

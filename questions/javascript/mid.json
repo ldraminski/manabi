@@ -818,5 +818,22 @@
     "explanation": "Promise.withResolvers() zwraca zwykły obiekt z nową, oczekującą obietnicą i dwiema funkcjami odpowiadającymi parametrom executora z new Promise((resolve, reject) => …). To odpowiednik ręcznego wyciągania resolve i reject do zmiennych poza executorem — przydaje się, gdy obietnicę rozstrzyga ktoś inny, np. handler zdarzenia.",
     "source_url": "https://github.com/mdn/content/blob/main/files/en-us/web/javascript/reference/global_objects/promise/withresolvers/index.md",
     "added_on": "2026-12-12"
+  },
+  {
+    "id": "javascript-mid-050",
+    "topic": "objects-and-data",
+    "kind": "single_choice",
+    "prompt": "W środowisku obsługującym Math.sumPrecise: co wypisze ten kod?",
+    "code": "const values = [1e20, 0.1, -1e20];\n\nconsole.log(values.reduce((a, b) => a + b, 0));\nconsole.log(Math.sumPrecise(values));",
+    "options": [
+      "0.1, a potem 0.1",
+      "0, a potem 0",
+      "0, a potem 0.1",
+      "0.1, a potem 0"
+    ],
+    "correct": 2,
+    "explanation": "Przy zwykłym dodawaniu wynik pośredni 1e20 + 0.1 nie mieści się dokładnie w 64-bitowej liczbie zmiennoprzecinkowej i jest zaokrąglany do 1e20, a 1e20 + (-1e20) daje 0. Math.sumPrecise() sumuje tak, jakby używał dokładnych wartości matematycznych, i zaokrągla dopiero wynik końcowy, więc zwraca 0.1. Nie naprawia za to 0.1 + 0.2 — Math.sumPrecise([0.1, 0.2]) to nadal 0.30000000000000004, bo już same literały nie są dokładne.",
+    "source_url": "https://github.com/mdn/content/blob/main/files/en-us/web/javascript/reference/global_objects/math/sumprecise/index.md",
+    "added_on": "2026-12-23"
   }
 ]

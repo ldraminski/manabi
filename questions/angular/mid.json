@@ -691,5 +691,22 @@
     "explanation": "requireSync: true to asercja, że Observable wyemituje wartość od razu przy subskrypcji (np. BehaviorSubject). Dzięki temu typ sygnału nie zawiera undefined i nie trzeba initialValue. HttpClient emituje asynchronicznie, więc toSignal rzuca błąd „called with requireSync but Observable did not emit synchronously”. Od Angulara 22.4.0-next.2 toSignal przed rzuceniem błędu anuluje subskrypcję, nawet przy manualCleanup.",
     "source_url": "https://github.com/angular/angular/blob/main/packages/core/rxjs-interop/src/to_signal.ts",
     "added_on": "2026-12-18"
+  },
+  {
+    "id": "angular-mid-043",
+    "topic": "signals-and-templates",
+    "kind": "single_choice",
+    "prompt": "Po kliknięciu „Aktywuj” klasa active nie pojawia się na elemencie. Dlaczego?",
+    "code": "@Component({\n  template: `\n    <div [class]=\"classes\">...</div>\n    <button (click)=\"activate()\">Aktywuj</button>\n  `,\n})\nexport class Card {\n  classes = { card: true, active: false };\n\n  activate() {\n    this.classes.active = true;\n  }\n}",
+    "options": [
+      "Wiązanie [class] przyjmuje tylko napisy, a nie obiekty",
+      "Trzeba po mutacji wywołać ChangeDetectorRef.detectChanges()",
+      "Nazwa active jest zarezerwowana przez Angular",
+      "Angular porównuje obiekt w wiązaniu [class] operatorem ===, więc mutacji tego samego obiektu nie zauważy — trzeba przypisać nowy obiekt"
+    ],
+    "correct": 3,
+    "explanation": "Przy wiązaniu class do tablicy albo obiektu Angular porównuje poprzednią i bieżącą wartość przez ===. Referencja się nie zmienia, więc zmiana pola nie jest stosowana, nawet po ręcznym uruchomieniu detekcji zmian. Trzeba utworzyć nowy obiekt (np. this.classes = { ...this.classes, active: true }) albo użyć dyrektywy ngClass, która obsługuje mutacje.",
+    "source_url": "https://github.com/angular/angular/blob/main/adev/src/content/guide/templates/binding.md",
+    "added_on": "2026-12-23"
   }
 ]

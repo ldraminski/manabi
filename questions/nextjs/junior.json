@@ -418,5 +418,21 @@
     "explanation": "Folder z podkreśleniem na początku nazwy (_folderName) to prywatny folder: Next.js nie bierze go ani jego podfolderów pod uwagę przy routingu. Dobrze nadaje się na komponenty i pomocnicze pliki obok tras. Jeśli adres naprawdę ma zaczynać się od podkreślenia, nazwij folder %5FfolderName.",
     "source_url": "https://nextjs.org/docs/app/getting-started/project-structure#private-folders",
     "added_on": "2026-12-22"
+  },
+  {
+    "id": "nextjs-junior-027",
+    "topic": "app-router",
+    "kind": "single_choice",
+    "prompt": "app/layout.tsx zawiera statyczne logo, linki nawigacji i pasek wyszukiwania <Search />, który używa useState. Gdzie dodać 'use client', żeby do przeglądarki trafiło jak najmniej JavaScriptu?",
+    "options": [
+      "Na początku pliku z komponentem Search — layout zostaje komponentem serwerowym",
+      "Na początku app/layout.tsx, bo to on renderuje Search",
+      "W obu plikach: app/layout.tsx i pliku z Search",
+      "Nigdzie — Next.js sam wykryje useState i przeniesie komponent na klienta"
+    ],
+    "correct": 0,
+    "explanation": "Dokumentacja zaleca dodawać 'use client' w plikach z interaktywnymi komponentami, a nie oznaczać dużych części UI jako komponenty klienckie. Layout z logo i linkami może zostać komponentem serwerowym i importować kliencki <Search />. Dyrektywa w layoucie wciągnęłaby do paczki klienta cały layout i wszystko, co importuje.",
+    "source_url": "https://github.com/vercel/next.js/blob/canary/docs/01-app/01-getting-started/05-server-and-client-components.mdx",
+    "added_on": "2026-12-23"
   }
 ]

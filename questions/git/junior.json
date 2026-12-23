@@ -442,5 +442,21 @@
     "explanation": "pop to apply plus usunięcie wpisu ze stasha, ale gdy nałożenie zmian kończy się konfliktem, wpis nie jest usuwany. Po ręcznym rozwiązaniu konfliktu trzeba wywołać git stash drop, inaczej wpis zostanie na liście.",
     "source_url": "https://git-scm.com/docs/git-stash",
     "added_on": "2026-12-22"
+  },
+  {
+    "id": "git-junior-029",
+    "topic": "daily-workflow",
+    "kind": "single_choice",
+    "prompt": "Chcesz zobaczyć, jak wyglądał plik src/app.js dwa commity temu, bez zmieniania plików w katalogu roboczym. Którego polecenia użyjesz?",
+    "options": [
+      "git checkout HEAD~2",
+      "git show HEAD~2:src/app.js",
+      "git diff HEAD~2",
+      "git log -2 src/app.js"
+    ],
+    "correct": 1,
+    "explanation": "git show <commit>:<ścieżka> wypisuje zawartość pliku w danym commicie i niczego nie zmienia w katalogu roboczym. git checkout HEAD~2 przełączyłby całe repozytorium na stary commit (detached HEAD), git diff pokazuje różnice, a nie zawartość pliku, a git log -2 — tylko opisy dwóch ostatnich commitów zmieniających ten plik.",
+    "source_url": "https://github.com/git/git/blob/master/Documentation/git-show.adoc",
+    "added_on": "2026-12-23"
   }
 ]
