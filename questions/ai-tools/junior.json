@@ -306,5 +306,37 @@
     "explanation": "Dokumentacja poleceń w części o pierwszej sesji w repozytorium zaleca /init, które tworzy startowy CLAUDE.md z opisem projektu, a następnie /memory, żeby go poprawić.",
     "source_url": "https://code.claude.com/docs/en/commands",
     "added_on": "2026-12-05"
+  },
+  {
+    "id": "ai-tools-junior-021",
+    "topic": "coding-agents",
+    "kind": "single_choice",
+    "prompt": "Co robi w Claude Code skrót Shift+Tab w polu promptu?",
+    "options": [
+      "Przełącza kolejno tryby uprawnień, m.in. default, acceptEdits i plan",
+      "Wstawia nową linię w prompcie",
+      "Cofa ostatnią zmianę pliku wprowadzoną przez Claude",
+      "Otwiera listę ostatnich sesji do wznowienia"
+    ],
+    "correct": 0,
+    "explanation": "Shift+Tab przełącza tryby uprawnień: default (w interfejsie „Manual”), acceptEdits, plan, a także bypassPermissions i auto, jeśli są dostępne. To najszybszy sposób, żeby np. wejść w tryb planowania przed większym zadaniem. Nową linię wstawia m.in. \\ + Enter.",
+    "source_url": "https://code.claude.com/docs/en/interactive-mode#keyboard-shortcuts",
+    "added_on": "2026-12-24"
+  },
+  {
+    "id": "ai-tools-junior-022",
+    "topic": "coding-agents",
+    "kind": "single_choice",
+    "prompt": "Piszesz w Claude Code długi prompt, ale najpierw chcesz zadać krótkie pytanie, nie tracąc tego, co już wpisałeś. Który skrót do tego służy?",
+    "options": [
+      "Ctrl+S — odkłada tekst z pola i czyści je, a ponowne Ctrl+S na pustym polu go przywraca",
+      "Ctrl+D — zapisuje szkic i zamyka sesję",
+      "Ctrl+L — czyści pole promptu i zapisuje je w schowku",
+      "Ctrl+O — przenosi prompt do podglądu transkryptu"
+    ],
+    "correct": 0,
+    "explanation": "Ctrl+S z tekstem w polu odkłada go (stash) i czyści prompt. Naciśnięte ponownie na pustym polu przywraca odłożony tekst razem z pozycją kursora i trybem wpisywania. Ctrl+D służy do wyjścia z sesji, Ctrl+L przerysowuje ekran, a Ctrl+O przełącza podgląd transkryptu.",
+    "source_url": "https://code.claude.com/docs/en/interactive-mode#keyboard-shortcuts",
+    "added_on": "2026-12-24"
   }
 ]

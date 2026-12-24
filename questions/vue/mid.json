@@ -466,5 +466,22 @@
     "explanation": "Przy wielu źródłach getter zwraca tablicę ich wartości, a traverse do 3.5.46 liczył tę tablicę jako pierwszy poziom głębokości. Przez to watch([state], cb, { deep: 1 }) widział o jeden poziom mniej niż watch(state, cb, { deep: 1 }). Od 3.5.47 przy wielu źródłach przechodzenie zaczyna się od depth + 1, więc deep dotyczy każdego źródła osobno. deep: true nadal oznacza nieskończoną głębokość.",
     "source_url": "https://github.com/vuejs/core/pull/15959",
     "added_on": "2026-12-12"
+  },
+  {
+    "id": "vue-mid-029",
+    "topic": "reactivity-in-depth",
+    "kind": "single_choice",
+    "prompt": "Co wypisze ten kod?",
+    "code": "import { reactive, ref } from 'vue'\n\nconst books = reactive([ref('Vue 3 Guide')])\nconsole.log(typeof books[0])",
+    "options": [
+      "object — w reaktywnej tablicy ref nie jest rozpakowywany, trzeba użyć books[0].value",
+      "string — reactive() automatycznie rozpakowuje refy",
+      "undefined — reactive() nie przyjmuje tablic",
+      "Vue zgłosi ostrzeżenie i zamieni ref na zwykły napis"
+    ],
+    "correct": 0,
+    "explanation": "Ref zagnieżdżony jako właściwość głębokiego obiektu reactive() jest automatycznie rozpakowywany. Nie dotyczy to jednak elementów reaktywnej tablicy ani kolekcji takich jak Map — tam dostajesz sam ref i musisz czytać books[0].value.",
+    "source_url": "https://github.com/vuejs/docs/blob/main/src/guide/essentials/reactivity-fundamentals.md",
+    "added_on": "2026-12-24"
   }
 ]

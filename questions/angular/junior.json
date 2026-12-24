@@ -459,5 +459,21 @@
     "explanation": "Angular łączy statyczne klasy, wiązanie do całego class i wiązania pojedynczych klas, więc element dostaje wszystkie trzy: list, box i expanded. Kolejność klas w wyrenderowanym elemencie nie jest gwarantowana.",
     "source_url": "https://github.com/angular/angular/blob/main/adev/src/content/guide/templates/binding.md",
     "added_on": "2026-12-23"
+  },
+  {
+    "id": "angular-junior-029",
+    "topic": "components",
+    "kind": "single_choice",
+    "prompt": "Komponent CustomSlider ma pole value = input.required<number>(). Ktoś używa go w szablonie jako <custom-slider /> bez wiązania value. Co się stanie?",
+    "options": [
+      "Angular zgłosi błąd podczas budowania",
+      "Komponent dostanie value równe undefined",
+      "Komponent dostanie value równe 0",
+      "Komponent nie wyrenderuje się, ale błąd pojawi się tylko w konsoli"
+    ],
+    "correct": 0,
+    "explanation": "input.required() oznacza, że wejście musi być ustawione przy każdym użyciu komponentu w szablonie. Jeśli go brakuje, Angular zgłasza błąd już w czasie budowania. Dlatego typ InputSignal z input.required<number>() nie zawiera automatycznie undefined.",
+    "source_url": "https://github.com/angular/angular/blob/main/adev/src/content/guide/components/inputs.md",
+    "added_on": "2026-12-24"
   }
 ]

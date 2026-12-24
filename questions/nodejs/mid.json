@@ -1335,5 +1335,22 @@
     "explanation": "Błąd jest w parserze JSON V8 14.6, bundlowanym z Node.js 26. Poprawka jest w 26.15.1 i 27.0.0-alpha.0.4.0. Node.js 24 i 22 korzystają ze starszych wersji V8, które nie zawierają problematycznego kodu, więc na tych liniach nie trzeba nic robić.",
     "source_url": "https://nodejs.org/en/blog/vulnerability/december-2026-json-parse-vulnerability",
     "added_on": "2026-12-18"
+  },
+  {
+    "id": "nodejs-mid-083",
+    "topic": "builtin-modules",
+    "kind": "single_choice",
+    "prompt": "Skrypt uruchomiono poleceniem node app.js --verbose --port 3000. Co się stanie?",
+    "code": "import { parseArgs } from 'node:util';\n\nconst { values } = parseArgs({\n  options: { verbose: { type: 'boolean' } },\n});\nconsole.log(values);",
+    "options": [
+      "parseArgs rzuci błąd, bo --port nie jest zdefiniowaną opcją",
+      "Wypisze { verbose: true }, a --port zostanie pominięte",
+      "Wypisze { verbose: true, port: '3000' }",
+      "Wypisze { verbose: true, port: true }"
+    ],
+    "correct": 0,
+    "explanation": "Domyślnie parseArgs działa w trybie strict: true i rzuca błąd przy nieznanych argumentach albo argumentach niezgodnych z zadeklarowanym typem. W trybie strict domyślnie nie są też dozwolone argumenty pozycyjne (allowPositionals: false). Żeby przyjąć --port, trzeba dodać go do options, np. port: { type: 'string' }.",
+    "source_url": "https://github.com/nodejs/node/blob/main/doc/api/util.md#utilparseargsconfig",
+    "added_on": "2026-12-24"
   }
 ]

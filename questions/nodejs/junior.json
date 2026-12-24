@@ -446,5 +446,22 @@
     "explanation": "-D to skrót od --save-dev: paczka trafia do devDependencies. Bez flag -D, -O (optionalDependencies) itp. npm install zapisuje zależność w dependencies. Instalację globalną włącza flaga -g.",
     "source_url": "https://github.com/npm/cli/blob/latest/docs/lib/content/commands/npm-install.md",
     "added_on": "2026-12-23"
+  },
+  {
+    "id": "nodejs-junior-029",
+    "topic": "modules-and-http",
+    "kind": "single_choice",
+    "prompt": "Plik app.mjs (moduł ES) zawiera linię poniżej. Jak poprawnie załadować moduł w ES module?",
+    "code": "const fs = require('node:fs');",
+    "options": [
+      "Użyć import fs from 'node:fs' (albo createRequire() z node:module, jeśli require jest naprawdę potrzebne)",
+      "Nic nie zmieniać — require działa w plikach .mjs tak samo jak w .cjs",
+      "Dodać na początku pliku 'use strict'",
+      "Zmienić rozszerzenie na .mts"
+    ],
+    "correct": 0,
+    "explanation": "W modułach ES nie ma require, exports ani module.exports — wywołanie require skończy się błędem. Moduły ładuje się przez import. Jeśli trzeba użyć require w module ES, można go utworzyć funkcją module.createRequire().",
+    "source_url": "https://github.com/nodejs/node/blob/main/doc/api/esm.md#no-require-exports-or-moduleexports",
+    "added_on": "2026-12-24"
   }
 ]

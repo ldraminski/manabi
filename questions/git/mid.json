@@ -588,5 +588,21 @@
     "explanation": "--first-parent przy każdym merge commicie idzie tylko za pierwszym rodzicem, czyli za gałęzią, do której mergowano. Pomija więc commity wniesione przez merge, w tym merge’e main → feature wewnątrz gałęzi. --merges pokazuje wszystkie merge commity osiągalne z main, także te z gałęzi feature. --no-merges robi odwrotnie: ukrywa merge’e i zostawia pojedyncze commity.",
     "source_url": "https://github.com/git/git/blob/master/Documentation/rev-list-options.adoc",
     "added_on": "2026-12-16"
+  },
+  {
+    "id": "git-mid-038",
+    "topic": "daily-workflow",
+    "kind": "single_choice",
+    "prompt": "Jakie commity pokaże git log main..feature?",
+    "options": [
+      "Osiągalne z feature, ale nie z main — czyli te, które są na feature, a jeszcze nie w main",
+      "Osiągalne z main, ale nie z feature",
+      "Wszystkie commity z obu gałęzi",
+      "Commity z obu gałęzi, z wyjątkiem wspólnych (różnica symetryczna)"
+    ],
+    "correct": 0,
+    "explanation": "Zapis r1..r2 to skrót od ^r1 r2: commity osiągalne z r2 z wyłączeniem osiągalnych z r1. main..feature to więc commity gałęzi feature, których nie ma jeszcze w main. Różnicę symetryczną (commity z jednej albo drugiej strony, bez wspólnych) daje zapis z trzema kropkami: main...feature.",
+    "source_url": "https://github.com/git/git/blob/master/Documentation/revisions.adoc",
+    "added_on": "2026-12-24"
   }
 ]

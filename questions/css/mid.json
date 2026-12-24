@@ -715,5 +715,22 @@
     "explanation": "Gdy przy drugim kolorze brakuje procentu, color-mix() przyjmuje 100% minus procent pierwszego, czyli 70%. Bez procentów przy obu kolorach każdy dostaje 50%. Przezroczystość (mnożnik alfa) pojawia się dopiero wtedy, gdy podane procenty sumują się do mniej niż 100%, np. red 30%, blue 30%.",
     "source_url": "https://github.com/mdn/content/blob/main/files/en-us/web/css/reference/values/color_value/color-mix/index.md",
     "added_on": "2026-12-23"
+  },
+  {
+    "id": "css-mid-044",
+    "topic": "layout-in-depth",
+    "kind": "single_choice",
+    "prompt": "Dwa zwykłe bloki stoją jeden pod drugim w normalnym przepływie. Jaki będzie odstęp między nimi?",
+    "code": ".first  { margin-bottom: 20px; }\n.second { margin-top: 30px; }",
+    "options": [
+      "30px",
+      "50px",
+      "20px",
+      "25px"
+    ],
+    "correct": 0,
+    "explanation": "Pionowe marginesy sąsiednich bloków się łączą (margin collapsing): zamiast sumy powstaje jeden margines o rozmiarze większego z nich, czyli 30px. Nie dotyczy to marginesów poziomych ani elementów pływających i pozycjonowanych absolutnie.",
+    "source_url": "https://github.com/mdn/content/blob/main/files/en-us/web/css/guides/box_model/margin_collapsing/index.md",
+    "added_on": "2026-12-24"
   }
 ]

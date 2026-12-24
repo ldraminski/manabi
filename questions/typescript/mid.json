@@ -505,5 +505,22 @@
     "explanation": "Dla typu z sygnaturą indeksu string operator keyof zwraca string | number. Klucze obiektów w JavaScripcie są zawsze zamieniane na napisy, więc obj[0] to to samo co obj[\"0\"] — liczbowy klucz też jest poprawny. Dla sygnatury [n: number] keyof daje samo number.",
     "source_url": "https://github.com/microsoft/TypeScript-Website/blob/v2/packages/documentation/copy/en/handbook-v2/Type%20Manipulation/Keyof%20Type%20Operator.md",
     "added_on": "2026-12-23"
+  },
+  {
+    "id": "typescript-mid-031",
+    "topic": "advanced-types",
+    "kind": "single_choice",
+    "prompt": "Jaki typ ma strs wewnątrz bloku if (przy strictNullChecks)?",
+    "code": "function printAll(strs: string | string[] | null) {\n  if (typeof strs === \"object\") {\n    // tutaj\n  }\n}",
+    "options": [
+      "string[] | null",
+      "string[]",
+      "object",
+      "never"
+    ],
+    "correct": 0,
+    "explanation": "W JavaScripcie typeof null zwraca \"object\", więc sprawdzenie typeof === \"object\" nie wyklucza null. TypeScript to wie i zawęża strs tylko do string[] | null. Żeby zostało samo string[], trzeba dodatkowo sprawdzić, czy strs nie jest null (np. strs && typeof strs === \"object\").",
+    "source_url": "https://github.com/microsoft/TypeScript-Website/blob/v2/packages/documentation/copy/en/handbook-v2/Narrowing.md",
+    "added_on": "2026-12-24"
   }
 ]

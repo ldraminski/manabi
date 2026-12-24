@@ -797,5 +797,22 @@
     "explanation": "switch porównuje wartość wyrażenia z kolejnymi case operatorem ===, czyli bez konwersji typów. Napis '2' nie jest ściśle równy liczbie 2, więc pierwszy case nie pasuje. Pasuje case '2', a break kończy instrukcję.",
     "source_url": "https://github.com/mdn/content/blob/main/files/en-us/web/javascript/reference/statements/switch/index.md",
     "added_on": "2026-12-23"
+  },
+  {
+    "id": "javascript-junior-050",
+    "topic": "arrays",
+    "kind": "single_choice",
+    "prompt": "Co wypisze ten kod?",
+    "code": "const result = Array.from({ length: 3 }, (_, i) => i * 2);\nconsole.log(result);",
+    "options": [
+      "[0, 2, 4]",
+      "[2, 4, 6]",
+      "[undefined, undefined, undefined]",
+      "[]"
+    ],
+    "correct": 0,
+    "explanation": "Array.from() przyjmuje obiekt podobny do tablicy — tu { length: 3 } — i opcjonalną funkcję mapującą. Funkcja dostaje (wartość, indeks); wartości są undefined, ale indeksy to 0, 1 i 2, więc wynik to [0, 2, 4]. To popularny sposób na wygenerowanie tablicy liczb.",
+    "source_url": "https://github.com/mdn/content/blob/main/files/en-us/web/javascript/reference/global_objects/array/from/index.md",
+    "added_on": "2026-12-24"
   }
 ]

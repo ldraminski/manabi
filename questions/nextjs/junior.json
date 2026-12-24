@@ -434,5 +434,21 @@
     "explanation": "Dokumentacja zaleca dodawać 'use client' w plikach z interaktywnymi komponentami, a nie oznaczać dużych części UI jako komponenty klienckie. Layout z logo i linkami może zostać komponentem serwerowym i importować kliencki <Search />. Dyrektywa w layoucie wciągnęłaby do paczki klienta cały layout i wszystko, co importuje.",
     "source_url": "https://github.com/vercel/next.js/blob/canary/docs/01-app/01-getting-started/05-server-and-client-components.mdx",
     "added_on": "2026-12-23"
+  },
+  {
+    "id": "nextjs-junior-028",
+    "topic": "app-router",
+    "kind": "single_choice",
+    "prompt": "W projekcie z App Routerem jest plik app/(shop)/cart/page.tsx. Pod jakim adresem będzie dostępna ta strona?",
+    "options": [
+      "/cart",
+      "/shop/cart",
+      "/(shop)/cart",
+      "Pod żadnym — folderów w nawiasach Next.js nie routuje"
+    ],
+    "correct": 0,
+    "explanation": "Folder w nawiasach, np. (shop), to grupa tras (route group). Służy tylko do organizacji kodu, np. żeby część tras miała wspólny layout, i nie trafia do ścieżki URL. Strona jest więc pod /cart.",
+    "source_url": "https://github.com/vercel/next.js/blob/canary/docs/01-app/03-api-reference/03-file-conventions/route-groups.mdx",
+    "added_on": "2026-12-24"
   }
 ]

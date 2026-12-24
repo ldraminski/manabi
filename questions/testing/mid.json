@@ -605,5 +605,22 @@
     "explanation": "screencast.start() zapisuje MP4 z AV1, gdy ścieżka kończy się na .mp4, ale tylko w Chromium, który używa wbudowanego enkodera (bez zewnętrznego FFmpeg). Notatki wydania zalecają .webm do nagrań VP9 w dowolnej przeglądarce. Opcja quality nie dotyczy nagrań MP4.",
     "source_url": "https://github.com/microsoft/playwright/releases/tag/v1.66.0",
     "added_on": "2026-12-15"
+  },
+  {
+    "id": "testing-mid-038",
+    "topic": "test-infrastructure",
+    "kind": "single_choice",
+    "prompt": "Czy ten test w Vitest przejdzie?",
+    "code": "test('invoice', () => {\n  const invoice = {\n    total: 5000,\n    customer: { name: 'Jan', city: 'Gdańsk' },\n  };\n  expect(invoice).toMatchObject({ customer: { name: 'Jan' } });\n});",
+    "options": [
+      "Tak — toMatchObject sprawdza, czy obiekt zawiera podany podzbiór właściwości, także w zagnieżdżonych obiektach",
+      "Nie — obiekty mają różne zestawy kluczy, więc asercja nie przejdzie",
+      "Nie — toMatchObject porównuje tylko właściwości na pierwszym poziomie",
+      "Tak, ale tylko dlatego, że total jest liczbą"
+    ],
+    "correct": 0,
+    "explanation": "toMatchObject sprawdza, czy obiekt pasuje do podzbioru właściwości wzorca, rekurencyjnie także w zagnieżdżonych obiektach. Dodatkowe pola (total, customer.city) nie przeszkadzają. toEqual wymagałby zgodności całej struktury. Przy tablicach toMatchObject wymaga tej samej liczby i kolejności elementów.",
+    "source_url": "https://github.com/vitest-dev/vitest/blob/main/docs/api/expect.md#tomatchobject",
+    "added_on": "2026-12-24"
   }
 ]

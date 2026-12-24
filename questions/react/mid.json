@@ -595,5 +595,22 @@
     "explanation": "Aktualizacje stanu są kolejkowane: setTodos nie zmienia DOM od razu, więc w chwili przewijania nowego elementu jeszcze nie ma i przewijanie „spóźnia się” o jeden element. Dokumentacja pokazuje rozwiązanie: flushSync(() => { setTodos(...) }) z react-dom każe Reactowi zaktualizować DOM synchronicznie zaraz po wykonaniu kodu w callbacku, więc ostatni element jest już na miejscu. Funkcja aktualizująca w setTodos nie zmienia momentu aktualizacji DOM.",
     "source_url": "https://github.com/reactjs/react.dev/blob/main/src/content/learn/manipulating-the-dom-with-refs.md",
     "added_on": "2026-12-19"
+  },
+  {
+    "id": "react-mid-037",
+    "topic": "rendering-in-depth",
+    "kind": "single_choice",
+    "prompt": "Każdy wiersz listy ma własne pole tekstowe trzymane w stanie komponentu Row. Lista używa key={index}. Co się stanie po usunięciu pierwszego elementu?",
+    "code": "{items.map((item, index) => (\n  <Row key={index} item={item} />\n))}",
+    "options": [
+      "Stan (wpisany tekst) zostanie przypisany do wierszy po pozycji, więc tekst z usuniętego wiersza pojawi się przy elemencie, który teraz jest pierwszy",
+      "React rzuci błąd, bo indeks nie może być kluczem",
+      "Wszystko zadziała poprawnie, bo React porównuje elementy po zawartości props",
+      "React zawsze odtworzy całą listę od zera, więc cały wpisany tekst zniknie"
+    ],
+    "correct": 0,
+    "explanation": "Klucz mówi Reactowi, który komponent odpowiada któremu elementowi. Przy key={index} po usunięciu pierwszego elementu klucze 0, 1… dostają inne elementy, a React zachowuje stan według klucza, więc stan „przesuwa się” na złe wiersze. Dokumentacja ostrzega, że indeks jako klucz prowadzi do subtelnych błędów przy wstawianiu, usuwaniu i zmianie kolejności — lepszy jest stabilny identyfikator z danych.",
+    "source_url": "https://github.com/reactjs/react.dev/blob/main/src/content/learn/rendering-lists.md",
+    "added_on": "2026-12-24"
   }
 ]
