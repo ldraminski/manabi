@@ -490,5 +490,21 @@
     "explanation": "inject() domyślnie zakłada, że klucz dostarcza któryś przodek. Gdy go nie ma, a nie podano wartości domyślnej, Vue zgłasza ostrzeżenie w czasie działania. Drugi argument inject() to wartość domyślna, dzięki której wstrzyknięcie działa także bez dostawcy.",
     "source_url": "https://github.com/vuejs/docs/blob/main/src/guide/components/provide-inject.md",
     "added_on": "2026-12-23"
+  },
+  {
+    "id": "vue-junior-031",
+    "topic": "reactivity-and-templates",
+    "kind": "single_choice",
+    "prompt": "Panel z filtrami jest pokazywany i ukrywany kilka razy na minutę, a jego pierwsze wyrenderowanie nie jest kosztowne. Którą dyrektywę zaleca dokumentacja Vue i dlaczego?",
+    "options": [
+      "v-if, bo ukryty element nie zajmuje miejsca w DOM",
+      "v-show, bo element zostaje w DOM, a przełączana jest tylko właściwość display — tańsze przy częstym przełączaniu",
+      "v-show, bo działa też z v-else",
+      "Obie działają tak samo, różnią się tylko składnią"
+    ],
+    "correct": 1,
+    "explanation": "v-if przy każdej zmianie warunku niszczy i tworzy element od nowa (wraz z komponentami i listenerami w środku), więc ma wyższy koszt przełączania. v-show renderuje element zawsze i przełącza tylko CSS display, więc ma wyższy koszt początkowy. Dokumentacja zaleca v-show przy bardzo częstym przełączaniu, a v-if, gdy warunek rzadko się zmienia. v-show nie działa z v-else ani na <template>.",
+    "source_url": "https://github.com/vuejs/docs/blob/main/src/guide/essentials/conditional.md",
+    "added_on": "2026-12-25"
   }
 ]

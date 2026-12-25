@@ -374,5 +374,21 @@
     "explanation": "Metoda jest idempotentna, gdy kilka identycznych żądań ma ten sam zamierzony efekt co jedno. Idempotentne są metody bezpieczne (GET, HEAD, OPTIONS) oraz PUT i DELETE. Drugi DELETE zwróci pewnie 404 zamiast 200, ale stan serwera się nie zmieni. POST i PATCH nie mają takiej gwarancji — ponowienie POST /orders może utworzyć drugie zamówienie.",
     "source_url": "https://github.com/mdn/content/blob/main/files/en-us/glossary/idempotent/index.md",
     "added_on": "2026-12-23"
+  },
+  {
+    "id": "rest-api-junior-025",
+    "topic": "http-basics",
+    "kind": "single_choice",
+    "prompt": "Zasób /reports obsługuje tylko GET i POST. Klient wysyła DELETE /reports. Jaki status powinien zwrócić serwer i co musi dołączyć?",
+    "options": [
+      "404 Not Found, bo dla tej metody zasób nie istnieje",
+      "405 Method Not Allowed z nagłówkiem Allow: GET, POST",
+      "400 Bad Request z opisem błędu w treści",
+      "501 Not Implemented z nagłówkiem Retry-After"
+    ],
+    "correct": 1,
+    "explanation": "405 Method Not Allowed oznacza, że serwer zna metodę, ale ten zasób jej nie obsługuje. Serwer musi wtedy wysłać nagłówek Allow z listą metod, które zasób obsługuje. 404 sugerowałby, że zasobu w ogóle nie ma, a 501 dotyczy metody, której serwer nie obsługuje dla żadnego zasobu.",
+    "source_url": "https://github.com/mdn/content/blob/main/files/en-us/web/http/reference/status/405/index.md",
+    "added_on": "2026-12-25"
   }
 ]

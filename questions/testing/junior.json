@@ -439,5 +439,22 @@
     "explanation": ".resolves rozpakowuje wartość obietnicy, a matcher zwraca wtedy Promise, który trzeba zaczekać przez await — bez await Vitest oznaczy test jako nieudany na jego końcu. expect(fetchUser()).toEqual porównuje sam obiekt Promise, a await fetchUser (bez nawiasów) daje funkcję, nie wynik.",
     "source_url": "https://github.com/vitest-dev/vitest/blob/main/docs/api/expect.md",
     "added_on": "2026-12-23"
+  },
+  {
+    "id": "testing-junior-028",
+    "topic": "unit-tests",
+    "kind": "single_choice",
+    "prompt": "getCart() zwraca nową tablicę obiektów. Która asercja w Vitest przejdzie?",
+    "code": "// getCart() zwraca [{ id: 1, qty: 2 }, { id: 2, qty: 1 }]\n\n// A\nexpect(getCart()).toContain({ id: 1, qty: 2 })\n\n// B\nexpect(getCart()).toContainEqual({ id: 1, qty: 2 })",
+    "options": [
+      "Tylko A",
+      "Tylko B",
+      "Obie",
+      "Żadna"
+    ],
+    "correct": 1,
+    "explanation": "toContain sprawdza, czy w tablicy jest dokładnie ta wartość — dla obiektów oznacza to tę samą referencję, a obiekt w asercji jest nowy. toContainEqual porównuje każdy element tak jak toEqual, czyli po strukturze i wartościach, więc znajdzie pasujący obiekt.",
+    "source_url": "https://github.com/vitest-dev/vitest/blob/main/docs/api/expect.md#tocontainequal",
+    "added_on": "2026-12-25"
   }
 ]

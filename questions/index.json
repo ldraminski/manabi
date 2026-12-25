@@ -176,6 +176,14 @@
     "added_on": "2026-12-24"
   },
   {
+    "id": "ai-tools-junior-023",
+    "technology": "ai-tools",
+    "level": "junior",
+    "topic": "coding-agents",
+    "kind": "single_choice",
+    "added_on": "2026-12-25"
+  },
+  {
     "id": "ai-tools-mid-001",
     "technology": "ai-tools",
     "level": "mid",
@@ -758,6 +766,14 @@
     "topic": "components",
     "kind": "single_choice",
     "added_on": "2026-12-24"
+  },
+  {
+    "id": "angular-junior-030",
+    "technology": "angular",
+    "level": "junior",
+    "topic": "signals-and-templates",
+    "kind": "single_choice",
+    "added_on": "2026-12-25"
   },
   {
     "id": "angular-mid-001",
@@ -1440,6 +1456,30 @@
     "added_on": "2026-12-09"
   },
   {
+    "id": "aws-junior-022",
+    "technology": "aws",
+    "level": "junior",
+    "topic": "s3",
+    "kind": "single_choice",
+    "added_on": "2026-12-25"
+  },
+  {
+    "id": "aws-junior-023",
+    "technology": "aws",
+    "level": "junior",
+    "topic": "sqs",
+    "kind": "single_choice",
+    "added_on": "2026-12-25"
+  },
+  {
+    "id": "aws-junior-024",
+    "technology": "aws",
+    "level": "junior",
+    "topic": "infrastructure",
+    "kind": "single_choice",
+    "added_on": "2026-12-25"
+  },
+  {
     "id": "aws-mid-001",
     "technology": "aws",
     "level": "mid",
@@ -1606,6 +1646,14 @@
     "topic": "dynamodb",
     "kind": "single_choice",
     "added_on": "2026-12-07"
+  },
+  {
+    "id": "aws-mid-022",
+    "technology": "aws",
+    "level": "mid",
+    "topic": "dynamodb",
+    "kind": "single_choice",
+    "added_on": "2026-12-25"
   },
   {
     "id": "aws-senior-001",
@@ -2038,6 +2086,14 @@
     "topic": "box-and-layout",
     "kind": "single_choice",
     "added_on": "2026-12-23"
+  },
+  {
+    "id": "css-junior-034",
+    "technology": "css",
+    "level": "junior",
+    "topic": "box-and-layout",
+    "kind": "single_choice",
+    "added_on": "2026-12-25"
   },
   {
     "id": "css-mid-001",
@@ -2792,6 +2848,14 @@
     "added_on": "2026-12-23"
   },
   {
+    "id": "git-junior-030",
+    "technology": "git",
+    "level": "junior",
+    "topic": "daily-workflow",
+    "kind": "single_choice",
+    "added_on": "2026-12-25"
+  },
+  {
     "id": "git-mid-001",
     "technology": "git",
     "level": "mid",
@@ -3486,6 +3550,14 @@
     "topic": "semantics-and-forms",
     "kind": "single_choice",
     "added_on": "2026-12-23"
+  },
+  {
+    "id": "html-junior-029",
+    "technology": "html",
+    "level": "junior",
+    "topic": "semantics-and-forms",
+    "kind": "single_choice",
+    "added_on": "2026-12-25"
   },
   {
     "id": "html-mid-001",
@@ -7104,6 +7176,14 @@
     "added_on": "2026-12-23"
   },
   {
+    "id": "react-junior-030",
+    "technology": "react",
+    "level": "junior",
+    "topic": "state-and-props",
+    "kind": "single_choice",
+    "added_on": "2026-12-25"
+  },
+  {
     "id": "react-mid-001",
     "technology": "react",
     "level": "mid",
@@ -7768,6 +7848,14 @@
     "added_on": "2026-12-23"
   },
   {
+    "id": "rest-api-junior-025",
+    "technology": "rest-api",
+    "level": "junior",
+    "topic": "http-basics",
+    "kind": "single_choice",
+    "added_on": "2026-12-25"
+  },
+  {
     "id": "rest-api-mid-001",
     "technology": "rest-api",
     "level": "mid",
@@ -8326,6 +8414,14 @@
     "topic": "unit-tests",
     "kind": "single_choice",
     "added_on": "2026-12-23"
+  },
+  {
+    "id": "testing-junior-028",
+    "technology": "testing",
+    "level": "junior",
+    "topic": "unit-tests",
+    "kind": "single_choice",
+    "added_on": "2026-12-25"
   },
   {
     "id": "testing-mid-001",
@@ -9024,6 +9120,14 @@
     "added_on": "2026-12-23"
   },
   {
+    "id": "typescript-junior-029",
+    "technology": "typescript",
+    "level": "junior",
+    "topic": "types",
+    "kind": "single_choice",
+    "added_on": "2026-12-25"
+  },
+  {
     "id": "typescript-mid-001",
     "technology": "typescript",
     "level": "mid",
@@ -9670,6 +9774,14 @@
     "topic": "components",
     "kind": "single_choice",
     "added_on": "2026-12-23"
+  },
+  {
+    "id": "vue-junior-031",
+    "technology": "vue",
+    "level": "junior",
+    "topic": "reactivity-and-templates",
+    "kind": "single_choice",
+    "added_on": "2026-12-25"
   },
   {
     "id": "vue-mid-001",

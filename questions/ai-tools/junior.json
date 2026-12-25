@@ -338,5 +338,21 @@
     "explanation": "Ctrl+S z tekstem w polu odkłada go (stash) i czyści prompt. Naciśnięte ponownie na pustym polu przywraca odłożony tekst razem z pozycją kursora i trybem wpisywania. Ctrl+D służy do wyjścia z sesji, Ctrl+L przerysowuje ekran, a Ctrl+O przełącza podgląd transkryptu.",
     "source_url": "https://code.claude.com/docs/en/interactive-mode#keyboard-shortcuts",
     "added_on": "2026-12-24"
+  },
+  {
+    "id": "ai-tools-junior-023",
+    "topic": "coding-agents",
+    "kind": "single_choice",
+    "prompt": "Długa sesja w Claude Code zbliża się do limitu kontekstu, ale chcesz kontynuować to samo zadanie i zachować w podsumowaniu szczegóły migracji bazy. Co zrobisz?",
+    "options": [
+      "/clear — wyczyści rozmowę, a Claude sam zapamięta najważniejsze rzeczy",
+      "/compact z instrukcją, np. /compact skup się na migracji bazy",
+      "/context — zwolni miejsce, usuwając stare wyniki narzędzi",
+      "Nic — Claude Code nie ma sposobu na zwolnienie kontekstu w trakcie sesji"
+    ],
+    "correct": 1,
+    "explanation": "/compact [instrukcje] zwalnia kontekst, streszczając dotychczasową rozmowę; opcjonalne instrukcje mówią, na czym ma się skupić podsumowanie. /clear zaczyna nową rozmowę z pustym kontekstem (poprzednią można wznowić przez /resume), a /context tylko pokazuje, co zajmuje okno kontekstu.",
+    "source_url": "https://code.claude.com/docs/en/commands",
+    "added_on": "2026-12-25"
   }
 ]

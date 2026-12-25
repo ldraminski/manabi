@@ -458,5 +458,22 @@
     "explanation": "Domyślna wartość w destrukturyzacji propsów zadziała tylko wtedy, gdy size nie został przekazany albo przekazano size={undefined}. Przy size={null} czy size={0} wartość domyślna nie jest używana.",
     "source_url": "https://github.com/reactjs/react.dev/blob/main/src/content/learn/passing-props-to-a-component.md",
     "added_on": "2026-12-23"
+  },
+  {
+    "id": "react-junior-030",
+    "topic": "state-and-props",
+    "kind": "single_choice",
+    "prompt": "createInitialTodos() buduje dużą tablicę. Komponent przerenderowuje się przy każdym wpisanym znaku. Czym różnią się te dwa zapisy?",
+    "code": "// A\nconst [todos, setTodos] = useState(createInitialTodos());\n\n// B\nconst [todos, setTodos] = useState(createInitialTodos);",
+    "options": [
+      "Niczym — React wywołuje argument useState tylko raz",
+      "A wywołuje createInitialTodos przy każdym renderze (wynik jest ignorowany po pierwszym), B tylko przy inicjalizacji",
+      "B zapisze w stanie samą funkcję zamiast tablicy",
+      "A działa tylko w komponentach klasowych"
+    ],
+    "correct": 1,
+    "explanation": "W zapisie A createInitialTodos() jest wywoływane przy każdym renderze, bo to zwykłe wywołanie funkcji w ciele komponentu — React używa wyniku tylko przy pierwszym renderze, resztę ignoruje. W zapisie B przekazujesz funkcję inicjalizującą: React wywoła ją tylko przy inicjalizacji i zapisze jej wynik jako stan (w Strict Mode w trybie deweloperskim — dwa razy).",
+    "source_url": "https://github.com/reactjs/react.dev/blob/main/src/content/reference/react/useState.md",
+    "added_on": "2026-12-25"
   }
 ]

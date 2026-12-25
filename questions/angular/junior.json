@@ -475,5 +475,22 @@
     "explanation": "input.required() oznacza, że wejście musi być ustawione przy każdym użyciu komponentu w szablonie. Jeśli go brakuje, Angular zgłasza błąd już w czasie budowania. Dlatego typ InputSignal z input.required<number>() nie zawiera automatycznie undefined.",
     "source_url": "https://github.com/angular/angular/blob/main/adev/src/content/guide/components/inputs.md",
     "added_on": "2026-12-24"
+  },
+  {
+    "id": "angular-junior-030",
+    "topic": "signals-and-templates",
+    "kind": "single_choice",
+    "prompt": "Kiedy wywoła się metoda save()?",
+    "code": "<input type=\"text\" (keyup.enter)=\"save()\" />",
+    "options": [
+      "Po każdym puszczeniu dowolnego klawisza w polu",
+      "Tylko po puszczeniu klawisza Enter w polu",
+      "Po wysłaniu formularza, w którym jest pole",
+      "Nigdy — trzeba sprawdzić $event.key w metodzie save"
+    ],
+    "correct": 1,
+    "explanation": "Angular obsługuje modyfikatory klawiszy w nazwie zdarzenia: (keyup.enter) uruchamia handler tylko dla klawisza Enter, więc nie trzeba sprawdzać $event.key ręcznie. Można też łączyć modyfikatory, np. (keyup.shift.enter).",
+    "source_url": "https://github.com/angular/angular/blob/main/adev/src/content/guide/templates/event-listeners.md",
+    "added_on": "2026-12-25"
   }
 ]

@@ -328,5 +328,53 @@
     "explanation": "Jednym PUT wgrasz obiekt do 5 GB. Większe obiekty, do 5 TB, wgrywa się przez multipart upload: plik dzieli się na części, które można wysyłać niezależnie i równolegle.",
     "source_url": "https://github.com/awsdocs/amazon-s3-userguide/blob/main/doc_source/upload-objects.md",
     "added_on": "2026-12-09"
+  },
+  {
+    "id": "aws-junior-022",
+    "topic": "s3",
+    "kind": "single_choice",
+    "prompt": "Wgrywasz plik do nowego bucketu S3 i nie podajesz żadnych ustawień szyfrowania. Co dzieje się z obiektem?",
+    "options": [
+      "Jest zapisany bez szyfrowania, dopóki nie włączysz domyślnego szyfrowania bucketu",
+      "S3 automatycznie szyfruje go po stronie serwera kluczami zarządzanymi przez S3 (SSE-S3), bez dodatkowych opłat",
+      "S3 szyfruje go kluczem KMS i nalicza opłatę za każde żądanie do KMS",
+      "S3 odrzuca żądanie, bo każdy PUT musi podać nagłówek szyfrowania"
+    ],
+    "correct": 1,
+    "explanation": "Od 5 stycznia 2023 S3 stosuje SSE-S3 jako podstawowy poziom szyfrowania każdego bucketu: wszystkie nowe obiekty są automatycznie szyfrowane w spoczynku, bez kosztów i wpływu na wydajność. Jeśli chcesz innego rodzaju szyfrowania (np. SSE-KMS), ustawiasz je w żądaniu PUT albo w domyślnej konfiguracji szyfrowania bucketu.",
+    "source_url": "https://github.com/awsdocs/amazon-s3-userguide/blob/main/doc_source/default-bucket-encryption.md",
+    "added_on": "2026-12-25"
+  },
+  {
+    "id": "aws-junior-023",
+    "topic": "sqs",
+    "kind": "single_choice",
+    "prompt": "Tworzysz kolejkę SQS z domyślnymi ustawieniami. Konsument nie działa przez tydzień. Co stanie się z wiadomościami wysłanymi pierwszego dnia?",
+    "options": [
+      "Czekają w kolejce bez limitu czasu, aż ktoś je odbierze",
+      "Zostaną automatycznie usunięte — domyślny okres retencji to 4 dni",
+      "Zostaną przeniesione do dead-letter queue",
+      "Zostaną usunięte po 30 sekundach, czyli po domyślnym visibility timeout"
+    ],
+    "correct": 1,
+    "explanation": "SQS automatycznie usuwa wiadomości, które są w kolejce dłużej niż okres retencji. Domyślnie to 4 dni; można go ustawić od 60 sekund do 14 dni. DLQ dostaje tylko wiadomości, które przekroczyły maxReceiveCount, i trzeba ją skonfigurować osobno. Visibility timeout dotyczy wiadomości już odebranych, a nie czasu ich przechowywania.",
+    "source_url": "https://github.com/awsdocs/amazon-sqs-developer-guide/blob/main/doc_source/sqs-basic-architecture.md",
+    "added_on": "2026-12-25"
+  },
+  {
+    "id": "aws-junior-024",
+    "topic": "infrastructure",
+    "kind": "single_choice",
+    "prompt": "Instancja EC2 dostała przy uruchomieniu automatyczny publiczny adres IPv4. Zatrzymujesz ją (stop) i uruchamiasz ponownie. Co z adresem?",
+    "options": [
+      "Zostaje ten sam, bo jest przypisany do instancji aż do jej usunięcia",
+      "Instancja dostaje nowy publiczny adres; stały adres zapewni Elastic IP",
+      "Instancja traci publiczny adres na stałe i trzeba ją utworzyć od nowa",
+      "Zmienia się prywatny adres IPv4, a publiczny zostaje"
+    ],
+    "correct": 1,
+    "explanation": "AWS zwalnia automatycznie przydzielony publiczny adres IPv4, gdy instancja jest zatrzymywana, hibernowana lub usuwana; po ponownym uruchomieniu dostaje nowy. Prywatny adres IPv4 zostaje przy stop/start. Jeśli potrzebujesz stałego publicznego adresu, przypisz instancji Elastic IP.",
+    "source_url": "https://github.com/awsdocs/amazon-ec2-user-guide/blob/master/doc_source/using-instance-addressing.md",
+    "added_on": "2026-12-25"
   }
 ]

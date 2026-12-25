@@ -458,5 +458,21 @@
     "explanation": "git show <commit>:<ścieżka> wypisuje zawartość pliku w danym commicie i niczego nie zmienia w katalogu roboczym. git checkout HEAD~2 przełączyłby całe repozytorium na stary commit (detached HEAD), git diff pokazuje różnice, a nie zawartość pliku, a git log -2 — tylko opisy dwóch ostatnich commitów zmieniających ten plik.",
     "source_url": "https://github.com/git/git/blob/master/Documentation/git-show.adoc",
     "added_on": "2026-12-23"
+  },
+  {
+    "id": "git-junior-030",
+    "topic": "daily-workflow",
+    "kind": "single_choice",
+    "prompt": "W katalogu roboczym jest dużo nieśledzonych plików tymczasowych. Zanim je usuniesz, chcesz zobaczyć, co dokładnie zostałoby skasowane. Którego polecenia użyjesz?",
+    "options": [
+      "git clean -n",
+      "git clean -f",
+      "git reset --hard",
+      "git status --ignored -f"
+    ],
+    "correct": 0,
+    "explanation": "git clean -n (--dry-run) niczego nie usuwa, tylko pokazuje, co zostałoby usunięte. Samo git clean domyślnie odmawia działania bez -f (gdy clean.requireForce nie jest ustawione na false), a git clean -f faktycznie kasuje pliki. git reset --hard nie usuwa nieśledzonych plików — cofa tylko zmiany w plikach śledzonych.",
+    "source_url": "https://github.com/git/git/blob/master/Documentation/git-clean.adoc",
+    "added_on": "2026-12-25"
   }
 ]

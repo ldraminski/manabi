@@ -531,5 +531,22 @@
     "explanation": "place-items to skrót dla align-items i justify-items — wyrównuje elementy jednocześnie w osi blokowej i liniowej. Przy jednej wartości justify-items dostaje tę samą wartość co align-items. Do align-content i justify-content służy osobny skrót place-content.",
     "source_url": "https://github.com/mdn/content/blob/main/files/en-us/web/css/reference/properties/place-items/index.md",
     "added_on": "2026-12-23"
+  },
+  {
+    "id": "css-junior-034",
+    "topic": "box-and-layout",
+    "kind": "single_choice",
+    "prompt": "Kontener ma 300px szerokości, a w środku jest osiem kafelków o stałej szerokości, które nie mogą się zwężać. Co się stanie?",
+    "code": ".row {\n  display: flex;\n  width: 300px;\n}\n.tile {\n  width: 100px;\n  flex-shrink: 0;\n}",
+    "options": [
+      "Kafelki same przejdą do kolejnych wierszy",
+      "Wszystkie zostaną w jednym wierszu i wyjdą poza kontener, bo flex-wrap ma domyślnie wartość nowrap",
+      "Kontener rozszerzy się do 800px",
+      "Kafelki, które się nie mieszczą, zostaną ukryte"
+    ],
+    "correct": 1,
+    "explanation": "Wartość początkowa flex-wrap to nowrap: wszystkie elementy układają się w jednej linii, nawet jeśli wychodzą poza kontener. Skoro kafelki nie mogą się zwężać (flex-shrink: 0), wystają poza 300px. Żeby przechodziły do kolejnych wierszy, trzeba ustawić flex-wrap: wrap.",
+    "source_url": "https://github.com/mdn/content/blob/main/files/en-us/web/css/reference/properties/flex-wrap/index.md",
+    "added_on": "2026-12-25"
   }
 ]

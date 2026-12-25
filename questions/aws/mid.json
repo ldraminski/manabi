@@ -328,5 +328,21 @@
     "explanation": "Scan zawsze czyta całą tabelę albo indeks, a filtr usuwa niepasujące elementy dopiero z przeczytanych wyników. Przepustowość zużywa więc samo czytanie, nie liczba zwróconych elementów. Jeśli takie zapytanie jest częste, lepiej zaprojektować klucz albo indeks pomocniczy, który pozwoli użyć Query.",
     "source_url": "https://github.com/awsdocs/amazon-dynamodb-developer-guide/blob/master/doc_source/bp-query-scan.md",
     "added_on": "2026-12-07"
+  },
+  {
+    "id": "aws-mid-022",
+    "topic": "dynamodb",
+    "kind": "single_choice",
+    "prompt": "Aplikacja zapisuje w DynamoDB element z atrybutem zawierającym zdjęcie produktu (ok. 2 MB). PutItem kończy się błędem. Jakie rozwiązanie zaleca dokumentacja?",
+    "options": [
+      "Przełączyć tabelę w tryb on-demand, który zwiększa limit rozmiaru elementu",
+      "Zapisać zdjęcie jako obiekt w S3, a w elemencie DynamoDB trzymać jego klucz",
+      "Dodać GSI, żeby rozłożyć element na kilka partycji",
+      "Zwiększyć WCU tabeli, bo większy element wymaga większej przepustowości"
+    ],
+    "correct": 1,
+    "explanation": "Maksymalny rozmiar elementu w DynamoDB to 400 KB (liczą się nazwy i wartości atrybutów) i nie zależy od trybu przepustowości ani WCU. Dla dużych wartości dokumentacja zaleca kompresję, podział na kilka elementów albo zapis w S3 i trzymanie identyfikatora obiektu w elemencie. Trzeba wtedy pamiętać, że nie ma transakcji obejmujących S3 i DynamoDB, więc aplikacja musi sprzątać osierocone obiekty.",
+    "source_url": "https://github.com/awsdocs/amazon-dynamodb-developer-guide/blob/master/doc_source/bp-use-s3-too.md",
+    "added_on": "2026-12-25"
   }
 ]

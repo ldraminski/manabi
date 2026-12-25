@@ -452,5 +452,22 @@
     "explanation": "<time> oznacza konkretny moment lub okres, a datetime podaje go w ustalonym, maszynowo czytelnym formacie. Przeglądarka nie zmienia wyświetlanego tekstu. Bez atrybutu datetime wartością jest sam tekst elementu (i wtedy <time> nie może mieć elementów potomnych).",
     "source_url": "https://github.com/mdn/content/blob/main/files/en-us/web/html/reference/elements/time/index.md",
     "added_on": "2026-12-23"
+  },
+  {
+    "id": "html-junior-029",
+    "topic": "semantics-and-forms",
+    "kind": "single_choice",
+    "prompt": "Użytkownik wypełnia oba pola i wysyła formularz metodą GET. Co znajdzie się w adresie?",
+    "code": "<form action=\"/search\">\n  <input type=\"text\" name=\"q\">\n  <input type=\"text\" id=\"city\">\n  <button>Szukaj</button>\n</form>",
+    "options": [
+      "/search?q=...&city=...",
+      "/search?q=... — pole bez atrybutu name nie jest wysyłane",
+      "/search?q=...&=... — wartość pola bez nazwy idzie z pustym kluczem",
+      "Formularz się nie wyśle, bo każde pole musi mieć name"
+    ],
+    "correct": 1,
+    "explanation": "Wartość pola trafia do danych formularza tylko wtedy, gdy pole ma niepusty atrybut name. Atrybut id nie wystarcza — służy np. do powiązania z <label> i do CSS/JS. Pole bez nazwy jest po prostu pomijane, a formularz wysyła się normalnie.",
+    "source_url": "https://github.com/mdn/content/blob/main/files/en-us/web/html/reference/elements/input/index.md",
+    "added_on": "2026-12-25"
   }
 ]

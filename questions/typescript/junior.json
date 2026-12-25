@@ -453,5 +453,22 @@
     "explanation": "Interfejs można „otworzyć” ponownie i dopisać do niego pola — deklaracje o tej samej nazwie się łączą (declaration merging). Z aliasem type to nie działa: druga deklaracja type User = ... skończy się błędem Duplicate identifier, bo typu po utworzeniu nie da się zmienić.",
     "source_url": "https://github.com/microsoft/TypeScript-Website/blob/v2/packages/documentation/copy/en/handbook-v2/Everyday%20Types.md",
     "added_on": "2026-12-23"
+  },
+  {
+    "id": "typescript-junior-029",
+    "topic": "types",
+    "kind": "single_choice",
+    "prompt": "Co zgłosi kompilator?",
+    "code": "interface Point {\n  x: number;\n  y: number;\n}\n\nconst a: Point = { x: 1, y: 2, z: 3 }; // A\n\nconst raw = { x: 1, y: 2, z: 3 };\nconst b: Point = raw;                  // B",
+    "options": [
+      "Błąd w A i w B",
+      "Błąd tylko w A — literał obiektu przechodzi sprawdzanie nadmiarowych właściwości, a zmienna nie",
+      "Błąd tylko w B",
+      "Brak błędów, bo dodatkowe pola nigdy nie przeszkadzają"
+    ],
+    "correct": 1,
+    "explanation": "Literały obiektów przypisywane bezpośrednio do typu (lub przekazywane jako argument) przechodzą excess property checking: właściwość z, której nie ma w Point, to błąd. Gdy przypisujesz zmienną raw, sprawdzane jest tylko, czy ma wymagane x i y — dodatkowe pole nie przeszkadza.",
+    "source_url": "https://github.com/microsoft/TypeScript-Website/blob/v2/packages/documentation/copy/en/handbook-v2/Object%20Types.md",
+    "added_on": "2026-12-25"
   }
 ]
