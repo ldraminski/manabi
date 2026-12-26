@@ -358,5 +358,21 @@
     "explanation": "Przy 308 klient nie może zmienić metody ani body w przekierowanym żądaniu. Przy 301 klient może z powodów historycznych zamienić POST na GET, a 303 wprost każe wykonać GET. Tymczasowym odpowiednikiem 308 jest 307.",
     "source_url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/308",
     "added_on": "2026-12-20"
+  },
+  {
+    "id": "rest-api-mid-023",
+    "topic": "http-in-depth",
+    "kind": "single_choice",
+    "prompt": "Serwer generuje HTML z nowym nonce CSP przy każdym żądaniu (Content-Security-Policy: script-src 'nonce-…'). Przed serwerem stoi CDN. Jak oznaczyć tę odpowiedź w Cache-Control?",
+    "options": [
+      "private — inaczej współdzielony cache może podać ten sam nonce wielu użytkownikom",
+      "public, max-age=60 — nonce i tak zmienia się co minutę",
+      "Nie trzeba nic dodawać — cache współdzielone same pomijają odpowiedzi z nonce",
+      "immutable — żeby przeglądarka nie odpytywała serwera o nowy nonce"
+    ],
+    "correct": 0,
+    "explanation": "Dokumentacja Cache-Control zaleca private dla odpowiedzi z nonce CSP: cache współdzielone nie omijają takich odpowiedzi automatycznie, więc bez private ten sam nonce mógłby trafić do wielu użytkowników. Napastnik znający nonce może wtedy wstrzyknąć skrypt, który przejdzie przez CSP, czyli ochrona przed XSS przestaje działać.",
+    "source_url": "https://github.com/mdn/content/blob/main/files/en-us/web/http/reference/headers/cache-control/index.md",
+    "added_on": "2026-12-26"
   }
 ]

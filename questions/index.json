@@ -1656,6 +1656,14 @@
     "added_on": "2026-12-25"
   },
   {
+    "id": "aws-mid-023",
+    "technology": "aws",
+    "level": "mid",
+    "topic": "dynamodb",
+    "kind": "single_choice",
+    "added_on": "2026-12-26"
+  },
+  {
     "id": "aws-senior-001",
     "technology": "aws",
     "level": "senior",
@@ -3160,6 +3168,14 @@
     "added_on": "2026-12-24"
   },
   {
+    "id": "git-mid-039",
+    "technology": "git",
+    "level": "mid",
+    "topic": "hooks-and-remotes",
+    "kind": "single_choice",
+    "added_on": "2026-12-26"
+  },
+  {
     "id": "git-senior-001",
     "technology": "git",
     "level": "senior",
@@ -3766,6 +3782,22 @@
     "topic": "html-in-depth",
     "kind": "single_choice",
     "added_on": "2026-12-24"
+  },
+  {
+    "id": "html-mid-027",
+    "technology": "html",
+    "level": "mid",
+    "topic": "forms-in-depth",
+    "kind": "single_choice",
+    "added_on": "2026-12-26"
+  },
+  {
+    "id": "html-mid-028",
+    "technology": "html",
+    "level": "mid",
+    "topic": "forms-in-depth",
+    "kind": "single_choice",
+    "added_on": "2026-12-26"
   },
   {
     "id": "html-senior-001",
@@ -5726,6 +5758,14 @@
     "topic": "modules-and-http",
     "kind": "single_choice",
     "added_on": "2026-12-24"
+  },
+  {
+    "id": "nodejs-junior-030",
+    "technology": "nodejs",
+    "level": "junior",
+    "topic": "runtime-basics",
+    "kind": "single_choice",
+    "added_on": "2026-12-26"
   },
   {
     "id": "nodejs-mid-001",
@@ -8032,6 +8072,14 @@
     "added_on": "2026-12-20"
   },
   {
+    "id": "rest-api-mid-023",
+    "technology": "rest-api",
+    "level": "mid",
+    "topic": "http-in-depth",
+    "kind": "single_choice",
+    "added_on": "2026-12-26"
+  },
+  {
     "id": "rest-api-senior-001",
     "technology": "rest-api",
     "level": "senior",
@@ -8422,6 +8470,14 @@
     "topic": "unit-tests",
     "kind": "single_choice",
     "added_on": "2026-12-25"
+  },
+  {
+    "id": "testing-junior-029",
+    "technology": "testing",
+    "level": "junior",
+    "topic": "unit-tests",
+    "kind": "single_choice",
+    "added_on": "2026-12-26"
   },
   {
     "id": "testing-mid-001",
@@ -9536,6 +9592,14 @@
     "added_on": "2026-12-18"
   },
   {
+    "id": "typescript-senior-021",
+    "technology": "typescript",
+    "level": "senior",
+    "topic": "emit-and-interop",
+    "kind": "single_choice",
+    "added_on": "2026-12-26"
+  },
+  {
     "id": "vue-junior-001",
     "technology": "vue",
     "level": "junior",
@@ -10014,6 +10078,14 @@
     "topic": "reactivity-in-depth",
     "kind": "single_choice",
     "added_on": "2026-12-24"
+  },
+  {
+    "id": "vue-mid-030",
+    "technology": "vue",
+    "level": "mid",
+    "topic": "components-in-depth",
+    "kind": "single_choice",
+    "added_on": "2026-12-26"
   },
   {
     "id": "vue-senior-001",

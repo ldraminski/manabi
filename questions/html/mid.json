@@ -431,5 +431,39 @@
     "explanation": "Dla adresu z tego samego originu atrybut download działa i nadpisuje zachowanie Content-Disposition: inline. Parametr filename z nagłówka Content-Disposition ma jednak pierwszeństwo przed nazwą podaną w atrybucie download, więc proponowana nazwa to invoice-7.pdf.",
     "source_url": "https://github.com/mdn/content/blob/main/files/en-us/web/html/reference/elements/a/index.md",
     "added_on": "2026-12-24"
+  },
+  {
+    "id": "html-mid-027",
+    "topic": "forms-in-depth",
+    "kind": "single_choice",
+    "prompt": "Przycisk „Zapłać” stoi w stopce strony, poza elementem <form>. Co się stanie po jego kliknięciu?",
+    "code": "<form id=\"checkout\" action=\"/pay\" method=\"post\">\n  <input name=\"card\" required>\n</form>\n\n<footer>\n  <button form=\"checkout\">Zapłać</button>\n</footer>",
+    "options": [
+      "Formularz #checkout zostanie zwalidowany i wysłany, bo atrybut form wskazuje id formularza",
+      "Nic — przycisk wysyła tylko formularz, w którym jest zagnieżdżony",
+      "Przycisk przeładuje bieżącą stronę, bo nie ma własnego action",
+      "Formularz zostanie wysłany, ale bez sprawdzania required"
+    ],
+    "correct": 0,
+    "explanation": "Atrybut form przycisku przyjmuje id elementu <form> z tego samego dokumentu i czyni ten formularz jego właścicielem (form owner). Przycisk bez type to przycisk submit, więc kliknięcie uruchamia zwykłe wysłanie #checkout, łącznie z walidacją pola required. Atrybut form może też nadpisać formularz-przodka.",
+    "source_url": "https://github.com/mdn/content/blob/main/files/en-us/web/html/reference/elements/button/index.md",
+    "added_on": "2026-12-26"
+  },
+  {
+    "id": "html-mid-028",
+    "topic": "forms-in-depth",
+    "kind": "single_choice",
+    "prompt": "Dialog otwarto przez showModal(). Użytkownik klika „Anuluj”. Co się stanie?",
+    "code": "<dialog id=\"d\">\n  <form action=\"/save\" method=\"post\">\n    <input name=\"title\">\n    <button value=\"cancel\" formmethod=\"dialog\">Anuluj</button>\n    <button value=\"ok\">Zapisz</button>\n  </form>\n</dialog>",
+    "options": [
+      "Dialog się zamknie, dane nie zostaną wysłane na /save, a d.returnValue będzie równe \"cancel\"",
+      "Formularz zostanie wysłany POST-em na /save, a potem dialog się zamknie",
+      "Dialog się zamknie, ale d.returnValue będzie pustym stringiem, bo przycisk nie wywołał close()",
+      "Nic — formmethod=\"dialog\" działa tylko w dialogu otwartym przez show()"
+    ],
+    "correct": 0,
+    "explanation": "Gdy formularz w <dialog> jest wysyłany metodą dialog (tu przez formmethod=\"dialog\" na przycisku, który nadpisuje method formularza), dialog się zamyka, stan pól zostaje zachowany, ale nic nie jest wysyłane, a returnValue dostaje wartość aktywowanego przycisku. Przycisk „Zapisz” wysłałby formularz zwykłym POST-em.",
+    "source_url": "https://github.com/mdn/content/blob/main/files/en-us/web/html/reference/elements/dialog/index.md",
+    "added_on": "2026-12-26"
   }
 ]

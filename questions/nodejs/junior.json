@@ -463,5 +463,22 @@
     "explanation": "W modułach ES nie ma require, exports ani module.exports — wywołanie require skończy się błędem. Moduły ładuje się przez import. Jeśli trzeba użyć require w module ES, można go utworzyć funkcją module.createRequire().",
     "source_url": "https://github.com/nodejs/node/blob/main/doc/api/esm.md#no-require-exports-or-moduleexports",
     "added_on": "2026-12-24"
+  },
+  {
+    "id": "nodejs-junior-030",
+    "topic": "runtime-basics",
+    "kind": "single_choice",
+    "prompt": "Plik notes.txt zawiera tekst „hej”. Co wypisze ten kod?",
+    "code": "import { readFile } from 'node:fs/promises';\n\nconst data = await readFile('notes.txt');\nconsole.log(data);",
+    "options": [
+      "<Buffer 68 65 6a> — bez kodowania readFile zwraca Buffer",
+      "hej — readFile domyślnie dekoduje plik jako UTF-8",
+      "Promise { <pending> }",
+      "undefined, bo wynik trafia do callbacka"
+    ],
+    "correct": 0,
+    "explanation": "Jeśli nie podasz kodowania (options.encoding albo string, np. readFile('notes.txt', 'utf8')), readFile zwraca surowe bajty jako Buffer. Tekst dostaniesz po podaniu kodowania albo przez data.toString(). Dzięki await console.log dostaje już wynik, a nie obietnicę.",
+    "source_url": "https://github.com/nodejs/node/blob/main/doc/api/fs.md#fspromisesreadfilepath-options",
+    "added_on": "2026-12-26"
   }
 ]

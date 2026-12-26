@@ -483,5 +483,22 @@
     "explanation": "Ref zagnieżdżony jako właściwość głębokiego obiektu reactive() jest automatycznie rozpakowywany. Nie dotyczy to jednak elementów reaktywnej tablicy ani kolekcji takich jak Map — tam dostajesz sam ref i musisz czytać books[0].value.",
     "source_url": "https://github.com/vuejs/docs/blob/main/src/guide/essentials/reactivity-fundamentals.md",
     "added_on": "2026-12-24"
+  },
+  {
+    "id": "vue-mid-030",
+    "topic": "components-in-depth",
+    "kind": "single_choice",
+    "prompt": "Rodzic trzyma template ref do komponentu Child i woła child.value.reset(). Wywołanie kończy się błędem „reset is not a function”. Dlaczego?",
+    "code": "<!-- Child.vue -->\n<script setup>\nimport { ref } from 'vue'\n\nconst text = ref('')\nfunction reset() {\n  text.value = ''\n}\n</script>",
+    "options": [
+      "Komponenty z <script setup> są domyślnie zamknięte — trzeba wywołać defineExpose({ reset })",
+      "Funkcje z <script setup> są dostępne dopiero po nextTick()",
+      "Template ref do komponentu zawsze wskazuje na jego główny element DOM, a nie na instancję",
+      "reset musi być zadeklarowane w defineEmits"
+    ],
+    "correct": 0,
+    "explanation": "Instancja komponentu z <script setup> pobrana przez template ref albo $parent nie udostępnia żadnych powiązań zadeklarowanych w <script setup>. Żeby rodzic mógł coś wywołać, komponent musi to jawnie udostępnić makrem defineExpose, np. defineExpose({ reset }). Refy przekazane w defineExpose są przy tym automatycznie rozpakowywane.",
+    "source_url": "https://github.com/vuejs/docs/blob/main/src/api/sfc-script-setup.md",
+    "added_on": "2026-12-26"
   }
 ]

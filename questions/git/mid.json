@@ -604,5 +604,21 @@
     "explanation": "Zapis r1..r2 to skrót od ^r1 r2: commity osiągalne z r2 z wyłączeniem osiągalnych z r1. main..feature to więc commity gałęzi feature, których nie ma jeszcze w main. Różnicę symetryczną (commity z jednej albo drugiej strony, bez wspólnych) daje zapis z trzema kropkami: main...feature.",
     "source_url": "https://github.com/git/git/blob/master/Documentation/revisions.adoc",
     "added_on": "2026-12-24"
+  },
+  {
+    "id": "git-mid-039",
+    "topic": "hooks-and-remotes",
+    "kind": "single_choice",
+    "prompt": "Repozytorium trzeba przenieść na serwer bez dostępu do sieci, razem ze wszystkimi gałęziami i tagami. Pendrive jest jedynym nośnikiem. Co zrobić?",
+    "options": [
+      "git bundle create repo.bundle --all, a na serwerze git clone repo.bundle",
+      "Skopiować tylko katalog roboczy bez .git i zrobić na serwerze git init",
+      "git push do pliku repo.bundle, a na serwerze git pull z tego pliku",
+      "git archive --all > repo.tar — archiwum zawiera pełną historię"
+    ],
+    "correct": 0,
+    "explanation": "git bundle tworzy plik z obiektami i referencjami do przenoszenia „offline”, bez serwera po drugiej stronie. Z bundla można zrobić git clone, git fetch i git ls-remote, ale nie da się do niego zrobić git push. git archive pakuje tylko pliki z jednego drzewa, bez historii.",
+    "source_url": "https://github.com/git/git/blob/master/Documentation/git-bundle.adoc",
+    "added_on": "2026-12-26"
   }
 ]

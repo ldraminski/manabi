@@ -456,5 +456,22 @@
     "explanation": "toContain sprawdza, czy w tablicy jest dokładnie ta wartość — dla obiektów oznacza to tę samą referencję, a obiekt w asercji jest nowy. toContainEqual porównuje każdy element tak jak toEqual, czyli po strukturze i wartościach, więc znajdzie pasujący obiekt.",
     "source_url": "https://github.com/vitest-dev/vitest/blob/main/docs/api/expect.md#tocontainequal",
     "added_on": "2026-12-25"
+  },
+  {
+    "id": "testing-junior-029",
+    "topic": "unit-tests",
+    "kind": "single_choice",
+    "prompt": "Asercja jest w callbacku. Jeśli kod nigdy go nie wywoła, test i tak przejdzie, bo żaden expect się nie wykona. Co dodać na początku testu w Vitest?",
+    "code": "test('powiadamia subskrybenta', async () => {\n  await publish((msg) => {\n    expect(msg).toBe('hello')\n  })\n})",
+    "options": [
+      "expect.assertions(1) — po teście Vitest sprawdzi, że wykonała się dokładnie jedna asercja",
+      "expect(msg).toBeDefined() poza callbackiem",
+      "test.only, żeby test nie był pomijany",
+      "Nic — Vitest oznacza test bez wykonanych asercji jako nieudany"
+    ],
+    "correct": 0,
+    "explanation": "expect.assertions(n) sprawdza po zakończeniu testu, że wykonano dokładnie n asercji. Dokumentacja podaje to jako sposób na upewnienie się, że asercje w kodzie asynchronicznym, np. w callbackach, naprawdę się wykonały. Bez tego test, w którym callback się nie wywołał, przejdzie na zielono. Zmienna msg poza callbackiem w ogóle nie istnieje.",
+    "source_url": "https://github.com/vitest-dev/vitest/blob/main/docs/api/expect.md#expect-assertions",
+    "added_on": "2026-12-26"
   }
 ]

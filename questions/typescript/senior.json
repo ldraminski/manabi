@@ -320,5 +320,21 @@
     "explanation": "Bez NoInfer \"blue\" też jest kandydatem do wnioskowania i C staje się unią czterech literałów, więc błędne wywołanie przechodzi. NoInfer<C> mówi kompilatorowi, żeby nie szukał kandydatów w tym miejscu: C wnioskuje się tylko z colors, a \"blue\" nie pasuje do \"red\" | \"yellow\" | \"green\". Wcześniej obchodzono to drugim parametrem typu D extends C, użytym tylko raz w sygnaturze.",
     "source_url": "https://github.com/microsoft/TypeScript-Website/blob/v2/packages/documentation/copy/en/release-notes/TypeScript%205.4.md",
     "added_on": "2026-12-18"
+  },
+  {
+    "id": "typescript-senior-021",
+    "topic": "emit-and-interop",
+    "kind": "single_choice",
+    "prompt": "Biblioteka ma target ES2017 i importHelpers: true, a tslib jest tylko w devDependencies. Po publikacji aplikacje używające biblioteki dostają błąd „Cannot find module 'tslib'”. Co jest właściwą poprawką?",
+    "options": [
+      "Przenieść tslib do dependencies (albo peerDependencies) — wygenerowany kod importuje helpery z tslib w czasie działania",
+      "Dodać tslib do types w tsconfig.json",
+      "Włączyć noEmitHelpers, żeby helpery były wklejane do każdego pliku",
+      "Włączyć skipLibCheck w bibliotece"
+    ],
+    "correct": 0,
+    "explanation": "Przy importHelpers TypeScript nie wkleja helperów (np. dla rest/spread obiektów albo prywatnych pól klas przy starszym target) do każdego modułu, tylko importuje je z tslib. Mniej się wtedy duplikuje, ale tslib musi być dostępny w czasie działania, więc dla opublikowanego pakietu to zależność runtime. noEmitHelpers jest do sytuacji, w której samemu dostarczasz implementacje helperów: wyłącza ich emitowanie, a nie wkleja je do plików.",
+    "source_url": "https://github.com/microsoft/TypeScript-Website/blob/v2/packages/tsconfig-reference/copy/en/options/importHelpers.md",
+    "added_on": "2026-12-26"
   }
 ]

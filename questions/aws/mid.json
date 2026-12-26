@@ -344,5 +344,21 @@
     "explanation": "Maksymalny rozmiar elementu w DynamoDB to 400 KB (liczą się nazwy i wartości atrybutów) i nie zależy od trybu przepustowości ani WCU. Dla dużych wartości dokumentacja zaleca kompresję, podział na kilka elementów albo zapis w S3 i trzymanie identyfikatora obiektu w elemencie. Trzeba wtedy pamiętać, że nie ma transakcji obejmujących S3 i DynamoDB, więc aplikacja musi sprzątać osierocone obiekty.",
     "source_url": "https://github.com/awsdocs/amazon-dynamodb-developer-guide/blob/master/doc_source/bp-use-s3-too.md",
     "added_on": "2026-12-25"
+  },
+  {
+    "id": "aws-mid-023",
+    "topic": "dynamodb",
+    "kind": "single_choice",
+    "prompt": "Dwa procesy rejestrują użytkownika o tym samym kluczu Id i oba wołają PutItem. Drugi zapis nie może nadpisać pierwszego. Co zrobić?",
+    "options": [
+      "Dodać do PutItem ConditionExpression \"attribute_not_exists(Id)\" — drugi zapis się nie uda (The conditional request failed)",
+      "Nic — PutItem domyślnie odrzuca zapis, gdy element o tym kluczu już istnieje",
+      "Użyć odczytu silnie spójnego (GetItem z ConsistentRead) przed każdym PutItem",
+      "Zamienić PutItem na UpdateItem, które nigdy nie nadpisuje istniejących atrybutów"
+    ],
+    "correct": 0,
+    "explanation": "PutItem nadpisuje element o tym samym kluczu, jeśli już istnieje. Żeby tego uniknąć, dodaje się wyrażenie warunkowe attribute_not_exists na atrybucie klucza: zapis przejdzie tylko wtedy, gdy elementu jeszcze nie ma, a inaczej DynamoDB zwróci błąd warunku. Sprawdzenie GetItem przed zapisem nie wystarczy, bo między odczytem a zapisem drugi proces może zdążyć zapisać swój element.",
+    "source_url": "https://github.com/awsdocs/amazon-dynamodb-developer-guide/blob/master/doc_source/Expressions.ConditionExpressions.md",
+    "added_on": "2026-12-26"
   }
 ]
